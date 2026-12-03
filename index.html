@@ -251,7 +251,7 @@
           id="btn-google-sync"
           type="button"
           onclick="openGoogleSyncModal()"
-          class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold active:scale-95 transition flex items-center gap-1.5"
+          class="admin-only-control hidden min-h-[38px] px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold active:scale-95 transition flex items-center gap-1.5"
           title="Google Apps Script 試算表雲端同步與免設定分享連結"
         >
           <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
@@ -268,17 +268,18 @@
         </button>
 
         <button
+          id="btn-admin-portal"
           type="button"
           onclick="requestAdminAccess('alerts')"
           class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black shadow-xs active:scale-95 transition flex items-center gap-1"
-          title="開啟管理員後台（預設密碼：wtc8888）"
+          title="管理員登入 / 後台（預設密碼：wtc8888）"
         >
-          <span>🔐</span>
-          <span>後台</span>
+          <span id="adminPortalIcon">🔐</span>
+          <span id="adminPortalLabel">管理員</span>
         </button>
 
         <label
-          class="min-h-[38px] cursor-pointer px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold shadow-xs active:scale-95 transition flex items-center gap-1"
+          class="admin-only-control hidden min-h-[38px] cursor-pointer px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold shadow-xs active:scale-95 transition flex items-center gap-1"
           title="匯入最新 WTC 路線資料.xlsx（自動全量覆蓋）"
         >
           <span>📂</span>
@@ -345,7 +346,7 @@
           <span class="text-xs text-slate-500 font-bold">車站臨時遷移 · 新增特別班次 · 服務調整</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <button type="button" onclick="requestAdminAccess('alerts')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 text-[11px] font-extrabold">
+          <button type="button" onclick="requestAdminAccess('alerts')" class="admin-only-control hidden px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 text-[11px] font-extrabold">
             ＋ 發佈通告
           </button>
           <button type="button" onclick="toggleGeneralNoticeCenter(false)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-black">
@@ -388,7 +389,7 @@
           <button
             type="button"
             onclick="requestAdminAccess('routes')"
-            class="min-h-[42px] px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold shrink-0 active:scale-95 transition"
+            class="admin-only-control hidden min-h-[42px] px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold shrink-0 active:scale-95 transition"
             title="新增路線或循環線"
           >
             ＋ 新增路線
@@ -422,7 +423,7 @@
           <button
             type="button"
             onclick="requestAdminAccess('stops')"
-            class="min-h-[42px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-2xs active:scale-95 transition shrink-0 flex items-center gap-1"
+            class="admin-only-control hidden min-h-[42px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-2xs active:scale-95 transition shrink-0 flex items-center gap-1"
           >
             <span>＋</span>
             <span>新增/編輯站</span>
@@ -572,7 +573,17 @@
             <button type="button" onclick="setReportFilter('special_bus')" data-rf="special_bus" class="rf-chip px-3 py-1 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">📸 特見派車</button>
             <button type="button" onclick="setReportFilter('road_block')" data-rf="road_block" class="rf-chip px-3 py-1 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">🚧 封路改道</button>
           </div>
-          <span id="reportTotalCounter" class="text-[11px] font-bold text-slate-500"></span>
+          <div class="flex items-center gap-2">
+            <span id="reportTotalCounter" class="text-[11px] font-bold text-slate-500"></span>
+            <button
+              type="button"
+              onclick="clearAllLiveReports()"
+              class="admin-only-control hidden px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#E31837] border border-rose-200 text-[11px] font-extrabold active:scale-95 transition"
+              title="管理員一鍵清空所有實時報料"
+            >
+              🗑️ 清空全部報料
+            </button>
+          </div>
         </div>
       </div>
 
@@ -599,7 +610,7 @@
           <button
             type="button"
             onclick="requestAdminAccess('fleet')"
-            class="min-h-[42px] px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold shrink-0 active:scale-95 transition"
+            class="admin-only-control hidden min-h-[42px] px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold shrink-0 active:scale-95 transition"
           >
             ＋ 管理車隊
           </button>
@@ -637,7 +648,7 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" onclick="editCurrentModalRoute()" class="px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black">
+          <button type="button" onclick="editCurrentModalRoute()" class="admin-only-control hidden px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black">
             ✏️ 編輯走線
           </button>
           <button type="button" onclick="closeRouteModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-base">✕</button>
@@ -1834,28 +1845,7 @@
           updatedAt: "今天 11:00"
         }
       ],
-      reports: [
-        {
-          id: "rep-101",
-          category: "full_skip",
-          route: "21",
-          spotTag: "站柱1004 / 59000 (ZD 645)",
-          content: "早繁客量極高，21號線 59000 剛於加利利商場頂閘飛站，後方約 3 分鐘有空車加班車跟隨。",
-          nickname: "平安道車迷",
-          createdAt: "剛剛",
-          upvotes: 5
-        },
-        {
-          id: "rep-102",
-          category: "special_bus",
-          route: "11",
-          spotTag: "5502 (DB 9002)",
-          content: "訓練巴士 5502 剛於伯利恆市中心調度支援登山路線，冷氣充足！",
-          nickname: "山頂常客",
-          createdAt: "12 分鐘前",
-          upvotes: 3
-        }
-      ]
+      reports: []
     };
 
     let db = {
@@ -2027,7 +2017,7 @@
           routing: loaded.routing || {},
           fleet: loaded.fleet || [],
           alerts: loaded.alerts || structuredClone(EMBEDDED_WTC_DATA.alerts),
-          reports: loaded.reports || structuredClone(EMBEDDED_WTC_DATA.reports),
+          reports: Array.isArray(loaded.reports) ? loaded.reports : [],
           etaOverrides: loaded.etaOverrides || {}
         };
       } else {
@@ -2106,9 +2096,11 @@
                     <span class="text-rose-100 ml-1.5 hidden sm:inline">${escapeHtml(a.detail)}</span>
                   </div>
                 </div>
-                <button type="button" onclick="requestAdminAccess('alerts')" class="px-2 py-0.5 rounded bg-rose-950/50 hover:bg-rose-950 text-amber-200 text-[10px] font-extrabold shrink-0">
-                  詳情/管理
-                </button>
+                ${state.isAdminAuthenticated ? `
+                  <button type="button" onclick="requestAdminAccess('alerts')" class="px-2 py-0.5 rounded bg-rose-950/50 hover:bg-rose-950 text-amber-200 text-[10px] font-extrabold shrink-0">
+                    詳情/管理
+                  </button>
+                ` : ''}
               </div>
             </div>
           `).join('');
@@ -2370,6 +2362,7 @@ function doPost(e) {
       consumeUrlSyncParam();
       loadDatabase();
       loadEtaDisplayMode();
+      syncAdminUiVisibility();
       updateDataBadge();
       renderTieredAlerts();
       renderOperatorChips();
@@ -2656,7 +2649,7 @@ function doPost(e) {
         container.innerHTML = `
           <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
             <p class="font-bold text-slate-700">找不到符合「${escapeHtml(q)}」的路線</p>
-            <p class="text-xs text-slate-400 mt-1">請嘗試其他關鍵字，或點擊「＋ 新增路線」建立路線</p>
+            <p class="text-xs text-slate-400 mt-1">${state.isAdminAuthenticated ? '請嘗試其他關鍵字，或點擊「＋ 新增路線」建立路線' : '請嘗試其他路線號碼或目的地關鍵字'}</p>
           </div>
         `;
         return;
@@ -2726,14 +2719,16 @@ function doPost(e) {
                 </div>
                 <div class="text-[10px] font-bold text-slate-400 mt-1">全程車費</div>
               </div>
-              <button
-                type="button"
-                onclick="event.stopPropagation(); requestAdminEditRoute('${escapeHtml(r.route)}')"
-                class="min-h-[30px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-950 text-[10px] font-extrabold transition"
-                title="編輯此路線"
-              >
-                ✏️ 編輯
-              </button>
+              ${state.isAdminAuthenticated ? `
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); requestAdminEditRoute('${escapeHtml(r.route)}')"
+                  class="min-h-[30px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-950 text-[10px] font-extrabold transition"
+                  title="編輯此路線"
+                >
+                  ✏️ 編輯
+                </button>
+              ` : ''}
             </div>
           </div>
         `;
@@ -2843,9 +2838,11 @@ function doPost(e) {
           ${shiftsHtml}
           <div class="py-8 text-center space-y-2">
             <p class="font-bold text-slate-700 text-sm">此路線暫未建立分站次序表</p>
-            <button type="button" onclick="editCurrentModalRoute()" class="px-4 py-2 rounded-xl bg-[#E31837] text-white text-xs font-extrabold">
-              ✏️ 立即編輯站列表
-            </button>
+            ${state.isAdminAuthenticated ? `
+              <button type="button" onclick="editCurrentModalRoute()" class="px-4 py-2 rounded-xl bg-[#E31837] text-white text-xs font-extrabold">
+                ✏️ 立即編輯站列表
+              </button>
+            ` : ''}
           </div>
         `;
         return;
@@ -2970,9 +2967,11 @@ function doPost(e) {
         container.innerHTML = `
           <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 space-y-2">
             <p class="font-bold text-slate-700">找不到符合「${escapeHtml(q)}」的站柱</p>
-            <button type="button" onclick="requestAdminAccess('stops')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">
-              ＋ 立即新增巴士站柱
-            </button>
+            ${state.isAdminAuthenticated ? `
+              <button type="button" onclick="requestAdminAccess('stops')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">
+                ＋ 立即新增巴士站柱
+              </button>
+            ` : ''}
           </div>
         `;
         return;
@@ -3781,10 +3780,23 @@ function doPost(e) {
     }
 
     function deleteLiveReport(reportId) {
+      if (!state.isAdminAuthenticated) return;
       db.reports = (db.reports || []).filter(r => r.id !== reportId);
       persistDatabase();
       renderLiveReportsFeed();
-      showToast('已刪除該則報料');
+      showToast('🗑️ 已刪除該則報料');
+    }
+
+    function clearAllLiveReports() {
+      if (!state.isAdminAuthenticated) return;
+      if (!db.reports || db.reports.length === 0) {
+        showToast('目前沒有任何實時報料可清空');
+        return;
+      }
+      db.reports = [];
+      persistDatabase();
+      renderLiveReportsFeed();
+      showToast('🗑️ 管理員已清空所有實時報料');
     }
 
     function setReportFilter(rf) {
@@ -3813,7 +3825,7 @@ function doPost(e) {
       if (filtered.length === 0) {
         container.innerHTML = `
           <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
-            <p class="font-bold text-slate-700 text-sm">暫無此分類的實時報料</p>
+            <p class="font-bold text-slate-700 text-sm">目前暫無實時報料訊息</p>
             <p class="text-xs text-slate-400 mt-1">歡迎於上方表單分享最新路況、頂閘飛站或特見派車消息！</p>
           </div>
         `;
@@ -3857,16 +3869,16 @@ function doPost(e) {
                   <button
                     type="button"
                     onclick="promoteReportToOfficialAlert('${escapeHtml(rep.id)}')"
-                    class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold"
+                    class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold active:scale-95 transition"
                   >
-                    升級通告
+                    🚨 升級通告
                   </button>
                   <button
                     type="button"
                     onclick="deleteLiveReport('${escapeHtml(rep.id)}')"
-                    class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#E31837] font-extrabold"
+                    class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#E31837] border border-rose-200 font-extrabold active:scale-95 transition"
                   >
-                    刪除
+                    🗑️ 刪除
                   </button>
                 ` : ''}
               </div>
@@ -3875,16 +3887,85 @@ function doPost(e) {
         `;
       }).join('');
     }
-
-    function setFleetCompanyFilter(fc) {
-      state.fleetCompanyFilter = fc;
-      document.querySelectorAll('.fc-chip').forEach(btn => {
-        const match = btn.dataset.fc === fc;
-        btn.className = match
-          ? 'fc-chip px-3 py-1.5 rounded-full font-extrabold bg-slate-900 text-white shrink-0'
-          : 'fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0 hover:bg-slate-200';
+    function syncAdminUiVisibility() {
+      const isAdmin = Boolean(state.isAdminAuthenticated);
+      document.querySelectorAll('.admin-only-control').forEach(el => {
+        el.classList.toggle('hidden', !isAdmin);
       });
-      renderFleet();
+      const portalBtn = document.getElementById('btn-admin-portal');
+      const portalIcon = document.getElementById('adminPortalIcon');
+      const portalLabel = document.getElementById('adminPortalLabel');
+      if (portalBtn && portalIcon && portalLabel) {
+        if (isAdmin) {
+          portalBtn.className = 'min-h-[38px] px-2.5 py-1.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-black shadow-xs active:scale-95 transition flex items-center gap-1';
+          portalIcon.textContent = '🔓';
+          portalLabel.textContent = '後台';
+        } else {
+          portalBtn.className = 'min-h-[38px] px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black shadow-xs active:scale-95 transition flex items-center gap-1';
+          portalIcon.textContent = '🔐';
+          portalLabel.textContent = '管理員';
+        }
+      }
+    }
+
+    function getStoredAdminPassword() {
+      try { return localStorage.getItem(ADMIN_PASSWORD_KEY) || DEFAULT_ADMIN_PASSWORD; } catch (e) { return DEFAULT_ADMIN_PASSWORD; }
+    }
+
+    function requestAdminAccess(subTab = 'alerts', editRouteNum = null, editStopId = null) {
+      state.pendingAdminSubTab = subTab;
+      state.pendingEditRouteNum = editRouteNum;
+      state.pendingEditStopId = editStopId;
+      if (state.isAdminAuthenticated) {
+        if (subTab === 'stops') openAdminAddStopModal(editStopId);
+        else openAdminCenterModal(subTab, editRouteNum);
+        return;
+      }
+      const pwdInput = document.getElementById('adminPasswordInput');
+      const errEl = document.getElementById('adminPasswordError');
+      if (pwdInput) pwdInput.value = '';
+      if (errEl) errEl.classList.add('hidden');
+      document.getElementById('adminPasswordModal').classList.remove('hidden');
+      setTimeout(() => pwdInput && pwdInput.focus(), 80);
+    }
+
+    function requestAdminEditRoute(routeNum) {
+      if (!state.isAdminAuthenticated) return;
+      requestAdminAccess('routes', routeNum, null);
+    }
+    function requestAdminEditStop(stopId) {
+      if (!state.isAdminAuthenticated) return;
+      requestAdminAccess('stops', null, stopId);
+    }
+    function closeAdminPasswordModal() { document.getElementById('adminPasswordModal').classList.add('hidden'); }
+
+    function verifyAdminPassword(e) {
+      e.preventDefault();
+      const inputVal = document.getElementById('adminPasswordInput').value;
+      const errEl = document.getElementById('adminPasswordError');
+      if (inputVal === getStoredAdminPassword()) {
+        state.isAdminAuthenticated = true;
+        syncAdminUiVisibility();
+        closeAdminPasswordModal();
+        renderTieredAlerts();
+        refreshAllViews();
+        showToast('🔓 管理員驗證成功，已解鎖編輯功能');
+        if (state.pendingAdminSubTab === 'stops') openAdminAddStopModal(state.pendingEditStopId || null);
+        else openAdminCenterModal(state.pendingAdminSubTab || 'alerts', state.pendingEditRouteNum || null);
+      } else {
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function lockAdminSession() {
+      state.isAdminAuthenticated = false;
+      syncAdminUiVisibility();
+      closeAdminCenterModal();
+      closeAdminAddStopModal();
+      closeDeleteStopModal();
+      renderTieredAlerts();
+      refreshAllViews();
+      showToast('🔒 已鎖定管理員後台並切換為乘客唯讀模式');
     }
 
     function renderFleet() {
