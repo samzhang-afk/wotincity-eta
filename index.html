@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>和天巴士交通資訊 App | WTC Bus Transit &amp; Live ETA</title>
+  <title>和天巴士交通資訊 App</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,9 +40,170 @@
     .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+
+    /* ==================== DARK MODE (深色模式全域樣式) ==================== */
+    html.dark body {
+      background-color: #020617;
+      color: #F1F5F9;
+    }
+    html.dark .bg-white {
+      background-color: #0F172A !important;
+      color: #F1F5F9;
+    }
+    html.dark .bg-slate-50 {
+      background-color: #1E293B !important;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #1E293B !important;
+      color: #E2E8F0 !important;
+    }
+    html.dark .bg-slate-200 {
+      background-color: #334155 !important;
+      color: #F8FAFC !important;
+    }
+    html.dark .border-slate-100,
+    html.dark .border-slate-200,
+    html.dark .border-slate-200\/90,
+    html.dark .border-slate-200\/80,
+    html.dark .border-slate-200\/70,
+    html.dark .border-slate-300 {
+      border-color: #334155 !important;
+    }
+    html.dark .text-slate-900 {
+      color: #F8FAFC !important;
+    }
+    html.dark .text-slate-800 {
+      color: #E2E8F0 !important;
+    }
+    html.dark .text-slate-700 {
+      color: #CBD5E1 !important;
+    }
+    html.dark .text-slate-600 {
+      color: #94A3B8 !important;
+    }
+    html.dark .text-slate-500 {
+      color: #94A3B8 !important;
+    }
+    html.dark .text-slate-400 {
+      color: #64748B !important;
+    }
+    html.dark input,
+    html.dark select,
+    html.dark textarea {
+      background-color: #1E293B !important;
+      color: #F8FAFC !important;
+      border-color: #475569 !important;
+    }
+    html.dark input::placeholder,
+    html.dark textarea::placeholder {
+      color: #64748B !important;
+    }
+    html.dark nav.bg-white {
+      background-color: #0F172A !important;
+      border-color: #1E293B !important;
+      color: #94A3B8 !important;
+    }
+    html.dark .tab-btn-active {
+      background-color: rgba(227, 24, 55, 0.16) !important;
+      color: #FB7185 !important;
+      border-bottom-color: #FB7185 !important;
+    }
+    html.dark .hover\:bg-slate-50:hover,
+    html.dark .hover\:bg-slate-100:hover,
+    html.dark .hover\:bg-slate-200:hover {
+      background-color: #1E293B !important;
+    }
+    html.dark .hover\:bg-rose-50\/40:hover,
+    html.dark .hover\:bg-rose-50\/50:hover,
+    html.dark .hover\:bg-rose-50\/30:hover {
+      background-color: rgba(227, 24, 55, 0.14) !important;
+    }
+    html.dark .hover\:bg-amber-50\/70:hover {
+      background-color: rgba(245, 158, 11, 0.14) !important;
+    }
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/80,
+    html.dark .bg-emerald-50\/70,
+    html.dark .from-emerald-50 {
+      background-color: rgba(6, 78, 59, 0.35) !important;
+      --tw-gradient-from: rgba(6, 78, 59, 0.45) var(--tw-gradient-from-position) !important;
+    }
+    html.dark .to-teal-50\/70 {
+      --tw-gradient-to: rgba(17, 94, 89, 0.35) var(--tw-gradient-to-position) !important;
+    }
+    html.dark .border-emerald-200,
+    html.dark .border-emerald-200\/90,
+    html.dark .border-emerald-200\/80,
+    html.dark .border-emerald-200\/70,
+    html.dark .border-emerald-300 {
+      border-color: rgba(16, 185, 129, 0.38) !important;
+    }
+    html.dark .text-emerald-950,
+    html.dark .text-emerald-900,
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-700 {
+      color: #6EE7B7 !important;
+    }
+    html.dark .bg-amber-50,
+    html.dark .bg-amber-50\/70,
+    html.dark .bg-amber-50\/60 {
+      background-color: rgba(120, 53, 15, 0.32) !important;
+    }
+    html.dark .border-amber-200,
+    html.dark .border-amber-200\/90,
+    html.dark .border-amber-300 {
+      border-color: rgba(245, 158, 11, 0.38) !important;
+    }
+    html.dark .text-amber-950,
+    html.dark .text-amber-900,
+    html.dark .text-amber-800 {
+      color: #FCD34D !important;
+    }
+    html.dark .bg-indigo-50,
+    html.dark .bg-indigo-50\/80 {
+      background-color: rgba(49, 46, 129, 0.38) !important;
+    }
+    html.dark .border-indigo-100,
+    html.dark .border-indigo-200,
+    html.dark .border-indigo-300 {
+      border-color: rgba(99, 102, 241, 0.4) !important;
+    }
+    html.dark .text-indigo-950,
+    html.dark .text-indigo-900,
+    html.dark .text-indigo-800,
+    html.dark .text-indigo-700 {
+      color: #A5B4FC !important;
+    }
+    html.dark .bg-blue-50,
+    html.dark .bg-blue-50\/80 {
+      background-color: rgba(30, 58, 138, 0.38) !important;
+    }
+    html.dark .border-blue-200,
+    html.dark .border-sky-200,
+    html.dark .border-sky-300 {
+      border-color: rgba(56, 189, 248, 0.38) !important;
+    }
+    html.dark .text-blue-800,
+    html.dark .text-sky-900 {
+      color: #7DD3FC !important;
+    }
+    html.dark .bg-rose-50 {
+      background-color: rgba(136, 19, 55, 0.35) !important;
+    }
+    html.dark .border-rose-200,
+    html.dark .border-rose-200\/80,
+    html.dark .border-rose-300 {
+      border-color: rgba(244, 63, 94, 0.4) !important;
+    }
+    html.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
   </style>
 </head>
 <body class="min-h-screen pb-16 antialiased selection:bg-[#E31837] selection:text-white">
+
+  <!-- TOP EMERGENCY RED BANNER (緊急級紅色橫幅置頂) -->
+  <div id="emergencyTopBannerContainer" class="sticky top-0 z-40"></div>
 
   <!-- TOP STICKY HEADER -->
   <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-lg border-b border-slate-800">
@@ -55,43 +216,61 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <h1 class="text-sm sm:text-lg font-black tracking-tight truncate">和天巴士交通資訊</h1>
-            <span id="liveClockPill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600/90 text-[10px] font-bold text-white shrink-0 font-mono shadow-2xs">
-              <span class="w-1.5 h-1.5 rounded-full bg-white live-indicator"></span>
-              <span id="liveClockText">ETA</span>
-            </span>
+            <h1 class="text-sm sm:text-base font-black tracking-tight text-white truncate">和天巴士交通資訊</h1>
+            <span id="liveClockText" class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-mono text-[10px] font-extrabold">ETA --:--:--</span>
           </div>
-          <p id="dataCounterBadge" class="text-[11px] text-slate-300 truncate mt-0.5">載入中...</p>
+          <p id="dataStatsBadge" class="text-[11px] text-slate-400 font-semibold truncate">載入中...</p>
         </div>
       </div>
 
-      <!-- Action Buttons: Google Sync + Share Link + Admin + Import Excel -->
-      <div class="flex items-center gap-1.5 shrink-0">
+      <!-- Action Buttons: Dark Mode + Notice Center + Google Sync + Share Link + Admin + Import Excel -->
+      <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+        <button
+          id="btn-dark-mode"
+          type="button"
+          onclick="toggleDarkMode()"
+          class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-amber-300 text-xs font-extrabold active:scale-95 transition flex items-center gap-1"
+          title="切換深色 / 淺色模式"
+        >
+          <span id="darkModeIcon">🌙</span>
+          <span id="darkModeLabel" class="hidden sm:inline">深色</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleGeneralNoticeCenter()"
+          class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-extrabold active:scale-95 transition flex items-center gap-1"
+          title="開啟一般級通告通知中心"
+        >
+          <span>🔔</span>
+          <span class="hidden sm:inline">通知中心</span>
+          <span id="generalNoticeCountBadge" class="px-1.5 py-0.2 rounded-full bg-sky-500 text-slate-950 font-mono text-[10px] font-black">0</span>
+        </button>
+
         <button
           id="btn-google-sync"
           type="button"
           onclick="openGoogleSyncModal()"
-          class="min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold active:scale-95 transition flex items-center gap-1.5"
+          class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold active:scale-95 transition flex items-center gap-1.5"
           title="Google Apps Script 試算表雲端同步與免設定分享連結"
         >
           <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
-          <span>雲端同步</span>
+          <span class="hidden sm:inline">雲端同步</span>
         </button>
 
         <button
           type="button"
           onclick="copyZeroConfigShareLink()"
-          class="min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 text-xs font-extrabold active:scale-95 transition flex items-center gap-1"
+          class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 text-xs font-extrabold active:scale-95 transition flex items-center gap-1"
           title="一鍵複製免設定分享連結 (?sync=...)"
         >
           <span>🔗</span>
-          <span class="hidden sm:inline">分享連結</span>
         </button>
 
         <button
           type="button"
           onclick="requestAdminAccess('alerts')"
-          class="min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black shadow-xs active:scale-95 transition flex items-center gap-1"
+          class="min-h-[38px] px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black shadow-xs active:scale-95 transition flex items-center gap-1"
           title="開啟管理員後台（預設密碼：wtc8888）"
         >
           <span>🔐</span>
@@ -99,24 +278,27 @@
         </button>
 
         <label
-          class="min-h-[38px] cursor-pointer px-2.5 sm:px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold shadow-xs active:scale-95 transition flex items-center gap-1"
-          title="匯入最新 WTC 路線資料.xlsx"
+          class="min-h-[38px] cursor-pointer px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold shadow-xs active:scale-95 transition flex items-center gap-1"
+          title="匯入最新 WTC 路線資料.xlsx（自動全量覆蓋）"
         >
           <span>📂</span>
-          <span class="hidden sm:inline">匯入 Excel</span>
-          <span class="sm:hidden">匯入</span>
+          <span class="hidden sm:inline">匯入覆蓋</span>
           <input type="file" id="excelFileInput" accept=".xlsx,.xls" class="hidden" />
         </label>
       </div>
     </div>
 
-    <!-- ETA DISPLAY MODE BAR + TRAFFIC ALERT TICKER -->
+    <!-- ETA DISPLAY MODE BAR + TIERED NOTICE TICKER -->
     <div class="bg-slate-800/95 border-t border-slate-700/80 px-3 sm:px-4 py-1.5 text-[11px]">
       <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 min-w-0 flex-1">
-          <button type="button" onclick="requestAdminAccess('alerts')" class="text-amber-300 hover:underline font-bold flex items-center gap-1 truncate text-left">
-            <span class="shrink-0">🚨</span>
-            <span id="headerAlertSummaryText" class="truncate">即時交通與改道通知</span>
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <button type="button" onclick="toggleGeneralNoticeCenter()" class="text-sky-300 hover:underline font-bold flex items-center gap-1 truncate text-left">
+            <span class="shrink-0">🔔</span>
+            <span id="headerAlertSummaryText" class="truncate">一般級交通通知中心</span>
+          </button>
+          <span class="text-slate-600">|</span>
+          <button type="button" onclick="switchTab('reports'); setTimeout(() => document.getElementById('reportRouteInput')?.focus(), 100);" class="text-amber-300 hover:underline font-extrabold shrink-0">
+            📢 立即報料
           </button>
         </div>
 
@@ -131,27 +313,49 @@
       </div>
     </div>
 
-    <!-- 4-TAB NAVIGATION BAR -->
+    <!-- 5-TAB NAVIGATION BAR (路線搜尋 / 站柱查詢 / 點對點與轉乘 / 實時報料 / 車隊資料) -->
     <nav class="bg-white text-slate-600 border-b border-slate-200">
-      <div class="max-w-4xl mx-auto grid grid-cols-4 text-xs sm:text-sm font-bold">
-        <button type="button" onclick="switchTab('routes')" id="nav-routes" class="min-h-[42px] py-2.5 text-center tab-btn-active transition">
+      <div class="max-w-4xl mx-auto grid grid-cols-5 text-[11px] sm:text-sm font-bold">
+        <button type="button" onclick="switchTab('routes')" id="nav-routes" class="min-h-[42px] py-2.5 text-center tab-btn-active transition truncate px-1">
           🚌 路線搜尋
         </button>
-        <button type="button" onclick="switchTab('stops')" id="nav-stops" class="min-h-[42px] py-2.5 text-center border-b-3 border-transparent hover:bg-slate-50 transition">
+        <button type="button" onclick="switchTab('stops')" id="nav-stops" class="min-h-[42px] py-2.5 text-center border-b-3 border-transparent hover:bg-slate-50 transition truncate px-1">
           🚏 站柱查詢
         </button>
-        <button type="button" onclick="switchTab('planner')" id="nav-planner" class="min-h-[42px] py-2.5 text-center border-b-3 border-transparent hover:bg-slate-50 transition">
-          🧭 點對點規劃
+        <button type="button" onclick="switchTab('planner')" id="nav-planner" class="min-h-[42px] py-2.5 text-center border-b-3 border-transparent hover:bg-slate-50 transition truncate px-1">
+          🧭 規劃/轉乘
         </button>
-        <button type="button" onclick="switchTab('fleet')" id="nav-fleet" class="min-h-[42px] py-2.5 text-center border-b-3 border-transparent hover:bg-slate-50 transition">
+        <button type="button" onclick="switchTab('reports')" id="nav-reports" class="min-h-[42px] py-2.5 text-center border-b-3 border-transparent hover:bg-slate-50 transition truncate px-1 flex items-center justify-center gap-1">
+          <span>📢 實時報料</span>
+          <span id="navReportCountPill" class="px-1.5 py-0.2 rounded-full bg-rose-100 text-[#E31837] font-mono text-[10px] font-black">0</span>
+        </button>
+        <button type="button" onclick="switchTab('fleet')" id="nav-fleet" class="min-h-[42px] py-2.5 text-center border-b-3 border-transparent hover:bg-slate-50 transition truncate px-1">
           🚐 車隊資料
         </button>
       </div>
     </nav>
   </header>
 
-  <!-- GLOBAL LIVE TRAFFIC & DIVERSION BANNER -->
-  <div id="globalTrafficAlertBanner" class="max-w-4xl mx-auto px-3 sm:px-4 pt-3 hidden"></div>
+  <!-- GENERAL NOTICE CENTER DRAWER PANEL (一般級通知中心) -->
+  <div id="generalNoticeCenterDrawer" class="max-w-4xl mx-auto px-3 sm:px-4 pt-3 hidden">
+    <div class="bg-white border-2 border-sky-300 rounded-2xl p-3.5 shadow-md space-y-2.5">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-900 text-[11px] font-black">🔔 一般級通告通知中心</span>
+          <span class="text-xs text-slate-500 font-bold">車站臨時遷移 · 新增特別班次 · 服務調整</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="requestAdminAccess('alerts')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 text-[11px] font-extrabold">
+            ＋ 發佈通告
+          </button>
+          <button type="button" onclick="toggleGeneralNoticeCenter(false)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-black">
+            收合 ✕
+          </button>
+        </div>
+      </div>
+      <div id="generalNoticeListContainer" class="space-y-2 max-h-64 overflow-y-auto custom-scrollbar"></div>
+    </div>
+  </div>
 
   <!-- MAIN CONTAINER -->
   <main class="max-w-4xl mx-auto px-3 sm:px-4 pt-3.5">
@@ -221,7 +425,7 @@
             class="min-h-[42px] px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-2xs active:scale-95 transition shrink-0 flex items-center gap-1"
           >
             <span>＋</span>
-            <span>新增巴士站</span>
+            <span>新增/編輯站</span>
           </button>
         </div>
 
@@ -239,13 +443,13 @@
       <div id="stopListContainer" class="space-y-2.5"></div>
     </section>
 
-    <!-- ==================== TAB 3: 點對點規劃 (POINT-TO-POINT PLANNER) ==================== -->
+    <!-- ==================== TAB 3: 點對點規劃 & 車費轉乘優惠計算 (PLANNER & BBI) ==================== -->
     <section id="tab-planner" class="hidden space-y-3.5">
       <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-200/90 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-black text-slate-900">點對點直達巴士路線搜尋</h2>
-            <p class="text-xs text-slate-500">整合即時交通改道通知、頭尾車時間表、上車站 ETA 及預計到達時間</p>
+            <h2 class="text-base font-black text-slate-900">點對點路線規劃 &amp; 轉乘優惠自動計算</h2>
+            <p class="text-xs text-slate-500">自動搜尋「直達路線」及「八達通/電子支付轉乘優惠組合」，計算折實總車費</p>
           </div>
           <button
             type="button"
@@ -277,104 +481,196 @@
         </div>
       </div>
 
+      <!-- 獨立八達通/電子支付轉乘優惠試算器 (Standalone BBI Fare Calculator) -->
+      <div class="bg-gradient-to-br from-emerald-50 to-teal-50/70 p-4 rounded-2xl border border-emerald-200 shadow-2xs space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-1">
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-black">BBI 轉乘優惠試算器</span>
+            <h3 class="text-sm font-black text-slate-900">💰 兩程路線車費及轉乘優惠計算</h3>
+          </div>
+          <span class="text-[11px] font-bold text-emerald-800">120 分鐘內使用同一張八達通/電子支付</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">第一程乘搭路線 (Leg 1)</label>
+            <select id="bbiLeg1RouteSelect" onchange="calculateStandaloneBbi()" class="w-full px-3 py-2 rounded-xl bg-white border border-emerald-300 text-xs font-extrabold text-slate-800 outline-none"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">第二程轉乘路線 (Leg 2)</label>
+            <select id="bbiLeg2RouteSelect" onchange="calculateStandaloneBbi()" class="w-full px-3 py-2 rounded-xl bg-white border border-emerald-300 text-xs font-extrabold text-slate-800 outline-none"></select>
+          </div>
+        </div>
+
+        <div id="bbiCalculatorResultBox" class="p-3 rounded-xl bg-white border border-emerald-200/90 text-xs"></div>
+      </div>
+
       <div id="plannerResultsContainer" class="space-y-2.5"></div>
     </section>
 
-    <!-- ==================== TAB 4: 車隊資料 (FLEET DATABASE) ==================== -->
-    <section id="tab-fleet" class="hidden space-y-3">
-      <div class="bg-white p-3.5 rounded-2xl shadow-xs border border-slate-200/90 space-y-2.5">
-        <input
-          type="text"
-          id="fleetSearchInput"
-          oninput="renderFleet()"
-          placeholder="搜尋車隊編號（例：5502、6100、11300）、車牌（例：DB 9002、YW 1001）或車廠掛牌..."
-          class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 focus:border-[#E31837] rounded-xl text-sm font-semibold outline-none transition"
-        />
+    <!-- ==================== TAB 4: 實時「報料」系統 (LIVE RIDER & SPOTTER REPORTS) ==================== -->
+    <section id="tab-reports" class="hidden space-y-3.5">
+      <!-- Submit Live Report Form (No Admin Password Required) -->
+      <form onsubmit="submitLiveRiderReport(event)" class="bg-white p-4 rounded-2xl shadow-xs border border-slate-200/90 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-1.5 border-b border-slate-100 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-[#E31837] text-white text-[10px] font-black">LIVE SPOTTER &amp; RIDER FEED</span>
+            <h2 class="text-base font-black text-slate-900">📢 實時路面及班次「報料」</h2>
+          </div>
+          <span class="text-[11px] font-bold text-emerald-700">免登入即時發佈 · 乘客互助回報</span>
+        </div>
 
-        <!-- Fleet Company Chips -->
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-xs">
-          <button type="button" onclick="setFleetCompanyFilter('ALL')" data-fc="ALL" class="fc-chip px-3 py-1.5 rounded-full font-extrabold bg-slate-900 text-white shrink-0">全部車隊</button>
-          <button type="button" onclick="setFleetCompanyFilter('WKB')" data-fc="WKB" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">WKB</button>
-          <button type="button" onclick="setFleetCompanyFilter('WSB')" data-fc="WSB" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">WSB</button>
-          <button type="button" onclick="setFleetCompanyFilter('CLT')" data-fc="CLT" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">CLT</button>
-          <button type="button" onclick="setFleetCompanyFilter('WJS')" data-fc="WJS" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">WJS</button>
-          <button type="button" onclick="setFleetCompanyFilter('CERT')" data-fc="CERT" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">CERT 緊急車輛</button>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">報料類型 *</label>
+            <select id="reportCategorySelect" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-extrabold text-xs outline-none focus:border-[#E31837]">
+              <option value="full_skip">🚫 頂閘飛站 / 客滿留後</option>
+              <option value="traffic_delay">🚦 嚴重塞車 / 班次延誤</option>
+              <option value="special_bus">📸 特見派車 / 加班車</option>
+              <option value="road_block">🚧 突發封路 / 臨時改道</option>
+              <option value="stop_issue">🚏 站柱/候車亭設施損壞</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">涉及路線 (選填)</label>
+            <input id="reportRouteInput" type="text" placeholder="例：21、11、A11" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-mono font-black uppercase text-xs outline-none focus:border-[#E31837]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">站柱 / 車牌 / 車隊編號 (選填)</label>
+            <input id="reportSpotTagInput" type="text" placeholder="例：站柱1007 / ZD 645 / 59000" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-mono font-bold text-xs outline-none focus:border-[#E31837]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">現場情況描述 *</label>
+          <textarea
+            id="reportContentInput"
+            rows="2"
+            required
+            placeholder="例：平安道往伯利恆方向嚴重塞車，21號線 59000 (ZD 645) 剛於加利利商場頂閘飛站，後面緊隨加班車..."
+            class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 text-xs font-medium outline-none focus:border-[#E31837]"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-2">
+            <input id="reportNicknameInput" type="text" placeholder="報料人暱稱 (預設：熱心乘客)" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-300 text-xs font-semibold outline-none w-44" />
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#E31837] hover:bg-rose-700 text-white text-xs font-extrabold shadow-xs active:scale-95 transition">
+            📢 立即發佈實時報料
+          </button>
+        </div>
+      </form>
+
+      <!-- Filter & Live Reports Feed -->
+      <div class="bg-white p-3.5 rounded-2xl shadow-xs border border-slate-200/90 space-y-2.5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs">
+            <button type="button" onclick="setReportFilter('ALL')" data-rf="ALL" class="rf-chip px-3 py-1 rounded-full font-extrabold bg-slate-900 text-white shrink-0">全部報料</button>
+            <button type="button" onclick="setReportFilter('full_skip')" data-rf="full_skip" class="rf-chip px-3 py-1 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">🚫 飛站/滿座</button>
+            <button type="button" onclick="setReportFilter('traffic_delay')" data-rf="traffic_delay" class="rf-chip px-3 py-1 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">🚦 塞車延誤</button>
+            <button type="button" onclick="setReportFilter('special_bus')" data-rf="special_bus" class="rf-chip px-3 py-1 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">📸 特見派車</button>
+            <button type="button" onclick="setReportFilter('road_block')" data-rf="road_block" class="rf-chip px-3 py-1 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">🚧 封路改道</button>
+          </div>
+          <span id="reportTotalCounter" class="text-[11px] font-bold text-slate-500"></span>
         </div>
       </div>
 
-      <div id="fleetListContainer" class="space-y-2"></div>
+      <div id="liveReportsFeedContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== TAB 5: 車隊資料 (FLEET DATABASE) ==================== -->
+    <section id="tab-fleet" class="hidden space-y-3">
+      <div class="bg-white p-3.5 rounded-2xl shadow-xs border border-slate-200/90 space-y-2.5">
+        <div class="flex items-center gap-2">
+          <div class="relative flex items-center flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round"></path>
+            </svg>
+            <input
+              type="text"
+              id="fleetSearchInput"
+              oninput="renderFleet()"
+              placeholder="搜尋車隊編號（例：59000）、香港車牌（例：ZD 645）或車廠..."
+              class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 focus:border-[#E31837] rounded-xl text-sm font-semibold outline-none transition"
+            />
+          </div>
+          <button
+            type="button"
+            onclick="requestAdminAccess('fleet')"
+            class="min-h-[42px] px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-extrabold shrink-0 active:scale-95 transition"
+          >
+            ＋ 管理車隊
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-xs">
+          <button type="button" onclick="setFleetCompanyFilter('ALL')" data-fc="ALL" class="fc-chip px-3 py-1.5 rounded-full font-extrabold bg-slate-900 text-white shrink-0">全部車隊</button>
+          <button type="button" onclick="setFleetCompanyFilter('WKB')" data-fc="WKB" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">WKB 和光</button>
+          <button type="button" onclick="setFleetCompanyFilter('CLT')" data-fc="CLT" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">CLT 環城通</button>
+          <button type="button" onclick="setFleetCompanyFilter('WSB')" data-fc="WSB" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">WSB 和城</button>
+          <button type="button" onclick="setFleetCompanyFilter('WAE')" data-fc="WAE" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">WAE 機場</button>
+          <button type="button" onclick="setFleetCompanyFilter('CERT')" data-fc="CERT" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">CERT 應變</button>
+        </div>
+      </div>
+
+      <div id="fleetListContainer" class="space-y-2.5"></div>
     </section>
 
   </main>
 
-  <!-- ==================== MODAL 1: ROUTE ITINERARY, TIMETABLE & LIVE STOP ETA ==================== -->
+  <!-- ==================== MODAL 1: ROUTE ITINERARY & LIVE ETA ==================== -->
   <div id="routeDetailModal" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl border border-slate-200/30">
-      <div class="p-4 sm:p-5 bg-slate-900 text-white flex items-start justify-between gap-3 shrink-0">
-        <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="modalRouteBadge" class="px-3 py-1 rounded-xl font-black text-xl tracking-tight shadow-xs">11</span>
-            <span id="modalRouteOps" class="text-xs font-bold bg-slate-700 px-2 py-0.5 rounded-md">WKB</span>
-            <span id="modalRouteCat" class="text-xs font-bold bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded-md"></span>
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600/80 text-[10px] font-bold text-white">
-              <span class="w-1.5 h-1.5 rounded-full bg-white live-indicator"></span>
-              <span>未來三班即時預報</span>
-            </span>
+    <div class="bg-white w-full max-w-2xl max-h-[90vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 bg-slate-900 text-white flex items-start justify-between gap-3 shrink-0">
+        <div class="flex items-start gap-3 min-w-0">
+          <div id="modalRouteBadge" class="px-3 py-1 rounded-xl font-black text-xl tracking-tight shadow-xs op-wkb shrink-0">11</div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap text-xs">
+              <span id="modalRouteOps" class="font-extrabold text-amber-300">WKB</span>
+              <span class="text-slate-500">·</span>
+              <span id="modalRouteCat" class="text-slate-300 font-bold">常規路線</span>
+            </div>
+            <h3 id="modalRouteDir" class="text-base sm:text-lg font-black leading-snug mt-0.5 truncate">路線方向</h3>
+            <p id="modalRouteSummary" class="text-[11px] text-slate-300 mt-0.5 truncate"></p>
           </div>
-          <h2 id="modalRouteDir" class="text-base sm:text-lg font-black mt-1.5 leading-snug">山頂 &lt;--&gt; 平安邨</h2>
-          <p id="modalRouteSummary" class="text-xs text-slate-300 mt-0.5">全程收費: $4 ｜ 班次: 20 分鐘</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onclick="editCurrentModalRoute()"
-            class="min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition"
-          >
-            ✏️ 編輯路線
+          <button type="button" onclick="editCurrentModalRoute()" class="px-2.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black">
+            ✏️ 編輯走線
           </button>
-          <button
-            type="button"
-            onclick="closeRouteModal()"
-            class="min-w-[38px] min-h-[38px] p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-lg leading-none flex items-center justify-center"
-            aria-label="關閉路線詳情"
-          >
-            ✕
-          </button>
+          <button type="button" onclick="closeRouteModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-base">✕</button>
         </div>
       </div>
 
       <div id="modalDirTabs" class="grid grid-cols-2 border-b border-slate-200 bg-slate-50 text-xs font-extrabold shrink-0"></div>
-
-      <div id="modalTimelineBody" class="p-4 sm:p-5 overflow-y-auto custom-scrollbar flex-1"></div>
+      <div id="modalTimelineBody" class="p-4 overflow-y-auto custom-scrollbar flex-1"></div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: ADMIN PASSWORD GATE MODAL ==================== -->
-  <div id="adminPasswordModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-    <form onsubmit="verifyAdminPassword(event)" class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg font-black">
-            🔐
-          </div>
-          <div>
-            <span class="px-2 py-0.5 rounded bg-slate-900 text-amber-300 text-[10px] font-black">ADMIN SECURITY</span>
-            <h3 class="text-base font-black text-slate-900 mt-0.5">管理員密碼驗證</h3>
-          </div>
+  <!-- ==================== MODAL 2: ADMIN PASSWORD GATE ==================== -->
+  <div id="adminPasswordModal" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <form onsubmit="verifyAdminPassword(event)" class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <div>
+          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-950 text-[10px] font-black">SECURITY GATE</span>
+          <h3 class="text-base font-black text-slate-900 mt-0.5">🔐 管理員身分驗證</h3>
         </div>
         <button type="button" onclick="closeAdminPasswordModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
       </div>
 
-      <div class="space-y-2">
-        <label class="block text-xs font-bold text-slate-600">請輸入管理員密碼以進入後台中心</label>
+      <p class="text-xs text-slate-600">請輸入管理員密碼以管理分級通告、走線站序、巴士站柱及車隊資料（預設密碼：<code class="font-mono font-bold text-slate-900">wtc8888</code>）。</p>
+
+      <div>
         <input
           id="adminPasswordInput"
           type="password"
           required
-          placeholder="預設密碼：wtc8888"
-          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#E31837] font-mono text-sm font-bold outline-none"
+          placeholder="請輸入管理員密碼"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 font-mono text-sm font-bold outline-none focus:border-[#E31837]"
         />
-        <p id="adminPasswordError" class="hidden text-xs font-bold text-[#E31837]">❌ 密碼錯誤，請重新輸入（預設密碼：wtc8888）</p>
+        <p id="adminPasswordError" class="hidden text-xs font-extrabold text-[#E31837] mt-1.5">❌ 密碼錯誤，請重新輸入</p>
       </div>
 
       <div class="flex justify-end gap-2 pt-1">
@@ -420,7 +716,7 @@
           🚐 車隊及車牌
         </button>
         <button type="button" onclick="switchAdminSubTab('security')" id="admin-subtab-security" class="py-3 px-1 text-center border-b-3 border-transparent text-slate-600 hover:bg-slate-100 truncate">
-          💾 備份/分享
+          🚏 站柱/備份
         </button>
       </div>
 
@@ -484,46 +780,54 @@
           </form>
 
           <form onsubmit="saveAdminTrafficAlert(event)" class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="text-sm font-black text-slate-900">發佈即時交通與改道通知</h4>
-              <span class="text-[11px] font-bold text-amber-800">即時同步至點對點搜尋及路線頁</span>
+            <div class="flex items-center justify-between flex-wrap gap-1">
+              <h4 class="text-sm font-black text-slate-900">發佈分級交通與改道通告</h4>
+              <span class="text-[11px] font-bold text-amber-800">支援「緊急級（紅色置頂）」與「一般級（通知中心）」</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">通知類型 *</label>
-                <select id="adminAlertType" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-bold text-xs outline-none">
-                  <option value="diversion">🚧 臨時改道通知</option>
-                  <option value="traffic">⚠️ 交通擠塞延誤</option>
-                  <option value="special">📢 特別班次安排</option>
-                  <option value="stop_suspend">🛑 巴士站臨時停用</option>
+                <label class="block text-xs font-bold text-slate-600 mb-1">通告緊急級別 *</label>
+                <select id="adminAlertSeverity" onchange="syncAlertTypeOptionsBySeverity()" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-black text-xs outline-none">
+                  <option value="emergency">🚨 緊急級（紅色橫幅置頂）</option>
+                  <option value="general">🔔 一般級（收納於通知中心）</option>
                 </select>
               </div>
-              <div class="sm:col-span-2">
-                <label class="block text-xs font-bold text-slate-600 mb-1">受影響路線 (逗號分隔，留空代表全線) *</label>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">通知分類 *</label>
+                <select id="adminAlertType" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-bold text-xs outline-none">
+                  <option value="typhoon">🌀 颱風/惡劣天氣停駛</option>
+                  <option value="accident_closure">🚨 嚴重交通意外封路</option>
+                  <option value="diversion">🚧 緊急臨時改道</option>
+                  <option value="stop_relocate">🚏 車站臨時遷移</option>
+                  <option value="special">📢 新增特別班次</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">受影響路線 (留空代表全線)</label>
                 <input id="adminAlertRoutes" type="text" placeholder="例：11, 1X, 21, A11" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-mono font-bold text-xs uppercase outline-none" />
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">通知標題 *</label>
-              <input id="adminAlertTitle" type="text" required placeholder="例：伯利恆山道道路工程臨時改道" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-bold text-xs outline-none" />
+              <label class="block text-xs font-bold text-slate-600 mb-1">通告標題 *</label>
+              <input id="adminAlertTitle" type="text" required placeholder="例：八號烈風或暴風信號生效 — 日間路線陸續暫停服務" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-bold text-xs outline-none" />
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">改道詳情 / 受影響站點說明 *</label>
-              <textarea id="adminAlertDetail" rows="2" required placeholder="例：受路面工程影響，路線 11 往平安邨方向臨時不停「亞倫臺」站，預計行車時間延長約 5 分鐘。" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-medium outline-none"></textarea>
+              <label class="block text-xs font-bold text-slate-600 mb-1">通告詳情 / 受影響站點與應變安排 *</label>
+              <textarea id="adminAlertDetail" rows="2" required placeholder="例：受路面工程/惡劣天氣影響，路線 11 往平安邨方向臨時不停「亞倫臺」站，請乘客留意最新安排。" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-medium outline-none"></textarea>
             </div>
 
             <div class="flex justify-end">
               <button type="submit" class="px-4 py-2 rounded-xl bg-[#E31837] hover:bg-rose-700 text-white text-xs font-extrabold shadow-xs active:scale-95 transition">
-                ＋ 發佈交通通知
+                ＋ 發佈分級通告
               </button>
             </div>
           </form>
 
           <div class="space-y-2">
-            <h4 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">現有即時交通及改道通知列表</h4>
+            <h4 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">現有分級通告管理（可一鍵切換緊急級 / 一般級）</h4>
             <div id="adminAlertListContainer" class="space-y-2"></div>
           </div>
         </div>
@@ -788,8 +1092,34 @@
           </div>
         </div>
 
-        <!-- ADMIN SUBTAB 5: BACKUP EXPORT/IMPORT, SHARE LINK & SECURITY PASSWORD -->
+        <!-- ADMIN SUBTAB 5: STOP MANAGEMENT, BACKUP EXPORT/IMPORT, SHARE LINK & SECURITY PASSWORD -->
         <div id="admin-panel-security" class="hidden space-y-4">
+          <!-- Bus Stop Management & Quick Edit List -->
+          <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              <div>
+                <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-black">BUS STOP DIRECTORY</span>
+                <h4 class="text-sm font-black text-slate-900 mt-1">🚏 巴士站柱新增、編輯與覆蓋管理</h4>
+                <p class="text-xs text-slate-600">可搜尋任何現有站柱進行「編輯／覆蓋」，修改編號時會自動更新所有路線走線</p>
+              </div>
+              <button type="button" onclick="closeAdminCenterModal(); openAdminAddStopModal(null);" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shrink-0 shadow-2xs">
+                ＋ 新增巴士站柱
+              </button>
+            </div>
+
+            <div class="relative flex items-center">
+              <input
+                type="text"
+                id="adminStopQuickSearchInput"
+                oninput="renderAdminStopManageList()"
+                placeholder="輸入站柱編號或中英文站名快速篩選..."
+                class="w-full px-3 py-2 rounded-xl bg-white border border-emerald-300 text-xs font-bold outline-none focus:border-emerald-600"
+              />
+            </div>
+
+            <div id="adminStopManageList" class="space-y-1.5 max-h-56 overflow-y-auto custom-scrollbar pr-1"></div>
+          </div>
+
           <!-- Excel / JSON Export & Zero-Config Share Link Card -->
           <div class="p-3.5 rounded-2xl bg-blue-50/80 border border-blue-200 space-y-3">
             <div>
@@ -815,16 +1145,6 @@
                 <input type="file" id="jsonRestoreInput" accept=".json" class="hidden" onchange="importDatabaseFromJson(event)" />
               </label>
             </div>
-          </div>
-
-          <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-3">
-            <div>
-              <h4 class="text-sm font-black text-slate-900">🚏 巴士站柱新增與管理</h4>
-              <p class="text-xs text-slate-600">新增站柱並綁定至現有路線，或於「站柱查詢」刪除站柱</p>
-            </div>
-            <button type="button" onclick="closeAdminCenterModal(); openAdminAddStopModal();" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold shrink-0">
-              ＋ 新增巴士站柱
-            </button>
           </div>
 
           <form onsubmit="changeAdminPassword(event)" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
@@ -854,21 +1174,51 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 4: ADMIN ADD BUS STOP ==================== -->
+  <!-- ==================== MODAL 4: ADMIN ADD / EDIT / OVERWRITE BUS STOP ==================== -->
   <div id="adminStopModal" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-    <form onsubmit="saveAdminCustomStop(event)" class="bg-white w-full max-w-lg rounded-3xl p-5 shadow-2xl space-y-3.5 max-h-[90vh] overflow-y-auto">
+    <form onsubmit="saveAdminCustomStop(event)" class="bg-white w-full max-w-lg rounded-3xl p-5 shadow-2xl space-y-3.5 max-h-[92vh] overflow-y-auto custom-scrollbar">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
         <div>
-          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-black">STOP MANAGEMENT 站柱管理</span>
-          <h3 class="text-lg font-black text-slate-900 mt-0.5">新增巴士站柱</h3>
+          <span id="adminStopModalBadge" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-black">STOP MANAGEMENT 站柱管理</span>
+          <h3 id="adminStopModalTitle" class="text-lg font-black text-slate-900 mt-0.5">新增 / 編輯覆蓋巴士站</h3>
         </div>
         <button type="button" onclick="closeAdminAddStopModal()" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100">✕</button>
       </div>
 
+      <!-- Load existing stop selector -->
+      <div class="p-2.5 rounded-2xl bg-indigo-50/80 border border-indigo-200 space-y-1.5">
+        <label class="block text-[11px] font-black text-indigo-950">🔍 選擇現有站柱載入編輯（留空則為新增）</label>
+        <div class="flex items-center gap-1.5">
+          <select
+            id="adminStopExistingSelect"
+            onchange="handleSelectExistingStopToEdit(this.value)"
+            class="flex-1 px-2.5 py-2 rounded-xl bg-white border border-indigo-300 text-xs font-bold text-slate-800 outline-none"
+          >
+            <option value="">＋ 新增全新巴士站...</option>
+          </select>
+          <button
+            type="button"
+            onclick="resetAdminStopModalForm()"
+            class="px-2.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-[11px] font-extrabold text-slate-700 shrink-0"
+          >
+            清空新增
+          </button>
+        </div>
+      </div>
+
+      <input type="hidden" id="adminStopOriginalId" value="" />
+
       <div class="grid grid-cols-2 gap-3">
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">站柱編號 (Stop ID) *</label>
-          <input id="adminStopId" type="text" required placeholder="例：1150" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-mono font-black text-sm outline-none" />
+          <input
+            id="adminStopId"
+            type="text"
+            required
+            oninput="checkAdminStopOverwriteWarning()"
+            placeholder="例：1150"
+            class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-mono font-black text-sm outline-none focus:border-[#E31837]"
+          />
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">行車方向 (Bound)</label>
@@ -882,14 +1232,26 @@
         </div>
       </div>
 
+      <!-- Overwrite / Migration Warning Banner -->
+      <div id="adminStopOverwriteWarning" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-[11px] font-extrabold text-amber-950 flex items-center gap-2">
+        <span>⚠️</span>
+        <span id="adminStopOverwriteWarningText">此站柱編號已存在，儲存將覆蓋現有資料</span>
+      </div>
+
       <div>
         <label class="block text-xs font-bold text-slate-600 mb-1">站名 (中文) *</label>
-        <input id="adminStopZh" type="text" required placeholder="例：和天新市鎮廣場，和平道" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-semibold text-sm outline-none" />
+        <input id="adminStopZh" type="text" required placeholder="例：和天新市鎮廣場，和平道" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-semibold text-sm outline-none focus:border-[#E31837]" />
       </div>
 
       <div>
         <label class="block text-xs font-bold text-slate-600 mb-1">Stop Name (English)</label>
-        <input id="adminStopEn" type="text" placeholder="例：Wo Tin New Town Plaza, Peace Road" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-semibold text-sm outline-none" />
+        <input id="adminStopEn" type="text" placeholder="例：Wo Tin New Town Plaza, Peace Road" class="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-300 font-semibold text-sm outline-none focus:border-[#E31837]" />
+      </div>
+
+      <!-- Currently bound routes info box (shown when editing an existing stop) -->
+      <div id="adminStopBoundRoutesBox" class="hidden p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+        <div class="text-[11px] font-bold text-slate-500">目前途經此站柱的路線：</div>
+        <div id="adminStopBoundRoutesBadges" class="flex flex-wrap gap-1"></div>
       </div>
 
       <div>
@@ -899,7 +1261,7 @@
 
       <div class="pt-2 flex justify-end gap-2">
         <button type="button" onclick="closeAdminAddStopModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">取消</button>
-        <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-xs">儲存並新增巴士站</button>
+        <button id="adminStopSubmitBtn" type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-xs">儲存並新增巴士站</button>
       </div>
     </form>
   </div>
@@ -991,6 +1353,34 @@
             </button>
           </div>
         </div>
+
+        <!-- DIRECT GOOGLE SHEET URL IMPORT (直接由 Google 試算表網址匯入覆蓋) -->
+        <div class="p-3.5 rounded-2xl bg-indigo-50/90 border border-indigo-200 space-y-2.5">
+          <div class="flex items-center justify-between flex-wrap gap-1">
+            <span class="font-black text-indigo-950 text-sm">📊 直接由 Google 試算表網址匯入（免下載 Excel）</span>
+            <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-black">AUTO-COVER</span>
+          </div>
+          <p class="text-[11px] text-slate-600 leading-relaxed">
+            已預填你的 Google 試算表連結！只要該試算表權限設為「知道連結的任何人皆可檢視」，點擊下方按鈕即可在瀏覽器直接讀取並自動全量覆蓋路線、站柱、走線及車隊資料：
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="directGoogleSheetUrlInput"
+              type="url"
+              value="https://docs.google.com/spreadsheets/d/1vgObdfRdQUnRYI53P_hcwh6MQwzBtjnc9mZxERhCRhY/edit?usp=sharing"
+              placeholder="貼上 https://docs.google.com/spreadsheets/d/... 網址"
+              class="flex-1 px-3 py-2 rounded-xl bg-white border border-indigo-300 font-mono text-xs outline-none"
+            />
+            <button
+              type="button"
+              id="btnDirectImportSheet"
+              onclick="importDirectlyFromGoogleSheetUrl()"
+              class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold shrink-0 shadow-2xs active:scale-95 transition"
+            >
+              📥 立即從試算表匯入覆蓋
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1003,9 +1393,42 @@
   <script>
     const STORAGE_KEY = 'wtc_transit_db_v4';
     const ETA_MODE_STORAGE_KEY = 'wtc_eta_display_mode_v1';
+    const DARK_MODE_STORAGE_KEY = 'wtc_dark_mode_v1';
     const ADMIN_PASSWORD_KEY = 'wtc_admin_password_v1';
     const GAS_URL_STORAGE_KEY = 'wtc_gas_webapp_url_v1';
+    const DIRECT_SHEET_URL_STORAGE_KEY = 'wtc_direct_gsheet_url_v1';
+    const DEFAULT_USER_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1vgObdfRdQUnRYI53P_hcwh6MQwzBtjnc9mZxERhCRhY/edit?usp=sharing';
     const DEFAULT_ADMIN_PASSWORD = 'wtc8888';
+
+    // ==================== DARK MODE CONTROLLER (深色模式切換) ====================
+    function initDarkMode() {
+      let isDark = false;
+      try {
+        const saved = localStorage.getItem(DARK_MODE_STORAGE_KEY);
+        if (saved === 'dark') isDark = true;
+        else if (saved === 'light') isDark = false;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) isDark = true;
+      } catch (e) {}
+      applyDarkMode(isDark, false);
+    }
+
+    function applyDarkMode(isDark, persist = true) {
+      document.documentElement.classList.toggle('dark', isDark);
+      const icon = document.getElementById('darkModeIcon');
+      const label = document.getElementById('darkModeLabel');
+      if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+      if (label) label.textContent = isDark ? '淺色' : '深色';
+      if (persist) {
+        try { localStorage.setItem(DARK_MODE_STORAGE_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      }
+    }
+
+    function toggleDarkMode() {
+      const nextDark = !document.documentElement.classList.contains('dark');
+      applyDarkMode(nextDark, true);
+      showToast(nextDark ? '🌙 已切換至深色模式' : '☀️ 已切換至淺色模式');
+    }
+    initDarkMode();
 
     const DEFAULT_COMPANIES = [
       { code: "WKB", name: "WKB 和光巴士", colorClass: "op-wkb" },
@@ -1385,19 +1808,52 @@
       alerts: [
         {
           id: "alert-1",
+          severity: "emergency",
           type: "diversion",
           routes: ["11", "14"],
-          title: "伯利恆山道道路工程臨時改道",
-          detail: "受路面重鋪工程影響，路線 11 及 14 往平安邨/迦南地村方向臨時改道，預計行車時間延長約 4 分鐘。",
+          title: "伯利恆山道道路工程緊急臨時改道",
+          detail: "受路面重鋪工程封路影響，路線 11 及 14 往平安邨/迦南地村方向臨時改道，預計行車時間延長約 4 分鐘。",
           updatedAt: "今天 08:30"
         },
         {
           id: "alert-2",
+          severity: "general",
           type: "special",
           routes: ["A11", "A10"],
           title: "機場快線行李架強化班次服務",
           detail: "為配合假期離境高峰，路線 A11 加密至每 12 至 15 分鐘一班，並全線派出雙層行李架巴士。",
           updatedAt: "今天 10:15"
+        },
+        {
+          id: "alert-3",
+          severity: "general",
+          type: "stop_relocate",
+          routes: ["21", "101"],
+          title: "加利利商場巴士站臨時向後遷移 30 米",
+          detail: "配合水管維修工程，站柱 [1004] 加利利商場站臨時向後遷移約 30 米至商場二期門口。",
+          updatedAt: "今天 11:00"
+        }
+      ],
+      reports: [
+        {
+          id: "rep-101",
+          category: "full_skip",
+          route: "21",
+          spotTag: "站柱1004 / 59000 (ZD 645)",
+          content: "早繁客量極高，21號線 59000 剛於加利利商場頂閘飛站，後方約 3 分鐘有空車加班車跟隨。",
+          nickname: "平安道車迷",
+          createdAt: "剛剛",
+          upvotes: 5
+        },
+        {
+          id: "rep-102",
+          category: "special_bus",
+          route: "11",
+          spotTag: "5502 (DB 9002)",
+          content: "訓練巴士 5502 剛於伯利恆市中心調度支援登山路線，冷氣充足！",
+          nickname: "山頂常客",
+          createdAt: "12 分鐘前",
+          upvotes: 3
         }
       ]
     };
@@ -1409,6 +1865,7 @@
       routing: {},
       fleet: [],
       alerts: [],
+      reports: [],
       etaOverrides: {}
     };
 
@@ -1416,12 +1873,14 @@
       activeTab: 'routes',
       opFilter: 'ALL',
       fleetCompanyFilter: 'ALL',
+      reportFilter: 'ALL',
       modalRouteObj: null,
       modalDirIndex: 0,
       pendingDeleteStopId: null,
       etaDisplayMode: 'both',
       isAdminAuthenticated: false,
       pendingAdminSubTab: 'alerts',
+      pendingEditRouteNum: null,
       editorRoutingDirs: [[], []],
       editorActiveDirIdx: 0
     };
@@ -1552,10 +2011,350 @@
       setInterval(() => refreshAllViews(), 20000);
     }
 
+    // ==================== DATABASE PERSISTENCE & TIERED ALERTS ====================
+    function loadDatabase() {
+      let loaded = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) loaded = JSON.parse(raw);
+      } catch (e) {}
+
+      if (loaded && Array.isArray(loaded.routes) && loaded.routes.length > 0) {
+        db = {
+          companies: loaded.companies || structuredClone(DEFAULT_COMPANIES),
+          routes: loaded.routes,
+          stops: loaded.stops || {},
+          routing: loaded.routing || {},
+          fleet: loaded.fleet || [],
+          alerts: loaded.alerts || structuredClone(EMBEDDED_WTC_DATA.alerts),
+          reports: loaded.reports || structuredClone(EMBEDDED_WTC_DATA.reports),
+          etaOverrides: loaded.etaOverrides || {}
+        };
+      } else {
+        db = structuredClone({
+          ...EMBEDDED_WTC_DATA,
+          etaOverrides: {}
+        });
+      }
+    }
+
+    function persistDatabase() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch (e) {}
+      updateDataBadge();
+      renderTieredAlerts();
+      pushToGoogleSheetIfConnected();
+    }
+
+    function updateDataBadge() {
+      const badge = document.getElementById('dataStatsBadge');
+      if (badge) {
+        badge.textContent = `${db.routes.length} 條路線 · ${Object.keys(db.stops || {}).length} 個站柱 · ${(db.fleet || []).length} 輛巴士`;
+      }
+      const repPill = document.getElementById('navReportCountPill');
+      if (repPill) {
+        repPill.textContent = String((db.reports || []).length);
+      }
+    }
+
+    function normalizeAlertSeverity(alertObj) {
+      if (alertObj && (alertObj.severity === 'emergency' || alertObj.severity === 'general')) {
+        return alertObj.severity;
+      }
+      const t = String(alertObj?.type || '');
+      if (t === 'typhoon' || t === 'accident_closure' || t === 'diversion') return 'emergency';
+      return 'general';
+    }
+
+    function getAlertsForRoutes(routeList) {
+      const alerts = db.alerts || [];
+      if (!routeList || routeList.length === 0) return alerts;
+      const upperSet = new Set(routeList.map(r => String(r).toUpperCase()));
+      return alerts.filter(a => {
+        if (!a.routes || a.routes.length === 0) return true;
+        return a.routes.some(r => upperSet.has(String(r).toUpperCase()));
+      });
+    }
+
+    function renderTieredAlerts() {
+      const alerts = db.alerts || [];
+      const emergencyAlerts = alerts.filter(a => normalizeAlertSeverity(a) === 'emergency');
+      const generalAlerts = alerts.filter(a => normalizeAlertSeverity(a) === 'general');
+
+      // 1. Emergency Top Red Banner (緊急級紅色橫幅置頂)
+      const topBanner = document.getElementById('emergencyTopBannerContainer');
+      if (topBanner) {
+        if (emergencyAlerts.length === 0) {
+          topBanner.innerHTML = '';
+        } else {
+          const typeLabels = {
+            typhoon: '🌀 颱風停駛警報',
+            accident_closure: '🚨 嚴重交通意外封路',
+            diversion: '🚧 緊急臨時改道'
+          };
+          topBanner.innerHTML = emergencyAlerts.map(a => `
+            <div class="bg-[#E31837] text-white border-b border-rose-900/50 px-3 sm:px-4 py-2 shadow-md">
+              <div class="max-w-4xl mx-auto flex items-start sm:items-center justify-between gap-2 text-xs">
+                <div class="flex items-start sm:items-center gap-2 min-w-0 flex-1">
+                  <span class="px-2 py-0.5 rounded bg-white text-[#E31837] font-black text-[10px] shrink-0 animate-pulse">
+                    ${typeLabels[a.type] || '🚨 緊急級通告'}
+                  </span>
+                  <div class="min-w-0">
+                    <span class="font-black">${escapeHtml(a.title)}</span>
+                    ${a.routes && a.routes.length > 0 ? `<span class="ml-1.5 px-1.5 py-0.2 rounded bg-rose-950/60 text-amber-300 font-mono text-[10px] font-black">${escapeHtml(a.routes.join(', '))}</span>` : ''}
+                    <span class="text-rose-100 ml-1.5 hidden sm:inline">${escapeHtml(a.detail)}</span>
+                  </div>
+                </div>
+                <button type="button" onclick="requestAdminAccess('alerts')" class="px-2 py-0.5 rounded bg-rose-950/50 hover:bg-rose-950 text-amber-200 text-[10px] font-extrabold shrink-0">
+                  詳情/管理
+                </button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      // 2. General Notice Center Badge & Drawer (一般級通知中心)
+      const countBadge = document.getElementById('generalNoticeCountBadge');
+      if (countBadge) countBadge.textContent = String(generalAlerts.length);
+
+      const summaryText = document.getElementById('headerAlertSummaryText');
+      if (summaryText) {
+        summaryText.textContent = generalAlerts.length > 0
+          ? `通知中心 (${generalAlerts.length})：${generalAlerts[0].title}`
+          : '一般級交通通知中心（目前無特別遷移通知）';
+      }
+
+      const listContainer = document.getElementById('generalNoticeListContainer');
+      if (listContainer) {
+        if (generalAlerts.length === 0) {
+          listContainer.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 text-center text-xs text-slate-400">目前沒有一般級通知（車站臨時遷移、新增特別班次）</div>`;
+        } else {
+          const genLabels = {
+            stop_relocate: '🚏 車站臨時遷移',
+            special: '📢 新增特別班次'
+          };
+          listContainer.innerHTML = generalAlerts.map(a => `
+            <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200 text-xs space-y-1">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded bg-sky-600 text-white text-[10px] font-black">${genLabels[a.type] || '🔔 一般通告'}</span>
+                  ${a.routes && a.routes.length > 0 ? `<span class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 font-mono text-[10px] font-black">${escapeHtml(a.routes.join(', '))}</span>` : ''}
+                </div>
+                <span class="text-[10px] text-slate-400 font-semibold">${escapeHtml(a.updatedAt || '')}</span>
+              </div>
+              <div class="font-black text-slate-900">${escapeHtml(a.title)}</div>
+              <p class="text-slate-600 leading-relaxed">${escapeHtml(a.detail)}</p>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function toggleGeneralNoticeCenter(forceState = null) {
+      const drawer = document.getElementById('generalNoticeCenterDrawer');
+      if (!drawer) return;
+      if (typeof forceState === 'boolean') {
+        drawer.classList.toggle('hidden', !forceState);
+      } else {
+        drawer.classList.toggle('hidden');
+      }
+    }
+
+    // ==================== GOOGLE APPS SCRIPT CLOUD SYNC & ZERO-CONFIG SHARE ====================
+    function getGasWebAppUrl() {
+      try { return localStorage.getItem(GAS_URL_STORAGE_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function consumeUrlSyncParam() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const syncParam = params.get('sync');
+        if (syncParam) {
+          let decoded = syncParam.trim();
+          try {
+            if (!decoded.startsWith('http')) decoded = atob(decoded);
+          } catch (e) {}
+          if (decoded.startsWith('http')) {
+            localStorage.setItem(GAS_URL_STORAGE_KEY, decoded);
+            const cleanUrl = window.location.origin + window.location.pathname;
+            window.history.replaceState({}, document.title, cleanUrl);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function buildZeroConfigShareUrl() {
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      const gasUrl = getGasWebAppUrl();
+      if (!gasUrl) return baseUrl;
+      return `${baseUrl}?sync=${encodeURIComponent(gasUrl)}`;
+    }
+
+    function copyZeroConfigShareLink() {
+      const shareUrl = buildZeroConfigShareUrl();
+      const previewEl = document.getElementById('zeroConfigShareUrlPreview');
+      if (previewEl) previewEl.value = shareUrl;
+      copyTextToClipboard(shareUrl, getGasWebAppUrl()
+        ? '🔗 已複製免設定雲端同步分享連結！'
+        : '🔗 已複製本頁面分享連結（設定試算表網址後將自動附帶同步參數）');
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(successMsg);
+      } catch (e) {
+        showToast('⚠️ 複製失敗，請手動選取複製');
+      }
+    }
+
+    function setSyncIndicatorState(mode) {
+      const dot = document.getElementById('sync-status-dot');
+      const label = document.getElementById('gasStatusLabel');
+      if (dot) {
+        dot.className = mode === 'connected'
+          ? 'w-2 h-2 rounded-full bg-emerald-400 shrink-0 live-indicator'
+          : mode === 'syncing'
+          ? 'w-2 h-2 rounded-full bg-amber-400 shrink-0 animate-ping'
+          : 'w-2 h-2 rounded-full bg-slate-400 shrink-0';
+      }
+      if (label) {
+        label.textContent = mode === 'connected'
+          ? '已連線雲端試算表 (即時同步中)'
+          : mode === 'syncing'
+          ? '正在同步資料...'
+          : '本地離線快取模式';
+      }
+    }
+
+    function openGoogleSyncModal() {
+      const urlInput = document.getElementById('gasWebAppUrlInput');
+      const sharePreview = document.getElementById('zeroConfigShareUrlPreview');
+      if (urlInput) urlInput.value = getGasWebAppUrl();
+      if (sharePreview) sharePreview.value = buildZeroConfigShareUrl();
+      document.getElementById('googleSyncModal').classList.remove('hidden');
+    }
+
+    function closeGoogleSyncModal() {
+      document.getElementById('googleSyncModal').classList.add('hidden');
+    }
+
+    function saveGasWebAppUrl() {
+      const val = (document.getElementById('gasWebAppUrlInput')?.value || '').trim();
+      try { localStorage.setItem(GAS_URL_STORAGE_KEY, val); } catch (e) {}
+      const sharePreview = document.getElementById('zeroConfigShareUrlPreview');
+      if (sharePreview) sharePreview.value = buildZeroConfigShareUrl();
+      if (val) {
+        syncFromGoogleSheetNow();
+      } else {
+        setSyncIndicatorState('offline');
+        showToast('已清除雲端試算表連線網址');
+      }
+    }
+
+    function initGoogleCloudSync() {
+      const url = getGasWebAppUrl();
+      if (url) {
+        setSyncIndicatorState('connected');
+        syncFromGoogleSheetNow(true);
+      } else {
+        setSyncIndicatorState('offline');
+      }
+    }
+
+    async function syncFromGoogleSheetNow(silent = false) {
+      const url = getGasWebAppUrl();
+      if (!url) {
+        if (!silent) showToast('請先輸入 Google Apps Script 部署網址 (/exec)');
+        return;
+      }
+      setSyncIndicatorState('syncing');
+      try {
+        const res = await fetch(`${url}?action=getAll`);
+        const json = await res.json();
+        if (json && json.status === 'ok' && json.data && Array.isArray(json.data.routes)) {
+          db = {
+            companies: json.data.companies || db.companies,
+            routes: json.data.routes,
+            stops: json.data.stops || db.stops,
+            routing: json.data.routing || db.routing,
+            fleet: json.data.fleet || db.fleet,
+            alerts: json.data.alerts || db.alerts,
+            reports: json.data.reports || db.reports,
+            etaOverrides: json.data.etaOverrides || db.etaOverrides
+          };
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+          updateDataBadge();
+          renderTieredAlerts();
+          refreshAllViews();
+          populatePlannerSelects();
+          populateBbiStandaloneSelects();
+          setSyncIndicatorState('connected');
+          if (!silent) showToast('☁️ 已從 Google 試算表同步最新資料！');
+        } else {
+          setSyncIndicatorState('connected');
+        }
+      } catch (err) {
+        setSyncIndicatorState('offline');
+        if (!silent) showToast('⚠️ 無法連線至 Google Apps Script 網址');
+      }
+    }
+
+    async function pushToGoogleSheetIfConnected() {
+      const url = getGasWebAppUrl();
+      if (!url) return;
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'saveAll', data: db })
+        });
+      } catch (e) {}
+    }
+
+    function copyGasBackendCode() {
+      const code = `function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('WTC_JSON_DB') || ss.insertSheet('WTC_JSON_DB');
+  var raw = sheet.getRange('A1').getValue();
+  var data = raw ? JSON.parse(raw) : null;
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', data: data }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('WTC_JSON_DB') || ss.insertSheet('WTC_JSON_DB');
+  var body = JSON.parse(e.postData.contents);
+  if (body && body.data) {
+    sheet.getRange('A1').setValue(JSON.stringify(body.data));
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+      copyTextToClipboard(code, '📋 已複製 Code.gs 後端代碼！');
+    }
+
+    function copyFullAppHtmlForGas() {
+      copyTextToClipboard('<!DOCTYPE html>\n' + document.documentElement.outerHTML, '📄 已複製完整 Index.html 網頁代碼！');
+    }
+
     function refreshAllViews() {
       if (state.activeTab === 'routes') renderRoutes();
       if (state.activeTab === 'stops') renderStops();
       if (state.activeTab === 'planner') runPointToPointSearch();
+      if (state.activeTab === 'reports') renderLiveReportsFeed();
+      if (state.activeTab === 'fleet') renderFleet();
       if (!document.getElementById('routeDetailModal').classList.contains('hidden')) {
         renderModalItinerary();
       }
@@ -1567,404 +2366,96 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      initDarkMode();
       consumeUrlSyncParam();
       loadDatabase();
       loadEtaDisplayMode();
       updateDataBadge();
-      renderGlobalTrafficBanner();
+      renderTieredAlerts();
       renderOperatorChips();
       startLiveClock();
       renderRoutes();
       renderStops();
       populatePlannerSelects();
+      populateBbiStandaloneSelects();
+      renderLiveReportsFeed();
       renderFleet();
       initGoogleCloudSync();
+      autoImportUserGoogleSheetOnBoot();
     });
 
-    function consumeUrlSyncParam() {
+    function extractGoogleSheetId(url) {
+      const m = String(url || '').match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      return m ? m[1] : null;
+    }
+
+    async function autoImportUserGoogleSheetOnBoot() {
+      const inputEl = document.getElementById('directGoogleSheetUrlInput');
+      let targetUrl = DEFAULT_USER_SHEET_URL;
       try {
-        const params = new URLSearchParams(window.location.search);
-        const syncUrl = params.get('sync');
-        if (syncUrl && syncUrl.startsWith('http')) {
-          localStorage.setItem(GAS_URL_STORAGE_KEY, syncUrl.trim());
-          params.delete('sync');
-          const cleanSearch = params.toString();
-          const cleanUrl = window.location.pathname + (cleanSearch ? '?' + cleanSearch : '') + window.location.hash;
-          window.history.replaceState({}, '', cleanUrl);
-          setTimeout(() => showToast('🔗 已透過免設定分享連結自動綁定雲端試算表！'), 400);
-        }
+        const saved = localStorage.getItem(DIRECT_SHEET_URL_STORAGE_KEY);
+        if (saved) targetUrl = saved;
       } catch (e) {}
-    }
+      if (inputEl) inputEl.value = targetUrl;
 
-    function buildZeroConfigShareLink() {
-      const gasUrl = getSavedGasUrl();
-      const baseUrl = window.location.origin + window.location.pathname;
-      if (gasUrl) {
-        return `${baseUrl}?sync=${encodeURIComponent(gasUrl)}`;
-      }
-      return window.location.href;
-    }
-
-    function updateZeroConfigSharePreview() {
-      const previewInput = document.getElementById('zeroConfigShareUrlPreview');
-      if (previewInput) {
-        previewInput.value = buildZeroConfigShareLink();
+      if (extractGoogleSheetId(targetUrl)) {
+        await importDirectlyFromGoogleSheetUrl(true);
       }
     }
 
-    function copyZeroConfigShareLink() {
-      const link = buildZeroConfigShareLink();
-      const gasUrl = getSavedGasUrl();
-      copyTextToClipboard(
-        link,
-        gasUrl
-          ? '🔗 已複製免設定分享連結（已內嵌雲端試算表參數）！'
-          : '🔗 已複製目前網址（提示：先設定 Google Apps Script 網址可產生自動雲端同步連結）'
-      );
-    }
+    async function importDirectlyFromGoogleSheetUrl(silent = false) {
+      const inputEl = document.getElementById('directGoogleSheetUrlInput');
+      const btnEl = document.getElementById('btnDirectImportSheet');
+      const rawUrl = (inputEl?.value || DEFAULT_USER_SHEET_URL).trim();
+      const sheetId = extractGoogleSheetId(rawUrl);
 
-    function loadDatabase() {
-      try {
-        const cached = localStorage.getItem(STORAGE_KEY);
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (parsed && Array.isArray(parsed.routes) && parsed.routes.length > 0) {
-            db = {
-              companies: Array.isArray(parsed.companies) && parsed.companies.length > 0
-                ? parsed.companies
-                : structuredClone(DEFAULT_COMPANIES),
-              routes: parsed.routes || [],
-              stops: parsed.stops || {},
-              routing: parsed.routing || {},
-              fleet: parsed.fleet || [],
-              alerts: Array.isArray(parsed.alerts) ? parsed.alerts : structuredClone(EMBEDDED_WTC_DATA.alerts),
-              etaOverrides: parsed.etaOverrides && typeof parsed.etaOverrides === 'object' ? parsed.etaOverrides : {}
-            };
-            return;
-          }
-        }
-      } catch (e) {}
-      db = {
-        ...structuredClone(EMBEDDED_WTC_DATA),
-        etaOverrides: {}
-      };
-    }
-
-    function persistDatabase() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
-      updateDataBadge();
-      renderGlobalTrafficBanner();
-      renderOperatorChips();
-      pushDatabaseToGoogleCloud();
-    }
-
-    function updateDataBadge() {
-      const el = document.getElementById('dataCounterBadge');
-      if (!el) return;
-      const routeCount = db.routes.length;
-      const stopCount = Object.keys(db.stops).length;
-      const fleetCount = db.fleet.length;
-      const alertCount = (db.alerts || []).length;
-      el.textContent = `${routeCount} 路線 · ${stopCount} 站柱 · ${fleetCount} 車輛 · ${alertCount} 交通通知`;
-    }
-
-    function getSavedGasUrl() {
-      try { return localStorage.getItem(GAS_URL_STORAGE_KEY) || ''; } catch (e) { return ''; }
-    }
-
-    function setSyncIndicatorState(status) {
-      const dot = document.getElementById('sync-status-dot');
-      const label = document.getElementById('gasStatusLabel');
-      if (dot) {
-        dot.className = status === 'connected'
-          ? 'w-2 h-2 rounded-full bg-emerald-400 shrink-0'
-          : status === 'syncing'
-          ? 'w-2 h-2 rounded-full bg-amber-300 live-indicator shrink-0'
-          : 'w-2 h-2 rounded-full bg-slate-400 shrink-0';
-      }
-      if (label) {
-        label.textContent = status === 'connected'
-          ? '已連線至 Google 試算表雲端'
-          : status === 'syncing'
-          ? '正在與 Google 雲端同步...'
-          : '本地快取模式（可設定 Google Apps Script 網址）';
-      }
-      updateZeroConfigSharePreview();
-    }
-
-    function initGoogleCloudSync() {
-      const urlInput = document.getElementById('gasWebAppUrlInput');
-      const savedUrl = getSavedGasUrl();
-      if (urlInput && savedUrl) urlInput.value = savedUrl;
-      updateZeroConfigSharePreview();
-
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        setSyncIndicatorState('syncing');
-        google.script.run
-          .withSuccessHandler(cloudDb => {
-            setSyncIndicatorState('connected');
-            if (cloudDb && Array.isArray(cloudDb.routes) && cloudDb.routes.length > 0) {
-              db = cloudDb;
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-              updateDataBadge();
-              renderGlobalTrafficBanner();
-              renderOperatorChips();
-              refreshAllViews();
-              populatePlannerSelects();
-              renderFleet();
-              showToast('☁️ 已從 Google 試算表同步最新路線資料');
-            }
-          })
-          .withFailureHandler(() => setSyncIndicatorState('offline'))
-          .readDatabaseFromSheet();
-      } else if (savedUrl) {
-        syncFromGoogleSheetNow(true);
-      } else {
-        setSyncIndicatorState('offline');
-      }
-    }
-
-    function openGoogleSyncModal() {
-      const urlInput = document.getElementById('gasWebAppUrlInput');
-      if (urlInput) urlInput.value = getSavedGasUrl();
-      updateZeroConfigSharePreview();
-      document.getElementById('googleSyncModal').classList.remove('hidden');
-    }
-
-    function closeGoogleSyncModal() {
-      document.getElementById('googleSyncModal').classList.add('hidden');
-    }
-
-    function saveGasWebAppUrl() {
-      const url = document.getElementById('gasWebAppUrlInput').value.trim();
-      try { localStorage.setItem(GAS_URL_STORAGE_KEY, url); } catch (e) {}
-      updateZeroConfigSharePreview();
-      if (!url) {
-        setSyncIndicatorState('offline');
-        showToast('已清除 Google Apps Script 網址，切換回本地模式');
-        return;
-      }
-      syncFromGoogleSheetNow(false);
-    }
-
-    async function syncFromGoogleSheetNow(silent = false) {
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        setSyncIndicatorState('syncing');
-        google.script.run
-          .withSuccessHandler(cloudDb => {
-            setSyncIndicatorState('connected');
-            if (cloudDb && Array.isArray(cloudDb.routes) && cloudDb.routes.length > 0) {
-              db = cloudDb;
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-              updateDataBadge();
-              renderGlobalTrafficBanner();
-              renderOperatorChips();
-              refreshAllViews();
-              populatePlannerSelects();
-              renderFleet();
-            }
-            if (!silent) showToast('☁️ Google 試算表雲端同步完成！');
-          })
-          .withFailureHandler(() => {
-            setSyncIndicatorState('offline');
-            if (!silent) showToast('⚠️ 無法連線至 Google 試算表');
-          })
-          .readDatabaseFromSheet();
+      if (!sheetId) {
+        if (!silent) showToast('❌ 無法識別 Google 試算表 ID，請檢查網址格式');
         return;
       }
 
-      const url = getSavedGasUrl();
-      if (!url) {
-        if (!silent) showToast('請先輸入 Google Apps Script 部署網址');
-        return;
+      try { localStorage.setItem(DIRECT_SHEET_URL_STORAGE_KEY, rawUrl); } catch (e) {}
+
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = '⏳ 正在讀取試算表...';
       }
 
       try {
-        setSyncIndicatorState('syncing');
-        const sep = url.includes('?') ? '&' : '?';
-        const res = await fetch(`${url}${sep}action=load`);
-        const json = await res.json();
+        const exportXlsxUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=xlsx`;
+        const response = await fetch(exportXlsxUrl);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const arrayBuffer = await response.arrayBuffer();
+        const workbook = XLSX.read(new Uint8Array(arrayBuffer), { type: 'array' });
+        parseUploadedWorkbook(workbook);
         setSyncIndicatorState('connected');
-        if (json && json.data && Array.isArray(json.data.routes) && json.data.routes.length > 0) {
-          db = json.data;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-          updateDataBadge();
-          renderGlobalTrafficBanner();
-          renderOperatorChips();
-          refreshAllViews();
-          populatePlannerSelects();
-          renderFleet();
-        }
-        if (!silent) showToast('☁️ 已成功連線並同步 Google 試算表！');
+        if (!silent) closeGoogleSyncModal();
       } catch (err) {
-        setSyncIndicatorState('offline');
-        if (!silent) showToast('⚠️ 連線失敗，請檢查 Apps Script 部署權限是否設為「所有人」');
+        if (!silent) {
+          showToast('⚠️ 無法直接讀取該試算表（請確認試算表已設為「知道連結的任何人皆可檢視」，或下載 .xlsx 後按右上角「📂 匯入覆蓋」）');
+        }
+      } finally {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = '📥 立即從試算表匯入覆蓋';
+        }
       }
     }
 
-    function pushDatabaseToGoogleCloud() {
-      if (typeof google !== 'undefined' && google.script && google.script.run) {
-        google.script.run.saveDatabaseToSheet(db);
-        return;
+    function syncAlertTypeOptionsBySeverity() {
+      const sev = document.getElementById('adminAlertSeverity')?.value;
+      const typeSel = document.getElementById('adminAlertType');
+      if (!typeSel) return;
+      if (sev === 'emergency') {
+        typeSel.value = 'diversion';
+      } else {
+        typeSel.value = 'stop_relocate';
       }
-      const url = getSavedGasUrl();
-      if (!url) return;
-      fetch(url, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ db })
-      }).catch(() => {});
-    }
-
-    function copyTextToClipboard(text, successMsg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-        return;
-      }
-      fallbackCopy(text, successMsg);
-    }
-
-    function fallbackCopy(text, successMsg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg);
-      } catch (e) {
-        showToast('複製失敗，請手動選取複製');
-      }
-      document.body.removeChild(ta);
-    }
-
-    function copyGasBackendCode() {
-      const codeGs = [
-        "const DB_SHEET_NAME = 'WTC_Database_JSON';",
-        "",
-        "function doGet(e) {",
-        "  if (e && e.parameter && e.parameter.action === 'load') {",
-        "    const data = readDatabaseFromSheet();",
-        "    return ContentService.createTextOutput(JSON.stringify({ status: 'ok', data: data }))",
-        "      .setMimeType(ContentService.MimeType.JSON);",
-        "  }",
-        "  return HtmlService.createHtmlOutputFromFile('Index')",
-        "    .setTitle('和天巴士交通資訊 App | WTC Bus Transit & Live ETA')",
-        "    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL)",
-        "    .addMetaTag('viewport', 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no');",
-        "}",
-        "",
-        "function doPost(e) {",
-        "  try {",
-        "    const payload = JSON.parse(e.postData.contents);",
-        "    if (payload && payload.db) {",
-        "      saveDatabaseToSheet(payload.db);",
-        "      return ContentService.createTextOutput(JSON.stringify({ status: 'saved' }))",
-        "        .setMimeType(ContentService.MimeType.JSON);",
-        "    }",
-        "  } catch (err) {",
-        "    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))",
-        "      .setMimeType(ContentService.MimeType.JSON);",
-        "  }",
-        "}",
-        "",
-        "function readDatabaseFromSheet() {",
-        "  const ss = SpreadsheetApp.getActiveSpreadsheet();",
-        "  let sheet = ss.getSheetByName(DB_SHEET_NAME);",
-        "  if (!sheet) {",
-        "    sheet = ss.insertSheet(DB_SHEET_NAME);",
-        "    sheet.getRange('A1:B1').setValues([['UpdatedAt', 'JSON_Payload']]);",
-        "    return null;",
-        "  }",
-        "  const raw = sheet.getRange('B2').getValue();",
-        "  return raw ? JSON.parse(raw) : null;",
-        "}",
-        "",
-        "function saveDatabaseToSheet(dbObj) {",
-        "  const ss = SpreadsheetApp.getActiveSpreadsheet();",
-        "  let sheet = ss.getSheetByName(DB_SHEET_NAME);",
-        "  if (!sheet) {",
-        "    sheet = ss.insertSheet(DB_SHEET_NAME);",
-        "    sheet.getRange('A1:B1').setValues([['UpdatedAt', 'JSON_Payload']]);",
-        "  }",
-        "  sheet.getRange('A2:B2').setValues([[new Date().toLocaleString('zh-HK'), JSON.stringify(dbObj)]]);",
-        "}"
-      ].join('\n');
-      copyTextToClipboard(codeGs, '📋 已複製 Code.gs 後端代碼！');
-    }
-
-    function copyFullAppHtmlForGas() {
-      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      copyTextToClipboard(fullHtml, '📄 已複製完整 Index.html 網頁代碼！');
-    }
-
-    function getAlertsForRoutes(routeList) {
-      if (!Array.isArray(db.alerts)) return [];
-      const upperSet = new Set(routeList.map(r => String(r).toUpperCase()));
-      return db.alerts.filter(a => {
-        if (!a.routes || a.routes.length === 0) return true;
-        return a.routes.some(r => upperSet.has(String(r).toUpperCase()));
-      });
-    }
-
-    function renderGlobalTrafficBanner() {
-      const banner = document.getElementById('globalTrafficAlertBanner');
-      const headerSummary = document.getElementById('headerAlertSummaryText');
-      if (!banner) return;
-
-      const alerts = db.alerts || [];
-      if (headerSummary) {
-        headerSummary.textContent = alerts.length > 0
-          ? `即時交通與改道通知 (${alerts.length} 則生效中)`
-          : '即時交通與改道通知 (目前交通暢順)';
-      }
-
-      if (alerts.length === 0) {
-        banner.classList.add('hidden');
-        banner.innerHTML = '';
-        return;
-      }
-
-      const latest = alerts[0];
-      const badgeMap = {
-        diversion: { icon: '🚧', label: '臨時改道', cls: 'bg-amber-100 text-amber-900 border-amber-300' },
-        traffic: { icon: '⚠️', label: '交通擠塞', cls: 'bg-rose-100 text-rose-900 border-rose-300' },
-        special: { icon: '📢', label: '特別班次', cls: 'bg-blue-100 text-blue-900 border-blue-300' },
-        stop_suspend: { icon: '🛑', label: '站點停用', cls: 'bg-red-100 text-red-900 border-red-300' }
-      };
-      const meta = badgeMap[latest.type] || badgeMap.diversion;
-      const routeBadges = (latest.routes || []).map(r =>
-        `<span class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 font-mono text-[10px] font-black">${escapeHtml(r)}</span>`
-      ).join(' ');
-
-      banner.classList.remove('hidden');
-      banner.innerHTML = `
-        <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3 shadow-2xs flex items-start justify-between gap-2.5">
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="px-2 py-0.5 rounded-md border text-[10px] font-black ${meta.cls}">${meta.icon} ${meta.label}</span>
-              ${routeBadges || '<span class="text-[10px] font-bold text-amber-800">全線網絡</span>'}
-              <span class="text-[10px] text-amber-700 font-semibold">· ${escapeHtml(latest.updatedAt || '即時')}</span>
-            </div>
-            <h3 class="text-xs sm:text-sm font-black text-slate-900 mt-1">${escapeHtml(latest.title)}</h3>
-            <p class="text-[11px] text-slate-700 mt-0.5 leading-snug">${escapeHtml(latest.detail)}</p>
-          </div>
-          <button
-            type="button"
-            onclick="requestAdminAccess('alerts')"
-            class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-amber-950 text-[11px] font-extrabold shrink-0"
-          >
-            管理 (${alerts.length})
-          </button>
-        </div>
-      `;
     }
 
     function saveAdminTrafficAlert(e) {
       e.preventDefault();
+      const severity = document.getElementById('adminAlertSeverity').value;
       const type = document.getElementById('adminAlertType').value;
       const routesRaw = document.getElementById('adminAlertRoutes').value.trim();
       const title = document.getElementById('adminAlertTitle').value.trim();
@@ -1980,6 +2471,7 @@
       if (!Array.isArray(db.alerts)) db.alerts = [];
       db.alerts.unshift({
         id: `alert-${Date.now()}`,
+        severity,
         type,
         routes: routesArr,
         title,
@@ -1991,7 +2483,18 @@
       renderAdminAlertList();
       refreshAllViews();
       e.target.reset();
-      showToast('已發佈即時交通及改道通知！');
+      showToast(severity === 'emergency' ? '🚨 已發佈緊急級通告並置頂於全站！' : '🔔 已發佈一般級通告至通知中心！');
+    }
+
+    function toggleAlertSeverityLevel(alertId) {
+      const target = (db.alerts || []).find(a => a.id === alertId);
+      if (!target) return;
+      const cur = normalizeAlertSeverity(target);
+      target.severity = cur === 'emergency' ? 'general' : 'emergency';
+      persistDatabase();
+      renderAdminAlertList();
+      refreshAllViews();
+      showToast(target.severity === 'emergency' ? '🚨 已升級為「緊急級（紅色置頂）」' : '🔔 已調為「一般級（通知中心）」');
     }
 
     function deleteAdminTrafficAlert(alertId) {
@@ -1999,7 +2502,7 @@
       persistDatabase();
       renderAdminAlertList();
       refreshAllViews();
-      showToast('已移除該交通通知');
+      showToast('已移除該交通通告');
     }
 
     function renderAdminAlertList() {
@@ -2008,49 +2511,74 @@
       const alerts = db.alerts || [];
 
       if (alerts.length === 0) {
-        container.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 text-center text-xs text-slate-400">目前沒有任何生效中的交通或改道通知</div>`;
+        container.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 text-center text-xs text-slate-400">目前沒有任何生效中的分級通告</div>`;
         return;
       }
 
-      container.innerHTML = alerts.map(a => `
-        <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-start justify-between gap-2">
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-extrabold">${escapeHtml(a.type)}</span>
-              <span class="font-mono text-[11px] font-black text-slate-700">${(a.routes && a.routes.length > 0) ? a.routes.join(', ') : '全線'}</span>
-              <span class="text-[10px] text-slate-400">${escapeHtml(a.updatedAt || '')}</span>
+      container.innerHTML = alerts.map(a => {
+        const sev = normalizeAlertSeverity(a);
+        const isEmerg = sev === 'emergency';
+        return `
+          <div class="p-3 rounded-xl bg-white border ${isEmerg ? 'border-rose-300' : 'border-sky-200'} flex items-start justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded text-[10px] font-black ${isEmerg ? 'bg-[#E31837] text-white' : 'bg-sky-100 text-sky-900'}">
+                  ${isEmerg ? '🚨 緊急級置頂' : '🔔 一般級通知'}
+                </span>
+                <span class="font-mono text-[11px] font-black text-slate-700">${(a.routes && a.routes.length > 0) ? a.routes.join(', ') : '全線'}</span>
+                <span class="text-[10px] text-slate-400">${escapeHtml(a.updatedAt || '')}</span>
+              </div>
+              <div class="text-xs font-black text-slate-900 mt-1">${escapeHtml(a.title)}</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(a.detail)}</div>
             </div>
-            <div class="text-xs font-black text-slate-900 mt-1">${escapeHtml(a.title)}</div>
-            <div class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(a.detail)}</div>
+            <div class="flex flex-col sm:flex-row items-end sm:items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onclick="toggleAlertSeverityLevel('${escapeHtml(a.id)}')"
+                class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-700 text-[10px] font-extrabold"
+              >
+                ${isEmerg ? '轉為一般級' : '升級緊急級'}
+              </button>
+              <button
+                type="button"
+                onclick="deleteAdminTrafficAlert('${escapeHtml(a.id)}')"
+                class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#E31837] text-[11px] font-extrabold"
+              >
+                刪除
+              </button>
+            </div>
           </div>
-          <button
-            type="button"
-            onclick="deleteAdminTrafficAlert('${escapeHtml(a.id)}')"
-            class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#E31837] text-[11px] font-extrabold shrink-0"
-          >
-            刪除
-          </button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function switchTab(tabName) {
       state.activeTab = tabName;
-      ['routes', 'stops', 'planner', 'fleet'].forEach(name => {
+      ['routes', 'stops', 'planner', 'reports', 'fleet'].forEach(name => {
         const panel = document.getElementById(`tab-${name}`);
         const btn = document.getElementById(`nav-${name}`);
         const isActive = name === tabName;
         if (panel) panel.classList.toggle('hidden', !isActive);
         if (btn) {
-          btn.className = isActive
-            ? 'min-h-[42px] py-2.5 text-center tab-btn-active transition'
-            : 'min-h-[42px] py-2.5 text-center border-b-3 border-transparent hover:bg-slate-50 transition';
+          if (name === 'reports') {
+            btn.className = isActive
+              ? 'min-h-[42px] py-2.5 text-center tab-btn-active transition truncate px-1 flex items-center justify-center gap-1'
+              : 'min-h-[42px] py-2.5 text-center border-b-3 border-transparent hover:bg-slate-50 transition truncate px-1 flex items-center justify-center gap-1';
+          } else {
+            btn.className = isActive
+              ? 'min-h-[42px] py-2.5 text-center tab-btn-active transition truncate px-1'
+              : 'min-h-[42px] py-2.5 text-center border-b-3 border-transparent hover:bg-slate-50 transition truncate px-1';
+          }
         }
       });
 
       if (tabName === 'routes') renderRoutes();
       if (tabName === 'stops') renderStops();
-      if (tabName === 'planner') runPointToPointSearch();
+      if (tabName === 'planner') {
+        runPointToPointSearch();
+        calculateStandaloneBbi();
+      }
+      if (tabName === 'reports') renderLiveReportsFeed();
       if (tabName === 'fleet') renderFleet();
     }
 
@@ -2163,7 +2691,7 @@
                   ${opTags}
                   ${isCircular ? `<span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 border border-indigo-200/70 text-[10px] font-black">🔄 循環線</span>` : ''}
                   ${r.category && !isCircular ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-bold">${escapeHtml(r.category)}</span>` : ''}
-                  ${routeAlerts.length > 0 ? `<span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300/70 text-[10px] font-extrabold">🚧 改道/通知</span>` : ''}
+                  ${routeAlerts.length > 0 ? `<span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300/70 text-[10px] font-extrabold">🚧 通告 (${routeAlerts.length})</span>` : ''}
                 </div>
                 <h3 class="font-black text-slate-900 text-sm sm:text-base leading-snug mt-1">
                   ${escapeHtml(r.dir)}
@@ -2296,12 +2824,15 @@
 
       const alertsHtml = routeAlerts.length > 0
         ? `<div class="mb-3 space-y-1.5">
-            ${routeAlerts.map(a => `
-              <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs">
-                <div class="font-black text-amber-950">🚧 ${escapeHtml(a.title)}</div>
-                <p class="text-amber-900 mt-0.5">${escapeHtml(a.detail)}</p>
-              </div>
-            `).join('')}
+            ${routeAlerts.map(a => {
+              const isEmerg = normalizeAlertSeverity(a) === 'emergency';
+              return `
+                <div class="p-3 rounded-xl ${isEmerg ? 'bg-rose-50 border border-rose-300' : 'bg-sky-50 border border-sky-200'} text-xs">
+                  <div class="font-black ${isEmerg ? 'text-[#E31837]' : 'text-sky-900'}">${isEmerg ? '🚨 [緊急級]' : '🔔 [一般級]'} ${escapeHtml(a.title)}</div>
+                  <p class="text-slate-700 mt-0.5">${escapeHtml(a.detail)}</p>
+                </div>
+              `;
+            }).join('')}
           </div>`
         : '';
 
@@ -2484,14 +3015,24 @@
                 <p class="text-xs text-slate-500">${escapeHtml(s.en)}</p>
               </div>
 
-              <button
-                type="button"
-                onclick="openDeleteStopModal('${escapeHtml(s.id)}')"
-                class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#E31837] border border-rose-200/80 text-xs font-extrabold active:scale-95 transition shrink-0"
-                title="刪除此巴士站"
-              >
-                🗑️ 刪除
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onclick="requestAdminEditStop('${escapeHtml(s.id)}')"
+                  class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/90 text-xs font-extrabold active:scale-95 transition"
+                  title="編輯或覆蓋此巴士站資料"
+                >
+                  ✏️ 編輯
+                </button>
+                <button
+                  type="button"
+                  onclick="openDeleteStopModal('${escapeHtml(s.id)}')"
+                  class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-[#E31837] border border-rose-200/80 text-xs font-extrabold active:scale-95 transition"
+                  title="刪除此巴士站"
+                >
+                  🗑️ 刪除
+                </button>
+              </div>
             </div>
 
             <div class="pt-2 border-t border-slate-100 space-y-1.5">
@@ -2531,7 +3072,7 @@
                         </div>
                       `;
                     }).join('')
-                  : `<div class="text-xs text-slate-400 italic py-1">目前未有路線綁定此站柱，可在「🔐 後台」新增或編輯路線走線</div>`
+                  : `<div class="text-xs text-slate-400 italic py-1">目前未有路線綁定此站柱，可在「✏️ 編輯」或「🔐 後台」加入走線</div>`
               }
             </div>
           </div>
@@ -2539,11 +3080,119 @@
       }).join('');
     }
 
-    function openAdminAddStopModal() { document.getElementById('adminStopModal').classList.remove('hidden'); }
-    function closeAdminAddStopModal() { document.getElementById('adminStopModal').classList.add('hidden'); }
+    // ==================== ADD / EDIT / OVERWRITE BUS STOP MODAL ====================
+    function populateAdminStopExistingSelect(selectedId = '') {
+      const sel = document.getElementById('adminStopExistingSelect');
+      if (!sel) return;
+      const stopsArr = Object.values(db.stops).sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+      sel.innerHTML =
+        `<option value="">＋ 新增全新巴士站...</option>` +
+        stopsArr
+          .map(s => `<option value="${escapeHtml(s.id)}">[${escapeHtml(s.id)}] ${escapeHtml(s.zh)} (${escapeHtml(s.en)})</option>`)
+          .join('');
+      sel.value = selectedId || '';
+    }
+
+    function openAdminAddStopModal(editStopId = null) {
+      populateAdminStopExistingSelect(editStopId || '');
+      if (editStopId && db.stops[editStopId]) {
+        handleSelectExistingStopToEdit(editStopId);
+      } else {
+        resetAdminStopModalForm();
+      }
+      document.getElementById('adminStopModal').classList.remove('hidden');
+    }
+
+    function closeAdminAddStopModal() {
+      document.getElementById('adminStopModal').classList.add('hidden');
+    }
+
+    function resetAdminStopModalForm() {
+      const sel = document.getElementById('adminStopExistingSelect');
+      if (sel) sel.value = '';
+      document.getElementById('adminStopOriginalId').value = '';
+      document.getElementById('adminStopId').value = '';
+      document.getElementById('adminStopBound').value = 'T';
+      document.getElementById('adminStopZh').value = '';
+      document.getElementById('adminStopEn').value = '';
+      document.getElementById('adminStopAssignRoutes').value = '';
+
+      document.getElementById('adminStopModalBadge').textContent = 'ADD STOP 新增站柱';
+      document.getElementById('adminStopModalTitle').textContent = '新增巴士站柱';
+      document.getElementById('adminStopSubmitBtn').textContent = '儲存並新增巴士站';
+      document.getElementById('adminStopBoundRoutesBox').classList.add('hidden');
+      document.getElementById('adminStopOverwriteWarning').classList.add('hidden');
+    }
+
+    function handleSelectExistingStopToEdit(stopId) {
+      if (!stopId || !db.stops[stopId]) {
+        resetAdminStopModalForm();
+        return;
+      }
+      const stopObj = db.stops[stopId];
+      document.getElementById('adminStopOriginalId').value = stopObj.id;
+      document.getElementById('adminStopId').value = stopObj.id;
+      document.getElementById('adminStopBound').value = stopObj.bound || 'T';
+      document.getElementById('adminStopZh').value = stopObj.zh || '';
+      document.getElementById('adminStopEn').value = stopObj.en || '';
+      document.getElementById('adminStopAssignRoutes').value = '';
+
+      document.getElementById('adminStopModalBadge').textContent = `EDIT / OVERWRITE 編輯站柱 #${stopObj.id}`;
+      document.getElementById('adminStopModalTitle').textContent = `編輯／覆蓋巴士站 [${stopObj.id}]`;
+      document.getElementById('adminStopSubmitBtn').textContent = '✓ 儲存並覆蓋巴士站';
+
+      const boundRoutes = [];
+      Object.entries(db.routing).forEach(([rNum, dirs]) => {
+        if (dirs.some(d => d.stops.some(st => st.id === stopObj.id))) {
+          boundRoutes.push(rNum);
+        }
+      });
+
+      const boundBox = document.getElementById('adminStopBoundRoutesBox');
+      const boundBadges = document.getElementById('adminStopBoundRoutesBadges');
+      if (boundBox && boundBadges) {
+        boundBox.classList.remove('hidden');
+        boundBadges.innerHTML = boundRoutes.length > 0
+          ? boundRoutes.map(r => `<span class="px-2 py-0.5 rounded bg-slate-900 text-amber-300 font-mono text-[10px] font-black">${escapeHtml(r)}</span>`).join(' ')
+          : `<span class="text-[11px] text-slate-400 italic">尚未綁定任何路線</span>`;
+      }
+
+      checkAdminStopOverwriteWarning();
+    }
+
+    function checkAdminStopOverwriteWarning() {
+      const origId = document.getElementById('adminStopOriginalId').value.trim();
+      const currentId = document.getElementById('adminStopId').value.trim();
+      const warnBox = document.getElementById('adminStopOverwriteWarning');
+      const warnText = document.getElementById('adminStopOverwriteWarningText');
+      if (!warnBox || !warnText) return;
+
+      if (!currentId) {
+        warnBox.classList.add('hidden');
+        return;
+      }
+
+      if (origId && origId !== currentId) {
+        warnBox.classList.remove('hidden');
+        if (db.stops[currentId]) {
+          warnText.textContent = `變更編號為 [${currentId}] 將覆蓋該現有站柱，並自動遷移所有路線走線！`;
+        } else {
+          warnText.textContent = `將由原編號 [${origId}] 更名為 [${currentId}]，所有途經路線走線將自動同步更新！`;
+        }
+      } else if (!origId && db.stops[currentId]) {
+        warnBox.classList.remove('hidden');
+        warnText.textContent = `站柱編號 [${currentId}]（${db.stops[currentId].zh}）已存在，儲存將直接覆蓋現有站柱資料！`;
+      } else if (origId && origId === currentId) {
+        warnBox.classList.remove('hidden');
+        warnText.textContent = `正在編輯現有站柱 [${currentId}]，儲存後將即時覆蓋站名與方向設定。`;
+      } else {
+        warnBox.classList.add('hidden');
+      }
+    }
 
     function saveAdminCustomStop(e) {
       e.preventDefault();
+      const originalId = document.getElementById('adminStopOriginalId').value.trim();
       const stopId = document.getElementById('adminStopId').value.trim();
       const bound = document.getElementById('adminStopBound').value;
       const zh = document.getElementById('adminStopZh').value.trim();
@@ -2551,6 +3200,21 @@
       const assignRoutesStr = document.getElementById('adminStopAssignRoutes').value.trim();
 
       if (!stopId || !zh) return;
+
+      const isEditOrOverwrite = Boolean(originalId || db.stops[stopId]);
+
+      if (originalId && originalId !== stopId) {
+        delete db.stops[originalId];
+        Object.keys(db.routing).forEach(rNum => {
+          db.routing[rNum].forEach(dirObj => {
+            dirObj.stops.forEach(st => {
+              if (st.id === originalId) {
+                st.id = stopId;
+              }
+            });
+          });
+        });
+      }
 
       db.stops[stopId] = { id: stopId, zh, en, bound };
 
@@ -2581,15 +3245,65 @@
       }
 
       persistDatabase();
-      renderStops();
+      refreshAllViews();
       populatePlannerSelects();
+      renderAdminStopManageList();
       closeAdminAddStopModal();
-      e.target.reset();
-      showToast(
-        assignedCount > 0
-          ? `已新增站柱 ${stopId}（${zh}）並加入 ${assignedCount} 條走線！`
-          : `已成功新增站柱 ${stopId}（${zh}）！`
-      );
+      resetAdminStopModalForm();
+
+      if (isEditOrOverwrite) {
+        showToast(
+          assignedCount > 0
+            ? `✅ 已覆蓋更新站柱 [${stopId}]（${zh}）並加入 ${assignedCount} 條走線！`
+            : `✅ 已成功編輯並覆蓋站柱 [${stopId}]（${zh}）！`
+        );
+      } else {
+        showToast(
+          assignedCount > 0
+            ? `已新增站柱 ${stopId}（${zh}）並加入 ${assignedCount} 條走線！`
+            : `已成功新增站柱 ${stopId}（${zh}）！`
+        );
+      }
+    }
+
+    function renderAdminStopManageList() {
+      const container = document.getElementById('adminStopManageList');
+      if (!container) return;
+      const q = (document.getElementById('adminStopQuickSearchInput')?.value || '').trim().toLowerCase();
+      const stopsArr = Object.values(db.stops)
+        .filter(s => !q || s.id.toLowerCase().includes(q) || s.zh.toLowerCase().includes(q) || s.en.toLowerCase().includes(q))
+        .sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+
+      if (stopsArr.length === 0) {
+        container.innerHTML = `<div class="p-3 rounded-xl bg-white text-center text-xs text-slate-400">找不到符合條件的站柱</div>`;
+        return;
+      }
+
+      container.innerHTML = stopsArr.map(s => `
+        <div class="p-2 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0 flex-1">
+            <span class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 font-mono text-[10px] font-black mr-1.5">${escapeHtml(s.id)}</span>
+            <span class="font-extrabold text-slate-900">${escapeHtml(s.zh)}</span>
+            <span class="text-[10px] text-slate-400 ml-1 truncate hidden sm:inline">${escapeHtml(s.en)}</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button
+              type="button"
+              onclick="closeAdminCenterModal(); openAdminAddStopModal('${escapeHtml(s.id)}');"
+              class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold"
+            >
+              ✏️ 編輯/覆蓋
+            </button>
+            <button
+              type="button"
+              onclick="openDeleteStopModal('${escapeHtml(s.id)}')"
+              class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#E31837] font-bold"
+            >
+              刪除
+            </button>
+          </div>
+        </div>
+      `).join('');
     }
 
     function openDeleteStopModal(stopId) {
@@ -2629,10 +3343,118 @@
       });
 
       persistDatabase();
-      renderStops();
+      refreshAllViews();
       populatePlannerSelects();
+      renderAdminStopManageList();
       closeDeleteStopModal();
       showToast(`已刪除站柱 [${stopId}] ${deletedName}`);
+    }
+
+    // ==================== FARE & BBI TRANSFER DISCOUNT ENGINE (車費及轉乘優惠計算) ====================
+    function computeBbiDiscount(route1Obj, fare1, route2Obj, fare2) {
+      const f1 = parseFloat(fare1) || 0;
+      const f2 = parseFloat(fare2) || 0;
+      const r1 = String(route1Obj?.route || '').toUpperCase();
+      const r2 = String(route2Obj?.route || '').toUpperCase();
+      const cat1 = String(route1Obj?.category || '');
+      const cat2 = String(route2Obj?.category || '');
+      const ops1 = route1Obj?.operators || [];
+      const ops2 = route2Obj?.operators || [];
+      const sameOp = ops1.some(o => ops2.includes(o));
+
+      let discount = 0;
+      let ruleTitle = '';
+
+      // Rule 1: 機場線 (A/E線) 接駁市區線，次程免費 (以較低車費為上限)
+      if ((r1.startsWith('A') || r2.startsWith('A') || cat1.includes('機場') || cat2.includes('機場'))) {
+        discount = Math.min(f1, f2);
+        ruleTitle = '機場快線轉乘接駁優惠（次程免費）';
+      }
+      // Rule 2: 口岸線 (B線) 轉乘市區線，次程減 $4.2
+      else if (r1.startsWith('B') || r2.startsWith('B') || cat1.includes('口岸') || cat2.includes('口岸')) {
+        discount = Math.min(f2, 4.2);
+        ruleTitle = '和天口岸線轉乘優惠（次程減 $4.2）';
+      }
+      // Rule 3: 過海線 / 西隧特快 (1xx / 9xx) 轉乘市區線，次程減 $3.5
+      else if (/^(1\d\d|9\d\d)/.test(r1) || /^(1\d\d|9\d\d)/.test(r2) || cat1.includes('過海') || cat2.includes('過海')) {
+        discount = Math.min(f2, 3.5);
+        ruleTitle = '過海隧道線轉乘優惠（次程減 $3.5）';
+      }
+      // Rule 4: 同公司路線 120 分鐘內轉乘，次程減 $2.5
+      else if (sameOp) {
+        discount = Math.min(f2, 2.5);
+        ruleTitle = `${ops1[0] || '同公司'} 連續乘搭轉乘優惠（次程減 $2.5）`;
+      }
+      // Rule 5: 跨公司聯營網絡轉乘，次程減 $1.5
+      else {
+        discount = Math.min(f2, 1.5);
+        ruleTitle = '和天跨公司轉乘網絡優惠（次程減 $1.5）';
+      }
+
+      const originalTotal = f1 + f2;
+      const finalTotal = Math.max(0, originalTotal - discount);
+      const discountedLeg2 = Math.max(0, f2 - discount);
+
+      return {
+        f1: f1.toFixed(1),
+        f2: f2.toFixed(1),
+        discount: discount.toFixed(1),
+        discountedLeg2: discountedLeg2.toFixed(1),
+        originalTotal: originalTotal.toFixed(1),
+        finalTotal: finalTotal.toFixed(1),
+        ruleTitle
+      };
+    }
+
+    function populateBbiStandaloneSelects() {
+      const sel1 = document.getElementById('bbiLeg1RouteSelect');
+      const sel2 = document.getElementById('bbiLeg2RouteSelect');
+      if (!sel1 || !sel2) return;
+
+      const opts = db.routes.map(r =>
+        `<option value="${escapeHtml(r.route)}">${escapeHtml(r.route)} (${escapeHtml(r.dir)}) — 全程 $${escapeHtml(r.price || '4.0')}</option>`
+      ).join('');
+      sel1.innerHTML = opts;
+      sel2.innerHTML = opts;
+
+      if (db.routes.some(r => r.route === '11')) sel1.value = '11';
+      if (db.routes.some(r => r.route === 'A11')) sel2.value = 'A11';
+      calculateStandaloneBbi();
+    }
+
+    function calculateStandaloneBbi() {
+      const sel1 = document.getElementById('bbiLeg1RouteSelect');
+      const sel2 = document.getElementById('bbiLeg2RouteSelect');
+      const box = document.getElementById('bbiCalculatorResultBox');
+      if (!sel1 || !sel2 || !box) return;
+
+      const r1 = db.routes.find(r => r.route === sel1.value);
+      const r2 = db.routes.find(r => r.route === sel2.value);
+      if (!r1 || !r2) return;
+
+      if (r1.route === r2.route) {
+        box.innerHTML = `<div class="text-slate-500 font-bold">第一程與第二程為同一路線 (${escapeHtml(r1.route)})，請選擇不同路線以計算轉乘優惠。</div>`;
+        return;
+      }
+
+      const bbi = computeBbiDiscount(r1, r1.price || 4.0, r2, r2.price || 4.0);
+      box.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="space-y-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-black text-[11px]">✓ ${escapeHtml(bbi.ruleTitle)}</span>
+            </div>
+            <div class="text-slate-600 font-semibold">
+              第一程 <b>${escapeHtml(r1.route)}</b> ($${bbi.f1}) ＋ 第二程 <b>${escapeHtml(r2.route)}</b> (<span class="line-through text-slate-400">$${bbi.f2}</span> → <b class="text-emerald-700">$${bbi.discountedLeg2}</b>)
+            </div>
+          </div>
+          <div class="text-left sm:text-right shrink-0 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-100">
+            <div class="text-[11px] text-slate-400 line-through">原價 $${bbi.originalTotal}</div>
+            <div class="text-base font-black text-[#E31837]">折實總車費 $${bbi.finalTotal}</div>
+            <div class="text-[10px] font-extrabold text-emerald-700">共慳 $${bbi.discount}</div>
+          </div>
+        </div>
+      `;
     }
 
     function populatePlannerSelects() {
@@ -2655,7 +3477,7 @@
       else if (db.stops['1016']) origSel.value = '1016';
 
       if (prevDest && db.stops[prevDest]) destSel.value = prevDest;
-      else if (db.stops['1001']) destSel.value = '1001';
+      else if (db.stops['1145']) destSel.value = '1145';
 
       runPointToPointSearch();
     }
@@ -2688,7 +3510,10 @@
         return;
       }
 
-      const matches = [];
+      const directMatches = [];
+      const leg1Candidates = [];
+      const leg2Candidates = [];
+
       Object.entries(db.routing).forEach(([rNum, dirs]) => {
         const routeMeta = db.routes.find(r => r.route === rNum);
         dirs.forEach((d, dIdx) => {
@@ -2710,7 +3535,7 @@
             const destArrivalClock = formatClockTime(boardingEtas[0].mins + rideMins);
             const routeAlerts = getAlertsForRoutes([rNum]);
 
-            matches.push({
+            directMatches.push({
               route: rNum,
               operators: routeMeta?.operators || ['WKB'],
               dirName: d.dirName,
@@ -2725,73 +3550,327 @@
               alerts: routeAlerts
             });
           }
+
+          if (origIdx !== -1) {
+            for (let k = origIdx + 1; k < d.stops.length; k++) {
+              const hubStop = d.stops[k];
+              const origStop = d.stops[origIdx];
+              const t1 = parseFloat(origStop.time || '0') || 0;
+              const t2 = parseFloat(hubStop.time || '0') || (t1 + (k - origIdx) * 3);
+              const f1 = origStop.fare && origStop.fare !== '/' ? origStop.fare : (routeMeta?.price || '4.0');
+              leg1Candidates.push({
+                route: rNum,
+                routeMeta,
+                dirName: d.dirName,
+                hubId: hubStop.id,
+                rideMins: Math.max(2, Math.round(t2 - t1)),
+                fare: f1
+              });
+            }
+          }
+
+          const destAnyIdx = d.stops.findIndex(st => st.id === destId);
+          if (destAnyIdx > 0) {
+            for (let k = 0; k < destAnyIdx; k++) {
+              const hubStop = d.stops[k];
+              const destStop = d.stops[destAnyIdx];
+              const t1 = parseFloat(hubStop.time || '0') || 0;
+              const t2 = parseFloat(destStop.time || '0') || (t1 + (destAnyIdx - k) * 3);
+              const f2 = hubStop.fare && hubStop.fare !== '/' ? hubStop.fare : (routeMeta?.price || '4.0');
+              leg2Candidates.push({
+                route: rNum,
+                routeMeta,
+                dirName: d.dirName,
+                hubId: hubStop.id,
+                rideMins: Math.max(2, Math.round(t2 - t1)),
+                fare: f2
+              });
+            }
+          }
         });
       });
 
-      matches.sort((a, b) => (a.boardingEtas[0].mins + a.rideMins) - (b.boardingEtas[0].mins + b.rideMins));
+      directMatches.sort((a, b) => (a.boardingEtas[0].mins + a.rideMins) - (b.boardingEtas[0].mins + b.rideMins));
 
-      if (matches.length === 0) {
-        container.innerHTML = `
+      const transferCombos = [];
+      const seenComboKeys = new Set();
+      leg1Candidates.forEach(l1 => {
+        leg2Candidates.forEach(l2 => {
+          if (l1.hubId === l2.hubId && l1.route !== l2.route) {
+            const comboKey = `${l1.route}_${l1.hubId}_${l2.route}`;
+            if (seenComboKeys.has(comboKey)) return;
+            seenComboKeys.add(comboKey);
+            const bbi = computeBbiDiscount(l1.routeMeta, l1.fare, l2.routeMeta, l2.fare);
+            transferCombos.push({
+              leg1: l1,
+              leg2: l2,
+              hubStop: db.stops[l1.hubId] || { id: l1.hubId, zh: `站柱 #${l1.hubId}` },
+              totalMins: l1.rideMins + l2.rideMins + 4,
+              bbi
+            });
+          }
+        });
+      });
+
+      transferCombos.sort((a, b) => parseFloat(a.bbi.finalTotal) - parseFloat(b.bbi.finalTotal));
+
+      let html = '';
+
+      if (directMatches.length > 0) {
+        html += `<div class="text-xs font-black text-slate-600 px-1">🚌 直達巴士路線 (${directMatches.length} 個選擇)</div>`;
+        html += directMatches.map(m => {
+          const opCls = getOperatorClass(m.operators[0]);
+          const alertBoxHtml = m.alerts.length > 0
+            ? `<div class="mt-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-950 flex items-start gap-1.5">
+                <span>🚧</span>
+                <div>
+                  <b>即時交通通告：</b>${escapeHtml(m.alerts[0].title)} — ${escapeHtml(m.alerts[0].detail)}
+                </div>
+              </div>`
+            : '';
+
+          return `
+            <div
+              onclick="openRouteModal('${escapeHtml(m.route)}')"
+              class="bg-white hover:bg-rose-50/30 rounded-2xl p-4 border border-slate-200 shadow-2xs cursor-pointer transition"
+            >
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                  <div class="w-16 py-2 rounded-xl font-black text-center text-xl shrink-0 ${opCls}">
+                    ${escapeHtml(m.route)}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[11px] font-extrabold">直達路線</span>
+                      <span class="text-xs font-bold text-slate-500 truncate">${escapeHtml(m.dirName)}</span>
+                    </div>
+                    <div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md ${m.boardingEtas[0].isArriving ? 'bg-rose-50 text-[#E31837] border border-rose-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'} font-extrabold">
+                        <span class="w-1.5 h-1.5 rounded-full ${m.boardingEtas[0].isArriving ? 'bg-[#E31837]' : 'bg-emerald-500'} live-indicator"></span>
+                        上車站: ${formatEtaByPreference(m.boardingEtas[0])}
+                      </span>
+                      <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 border border-blue-200 font-extrabold">
+                        🏁 預計到達: ${m.destArrivalClock}
+                      </span>
+                    </div>
+                    <div class="mt-1.5 flex flex-wrap items-center gap-2.5 text-[11px] font-bold text-slate-600">
+                      <span>🚏 途經 <b>${m.stopsCount}</b> 站</span>
+                      <span>⏱️ 車程約 <b>${m.rideMins}</b> 分鐘</span>
+                      <span class="font-mono text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">頭尾車 ${escapeHtml(m.firstBus)}-${escapeHtml(m.lastBus)}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-lg font-black text-[#E31837]">$${escapeHtml(m.fare)}</div>
+                  <div class="text-[10px] font-bold text-slate-400">上車收費</div>
+                </div>
+              </div>
+              ${alertBoxHtml}
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (transferCombos.length > 0) {
+        html += `<div class="text-xs font-black text-emerald-800 px-1 pt-2">💳 八達通 / 電子支付轉乘優惠建議 (${Math.min(5, transferCombos.length)} 個最佳組合)</div>`;
+        html += transferCombos.slice(0, 5).map(tc => {
+          const op1Cls = getOperatorClass(tc.leg1.routeMeta?.operators?.[0] || 'WKB');
+          const op2Cls = getOperatorClass(tc.leg2.routeMeta?.operators?.[0] || 'WKB');
+          return `
+            <div class="bg-white rounded-2xl p-4 border border-emerald-200/90 shadow-2xs space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-1 rounded-lg font-black text-sm ${op1Cls}">${escapeHtml(tc.leg1.route)}</span>
+                  <span class="text-xs font-black text-slate-400">➔</span>
+                  <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-950 text-[11px] font-extrabold">
+                    🚏 於 [${escapeHtml(tc.hubStop.id)}] ${escapeHtml(tc.hubStop.zh)} 轉乘
+                  </span>
+                  <span class="text-xs font-black text-slate-400">➔</span>
+                  <span class="px-2.5 py-1 rounded-lg font-black text-sm ${op2Cls}">${escapeHtml(tc.leg2.route)}</span>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-[10px] text-slate-400 line-through">原價 $${tc.bbi.originalTotal}</div>
+                  <div class="text-base font-black text-[#E31837]">折實 $${tc.bbi.finalTotal}</div>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/70 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <span class="font-extrabold text-emerald-900">💰 ${escapeHtml(tc.bbi.ruleTitle)}（慳 $${tc.bbi.discount}）</span>
+                <span class="font-bold text-slate-600">首程 $${tc.bbi.f1} ＋ 次程折實 $${tc.bbi.discountedLeg2} · 總車程約 ${tc.totalMins} 分鐘</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (!html) {
+        html = `
           <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 space-y-1.5">
             <div class="text-2xl">🧭</div>
-            <p class="font-bold text-slate-700 text-sm">暫未找到由 [${origId}] 直達 [${destId}] 的單程路線</p>
-            <p class="text-xs text-slate-400">可嘗試選擇鄰近轉車站（如 1007 伯利恆市中心 或 1001 平安邨）</p>
+            <p class="font-bold text-slate-700 text-sm">暫未找到由 [${origId}] 前往 [${destId}] 的直達或單次轉乘路線</p>
+            <p class="text-xs text-slate-400">請嘗試選擇鄰近主要轉車站（如 1007 伯利恆市中心 或 1001 平安邨）</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ==================== LIVE RIDER & SPOTTER REPORTS SYSTEM (實時「報料」系統) ====================
+    function submitLiveRiderReport(e) {
+      e.preventDefault();
+      const category = document.getElementById('reportCategorySelect').value;
+      const route = document.getElementById('reportRouteInput').value.trim().toUpperCase();
+      const spotTag = document.getElementById('reportSpotTagInput').value.trim();
+      const content = document.getElementById('reportContentInput').value.trim();
+      const nickname = document.getElementById('reportNicknameInput').value.trim() || '熱心乘客';
+
+      if (!content) return;
+
+      const now = new Date();
+      const timeStr = `今天 ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      if (!Array.isArray(db.reports)) db.reports = [];
+      db.reports.unshift({
+        id: `rep-${Date.now()}`,
+        category,
+        route,
+        spotTag,
+        content,
+        nickname,
+        createdAt: timeStr,
+        upvotes: 1
+      });
+
+      persistDatabase();
+      renderLiveReportsFeed();
+      e.target.reset();
+      showToast('📢 感謝報料！實時情報已即時發佈至乘客動態');
+    }
+
+    function upvoteLiveReport(reportId) {
+      const rep = (db.reports || []).find(r => r.id === reportId);
+      if (!rep) return;
+      rep.upvotes = (Number(rep.upvotes) || 0) + 1;
+      persistDatabase();
+      renderLiveReportsFeed();
+      showToast('👍 已確認此報料情況屬實！');
+    }
+
+    function promoteReportToOfficialAlert(reportId) {
+      const rep = (db.reports || []).find(r => r.id === reportId);
+      if (!rep) return;
+      if (!state.isAdminAuthenticated) {
+        requestAdminAccess('alerts');
+        return;
+      }
+      const isEmergency = rep.category === 'road_block' || rep.category === 'traffic_delay';
+      if (!Array.isArray(db.alerts)) db.alerts = [];
+      db.alerts.unshift({
+        id: `alert-${Date.now()}`,
+        severity: isEmergency ? 'emergency' : 'general',
+        type: rep.category === 'road_block' ? 'diversion' : 'special',
+        routes: rep.route ? [rep.route] : [],
+        title: `[核實報料] ${rep.route ? rep.route + '號線 ' : ''}${rep.spotTag || '最新路面消息'}`,
+        detail: rep.content,
+        updatedAt: '剛剛核實'
+      });
+      persistDatabase();
+      renderLiveReportsFeed();
+      showToast(isEmergency ? '🚨 已將核實報料升級為緊急級紅色置頂通告！' : '🔔 已將核實報料發佈至一般級通知中心！');
+    }
+
+    function deleteLiveReport(reportId) {
+      db.reports = (db.reports || []).filter(r => r.id !== reportId);
+      persistDatabase();
+      renderLiveReportsFeed();
+      showToast('已刪除該則報料');
+    }
+
+    function setReportFilter(rf) {
+      state.reportFilter = rf;
+      document.querySelectorAll('.rf-chip').forEach(btn => {
+        const active = btn.dataset.rf === rf;
+        btn.className = active
+          ? 'rf-chip px-3 py-1 rounded-full font-extrabold bg-slate-900 text-white shrink-0'
+          : 'rf-chip px-3 py-1 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0 hover:bg-slate-200';
+      });
+      renderLiveReportsFeed();
+    }
+
+    function renderLiveReportsFeed() {
+      const container = document.getElementById('liveReportsFeedContainer');
+      const counter = document.getElementById('reportTotalCounter');
+      if (!container) return;
+
+      const allReports = db.reports || [];
+      const filtered = state.reportFilter === 'ALL'
+        ? allReports
+        : allReports.filter(r => r.category === state.reportFilter);
+
+      if (counter) counter.textContent = `共 ${filtered.length} 則實時報料`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
+            <p class="font-bold text-slate-700 text-sm">暫無此分類的實時報料</p>
+            <p class="text-xs text-slate-400 mt-1">歡迎於上方表單分享最新路況、頂閘飛站或特見派車消息！</p>
           </div>
         `;
         return;
       }
 
-      container.innerHTML = matches.map(m => {
-        const opCls = getOperatorClass(m.operators[0]);
-        const alertBoxHtml = m.alerts.length > 0
-          ? `<div class="mt-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-[11px] text-amber-950 flex items-start gap-1.5">
-              <span>🚧</span>
-              <div>
-                <b>即時交通與改道通知：</b>${escapeHtml(m.alerts[0].title)} — ${escapeHtml(m.alerts[0].detail)}
-              </div>
-            </div>`
-          : '';
+      const catMeta = {
+        full_skip: { icon: '🚫', label: '頂閘飛站 / 客滿', cls: 'bg-rose-100 text-[#E31837] border-rose-200' },
+        traffic_delay: { icon: '🚦', label: '嚴重塞車延誤', cls: 'bg-amber-100 text-amber-950 border-amber-300' },
+        special_bus: { icon: '📸', label: '特見派車 / 加班', cls: 'bg-indigo-100 text-indigo-900 border-indigo-200' },
+        road_block: { icon: '🚧', label: '突發封路改道', cls: 'bg-red-100 text-red-900 border-red-300' },
+        stop_issue: { icon: '🚏', label: '站柱設施損壞', cls: 'bg-slate-200 text-slate-800 border-slate-300' }
+      };
 
+      container.innerHTML = filtered.map(rep => {
+        const meta = catMeta[rep.category] || catMeta.traffic_delay;
         return `
-          <div
-            onclick="openRouteModal('${escapeHtml(m.route)}')"
-            class="bg-white hover:bg-rose-50/30 rounded-2xl p-4 border border-slate-200 shadow-2xs cursor-pointer transition"
-          >
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3.5 min-w-0 flex-1">
-                <div class="w-16 py-2 rounded-xl font-black text-center text-xl shrink-0 ${opCls}">
-                  ${escapeHtml(m.route)}
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[11px] font-extrabold">直達路線</span>
-                    <span class="text-xs font-bold text-slate-500 truncate">${escapeHtml(m.dirName)}</span>
-                  </div>
-                  <div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md ${m.boardingEtas[0].isArriving ? 'bg-rose-50 text-[#E31837] border border-rose-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'} font-extrabold">
-                      <span class="w-1.5 h-1.5 rounded-full ${m.boardingEtas[0].isArriving ? 'bg-[#E31837]' : 'bg-emerald-500'} live-indicator"></span>
-                      上車站: ${formatEtaByPreference(m.boardingEtas[0])}
-                    </span>
-                    <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold text-[11px]">
-                      次班: ${formatEtaByPreference(m.boardingEtas[1])}
-                    </span>
-                    <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 border border-blue-200 font-extrabold">
-                      🏁 預計到達: ${m.destArrivalClock}
-                    </span>
-                  </div>
-                  <div class="mt-1.5 flex flex-wrap items-center gap-2.5 text-[11px] font-bold text-slate-600">
-                    <span>🚏 途經 <b>${m.stopsCount}</b> 站</span>
-                    <span>⏱️ 車程約 <b>${m.rideMins}</b> 分鐘</span>
-                    <span class="font-mono text-[10px] bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">頭尾車 ${escapeHtml(m.firstBus)}-${escapeHtml(m.lastBus)}</span>
-                  </div>
-                </div>
+          <div class="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-2xs space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md border text-[11px] font-black ${meta.cls}">${meta.icon} ${meta.label}</span>
+                ${rep.route ? `<span onclick="openRouteModal('${escapeHtml(rep.route)}')" class="cursor-pointer px-2 py-0.5 rounded bg-slate-900 text-amber-300 font-mono text-xs font-black">${escapeHtml(rep.route)}</span>` : ''}
+                ${rep.spotTag ? `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px] font-bold">${escapeHtml(rep.spotTag)}</span>` : ''}
               </div>
-              <div class="text-right shrink-0">
-                <div class="text-lg font-black text-[#E31837]">$${escapeHtml(m.fare)}</div>
-                <div class="text-[10px] font-bold text-slate-400">上車收費</div>
+              <span class="text-[11px] text-slate-400 font-semibold shrink-0">${escapeHtml(rep.createdAt || '剛剛')}</span>
+            </div>
+
+            <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">${escapeHtml(rep.content)}</p>
+
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between flex-wrap gap-2 text-[11px]">
+              <span class="text-slate-500 font-bold">👤 ${escapeHtml(rep.nickname || '熱心乘客')}</span>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="upvoteLiveReport('${escapeHtml(rep.id)}')"
+                  class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-extrabold active:scale-95 transition"
+                >
+                  👍 核實真實 (${Number(rep.upvotes) || 1})
+                </button>
+                ${state.isAdminAuthenticated ? `
+                  <button
+                    type="button"
+                    onclick="promoteReportToOfficialAlert('${escapeHtml(rep.id)}')"
+                    class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold"
+                  >
+                    升級通告
+                  </button>
+                  <button
+                    type="button"
+                    onclick="deleteLiveReport('${escapeHtml(rep.id)}')"
+                    class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-[#E31837] font-extrabold"
+                  >
+                    刪除
+                  </button>
+                ` : ''}
               </div>
             </div>
-            ${alertBoxHtml}
           </div>
         `;
       }).join('');
@@ -2870,11 +3949,12 @@
       try { return localStorage.getItem(ADMIN_PASSWORD_KEY) || DEFAULT_ADMIN_PASSWORD; } catch (e) { return DEFAULT_ADMIN_PASSWORD; }
     }
 
-    function requestAdminAccess(subTab = 'alerts', editRouteNum = null) {
+    function requestAdminAccess(subTab = 'alerts', editRouteNum = null, editStopId = null) {
       state.pendingAdminSubTab = subTab;
       state.pendingEditRouteNum = editRouteNum;
+      state.pendingEditStopId = editStopId;
       if (state.isAdminAuthenticated) {
-        if (subTab === 'stops') openAdminAddStopModal();
+        if (subTab === 'stops') openAdminAddStopModal(editStopId);
         else openAdminCenterModal(subTab, editRouteNum);
         return;
       }
@@ -2886,7 +3966,8 @@
       setTimeout(() => pwdInput && pwdInput.focus(), 80);
     }
 
-    function requestAdminEditRoute(routeNum) { requestAdminAccess('routes', routeNum); }
+    function requestAdminEditRoute(routeNum) { requestAdminAccess('routes', routeNum, null); }
+    function requestAdminEditStop(stopId) { requestAdminAccess('stops', null, stopId); }
     function closeAdminPasswordModal() { document.getElementById('adminPasswordModal').classList.add('hidden'); }
 
     function verifyAdminPassword(e) {
@@ -2896,8 +3977,9 @@
       if (inputVal === getStoredAdminPassword()) {
         state.isAdminAuthenticated = true;
         closeAdminPasswordModal();
+        renderLiveReportsFeed();
         showToast('🔓 管理員驗證成功');
-        if (state.pendingAdminSubTab === 'stops') openAdminAddStopModal();
+        if (state.pendingAdminSubTab === 'stops') openAdminAddStopModal(state.pendingEditStopId || null);
         else openAdminCenterModal(state.pendingAdminSubTab || 'alerts', state.pendingEditRouteNum || null);
       } else {
         errEl.classList.remove('hidden');
@@ -2907,6 +3989,7 @@
     function lockAdminSession() {
       state.isAdminAuthenticated = false;
       closeAdminCenterModal();
+      renderLiveReportsFeed();
       showToast('🔒 已鎖定管理員後台');
     }
 
@@ -2964,6 +4047,7 @@
       }
       if (subTab === 'companies') renderAdminCompanyList();
       if (subTab === 'fleet') renderAdminFleetList();
+      if (subTab === 'security') renderAdminStopManageList();
     }
 
     function populateAdminEtaSelectors() {
@@ -3520,6 +4604,7 @@
       persistDatabase();
       refreshAllViews();
       populatePlannerSelects();
+      populateBbiStandaloneSelects();
       populateAdminEditRouteSelect();
       renderAdminRouteManageList();
       showToast(`已儲存並發佈${isCircular ? '循環線' : '路線'} ${routeNum}！`);
@@ -3530,6 +4615,7 @@
       delete db.routing[routeNum];
       persistDatabase();
       refreshAllViews();
+      populateBbiStandaloneSelects();
       populateAdminEditRouteSelect();
       renderAdminRouteManageList();
       showToast(`已刪除路線 ${routeNum}`);
@@ -3701,12 +4787,13 @@
               routing: parsed.routing || {},
               fleet: parsed.fleet || [],
               alerts: parsed.alerts || [],
+              reports: parsed.reports || [],
               etaOverrides: parsed.etaOverrides || {}
             };
             persistDatabase();
             refreshAllViews();
             populatePlannerSelects();
-            renderFleet();
+            populateBbiStandaloneSelects();
             showToast('✅ 已成功從 JSON 備份檔還原資料！');
           } else {
             showToast('❌ 無效的 JSON 備份檔案格式');
@@ -3779,6 +4866,7 @@
       }
     }
 
+    // ==================== IMPORT EXCEL AUTO-COVER (自動全量覆蓋模式) ====================
     document.getElementById('excelFileInput').addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -3790,20 +4878,20 @@
           const workbook = XLSX.read(data, { type: 'array' });
           parseUploadedWorkbook(workbook);
         } catch (err) {
-          showToast('讀取 Excel 檔案失敗，請確認格式');
+          showToast('❌ 讀取 Excel 檔案失敗，請確認格式');
+        } finally {
+          e.target.value = '';
         }
       };
       reader.readAsArrayBuffer(file);
     });
 
     function parseUploadedWorkbook(workbook) {
-      const newStops = { ...db.stops };
-      const newRoutes = [];
-      const newRouting = { ...db.routing };
-      const newFleet = [];
+      const coveredSheets = [];
 
       const stopSheet = workbook.Sheets['Stop Stand Numbers'];
       if (stopSheet) {
+        const coveredStops = {};
         const rows = XLSX.utils.sheet_to_json(stopSheet, { defval: '' });
         rows.forEach(row => {
           const id = String(row['站柱編號'] || '').trim();
@@ -3811,13 +4899,18 @@
           const en = String(row['Stop name (English)'] || '').trim();
           const bound = String(row['Bound'] || '').trim();
           if (id && /^\d+$/.test(id) && zh) {
-            newStops[id] = { id, zh, en, bound };
+            coveredStops[id] = { id, zh, en, bound };
           }
         });
+        if (Object.keys(coveredStops).length > 0) {
+          db.stops = coveredStops;
+          coveredSheets.push(`站柱(${Object.keys(coveredStops).length})`);
+        }
       }
 
       const routeSheet = workbook.Sheets['路線資料'];
       if (routeSheet) {
+        const coveredRoutes = [];
         const rows = XLSX.utils.sheet_to_json(routeSheet, { defval: '' });
         let currentRoute = null;
 
@@ -3831,10 +4924,12 @@
           const freq = String(row['班次(分鐘)'] || '').trim();
 
           if (rNum && dir) {
+            const isCirc = dir.includes('循環') || category.includes('循環');
             currentRoute = {
               route: rNum,
               dir,
               operators: op ? [op] : [],
+              isCircular: isCirc,
               price: price && price !== '/' ? price : '',
               category: category && category !== '/' ? category : '',
               note: note && note !== '/' ? note : '',
@@ -3842,15 +4937,21 @@
               firstBus: '06:00',
               lastBus: '00:00'
             };
-            newRoutes.push(currentRoute);
+            coveredRoutes.push(currentRoute);
           } else if (currentRoute && op) {
             if (!currentRoute.operators.includes(op)) currentRoute.operators.push(op);
           }
         });
+
+        if (coveredRoutes.length > 0) {
+          db.routes = coveredRoutes;
+          coveredSheets.push(`路線(${coveredRoutes.length})`);
+        }
       }
 
       const routingSheet = workbook.Sheets['路線走線'];
       if (routingSheet) {
+        const coveredRouting = {};
         const matrix = XLSX.utils.sheet_to_json(routingSheet, { header: 1, defval: '' });
         let activeRouteNum = null;
         let activeDirObj = null;
@@ -3864,26 +4965,33 @@
 
           if (!c0 && !c1) return;
 
-          if (c0 && c1.includes('<--')) {
+          if (c0 && (c1.includes('<--') || c1.includes('循環'))) {
             activeRouteNum = c0;
-            if (!newRouting[activeRouteNum]) newRouting[activeRouteNum] = [];
+            if (!coveredRouting[activeRouteNum]) coveredRouting[activeRouteNum] = [];
             activeDirObj = null;
             return;
           }
 
-          if (activeRouteNum && c0.startsWith('往') && !c1) {
-            activeDirObj = { dirName: c0, boundCode: 'O', firstBus: '06:00', lastBus: '00:00', freq: '15', stops: [] };
-            newRouting[activeRouteNum].push(activeDirObj);
+          if (activeRouteNum && (c0.startsWith('往') || c0.includes('循環')) && !c1) {
+            activeDirObj = {
+              dirName: c0,
+              boundCode: c0.includes('循環') ? 'C' : 'O',
+              firstBus: '06:00',
+              lastBus: '00:00',
+              freq: '15',
+              stops: []
+            };
+            coveredRouting[activeRouteNum].push(activeDirObj);
             return;
           }
 
           if (activeRouteNum && /^\d+$/.test(c0) && /^\d+$/.test(c1)) {
             if (!activeDirObj) {
               activeDirObj = { dirName: '去程', boundCode: 'O', firstBus: '06:00', lastBus: '00:00', freq: '15', stops: [] };
-              newRouting[activeRouteNum].push(activeDirObj);
+              coveredRouting[activeRouteNum].push(activeDirObj);
             }
-            if (!newStops[c1] && c2) {
-              newStops[c1] = { id: c1, zh: c2, en: '', bound: '' };
+            if (!db.stops[c1] && c2) {
+              db.stops[c1] = { id: c1, zh: c2, en: '', bound: '' };
             }
             activeDirObj.stops.push({
               seq: Number(c0),
@@ -3893,10 +5001,16 @@
             });
           }
         });
+
+        if (Object.keys(coveredRouting).length > 0) {
+          db.routing = coveredRouting;
+          coveredSheets.push(`走線(${Object.keys(coveredRouting).length}線)`);
+        }
       }
 
       const fleetSheet = workbook.Sheets['車隊'];
       if (fleetSheet) {
+        const coveredFleet = [];
         const rows = XLSX.utils.sheet_to_json(fleetSheet, { defval: '' });
         let lastCompany = '';
         rows.forEach(row => {
@@ -3908,21 +5022,26 @@
           const euro = String(row['Euro'] || '').trim();
 
           if ((id || plate) && id !== '車隊編號') {
-            newFleet.push({ company, id, plate: plate || '未掛牌', depot, euro });
+            coveredFleet.push({ company, id, plate: plate || '未掛牌', depot, euro });
           }
         });
-      }
 
-      if (newRoutes.length > 0) db.routes = newRoutes;
-      if (Object.keys(newStops).length > 0) db.stops = newStops;
-      if (Object.keys(newRouting).length > 0) db.routing = newRouting;
-      if (newFleet.length > 0) db.fleet = newFleet;
+        if (coveredFleet.length > 0) {
+          db.fleet = coveredFleet;
+          coveredSheets.push(`車隊(${coveredFleet.length}輛)`);
+        }
+      }
 
       persistDatabase();
       refreshAllViews();
       populatePlannerSelects();
-      renderFleet();
-      showToast(`已成功匯入 ${db.routes.length} 條路線及 ${Object.keys(db.stops).length} 個站柱！`);
+      populateBbiStandaloneSelects();
+      renderAdminStopManageList();
+      showToast(
+        coveredSheets.length > 0
+          ? `✅ 已自動全量覆蓋：${coveredSheets.join('、')}！`
+          : '⚠️ Excel 內未偵測到可覆蓋的工作表（請檢查工作表名稱）'
+      );
     }
 
     function escapeHtml(str) {
@@ -3938,6 +5057,7 @@
     function showToast(msg) {
       const banner = document.getElementById('toastBanner');
       const text = document.getElementById('toastText');
+      if (!banner || !text) return;
       text.textContent = msg;
       banner.classList.remove('opacity-0', 'translate-y-2');
       clearTimeout(toastTimer);
