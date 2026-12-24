@@ -67,12 +67,120 @@
     .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+
+    /* ETA Progress Bar */
+    .eta-progress-track {
+      height: 4px;
+      background-color: #E2E8F0;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+    html.dark .eta-progress-track { background-color: #334155 !important; }
+    .eta-progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 1s linear, background-color 0.3s ease;
+    }
+    html.dark .bg-purple-50 { background-color: rgba(126, 34, 206, 0.2) !important; }
+    html.dark .bg-indigo-50\/70,
+    html.dark .bg-indigo-50\/80,
+    html.dark .bg-indigo-50 { background-color: rgba(67, 56, 202, 0.2) !important; }
+    html.dark .bg-emerald-50\/70,
+    html.dark .bg-emerald-50 { background-color: rgba(5, 150, 105, 0.2) !important; }
+    html.dark .bg-rose-50\/70,
+    html.dark .bg-rose-50 { background-color: rgba(225, 29, 72, 0.18) !important; }
+    html.dark .bg-amber-50 { background-color: rgba(217, 119, 6, 0.18) !important; }
+    html.dark .hover\:bg-rose-50\/40:hover { background-color: rgba(225, 29, 72, 0.14) !important; }
+    html.dark .border-slate-100 { border-color: #1E293B !important; }
+
+    /* ===== PHONE UI (MOBILE-FIRST APP SHELL) ===== */
+    body {
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 32px !important;
+      }
+    }
+
+    /* Native Mobile Bottom Navigation Bar */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid #E2E8F0;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+    }
+    html.dark .mobile-bottom-nav {
+      background-color: rgba(15, 23, 42, 0.92) !important;
+      border-top-color: #334155 !important;
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+    }
+    .bottom-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 8px 4px 7px;
+      min-height: 58px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #64748B;
+      transition: color 0.15s ease, transform 0.12s ease;
+    }
+    .bottom-nav-item:active {
+      transform: scale(0.92);
+    }
+    .bottom-nav-item .nav-icon {
+      font-size: 19px;
+      line-height: 1;
+      transition: transform 0.15s ease;
+    }
+    .bottom-nav-item.active {
+      color: #E31837;
+      font-weight: 900;
+    }
+    .bottom-nav-item.active .nav-icon {
+      transform: translateY(-1px) scale(1.08);
+    }
+    html.dark .bottom-nav-item {
+      color: #94A3B8 !important;
+    }
+    html.dark .bottom-nav-item.active {
+      color: #FDA4AF !important;
+    }
+
+    /* Mobile Modal Grabber Handle */
+    .sheet-grabber {
+      width: 40px;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: rgba(255, 255, 255, 0.32);
+      margin: 0 auto 8px;
+    }
+
+    /* Compact Phone Typography & Touch Feel */
+    @media (max-width: 640px) {
+      .phone-card-touch {
+        border-radius: 1.125rem !important;
+      }
+      input, select, textarea {
+        font-size: 16px !important; /* Prevent iOS auto-zoom on focus */
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen pb-16 antialiased selection:bg-[#E31837] selection:text-white">
 
   <!-- EMERGENCY TIER-1 RED TOP BANNER -->
-  <div id="emergencyAlertTopBanner" class="hidden bg-[#E31837] text-white border-b border-rose-900 shadow-md"></div>
+  <div id="emergencyAlertTopBanner" onclick="reopenEmergencyPopup()" title="點擊重新開啟緊急通告視窗" class="hidden bg-[#E31837] text-white border-b border-rose-900 shadow-md cursor-pointer"></div>
 
   <!-- TOP STICKY HEADER -->
   <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-lg border-b border-slate-800">
@@ -178,8 +286,8 @@
       </div>
     </div>
 
-    <!-- 5-TAB NAVIGATION BAR -->
-    <nav class="bg-white text-slate-600 border-b border-slate-200">
+    <!-- 5-TAB NAVIGATION BAR (Desktop / Tablet) -->
+    <nav class="hidden md:block bg-white text-slate-600 border-b border-slate-200">
       <div class="max-w-4xl mx-auto grid grid-cols-5 text-[11px] sm:text-sm font-bold">
         <button type="button" onclick="switchTab('routes')" id="nav-routes" class="min-h-[42px] py-2.5 text-center tab-btn-active transition truncate">
           🚌 路線搜尋
@@ -454,13 +562,29 @@
           </button>
         </div>
 
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-xs">
-          <button type="button" onclick="setFleetCompanyFilter('ALL')" data-fc="ALL" class="fc-chip px-3 py-1.5 rounded-full font-extrabold bg-slate-900 text-white shrink-0">全部車隊</button>
-          <button type="button" onclick="setFleetCompanyFilter('WKB')" data-fc="WKB" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">WKB</button>
-          <button type="button" onclick="setFleetCompanyFilter('WSB')" data-fc="WSB" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">WSB</button>
-          <button type="button" onclick="setFleetCompanyFilter('CLT')" data-fc="CLT" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">CLT</button>
-          <button type="button" onclick="setFleetCompanyFilter('WJS')" data-fc="WJS" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">WJS</button>
-          <button type="button" onclick="setFleetCompanyFilter('CERT')" data-fc="CERT" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">CERT 緊急車輛</button>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" onclick="setFleetCompanyFilter('ALL')" data-fc="ALL" class="fc-chip px-3 py-1.5 rounded-full font-extrabold bg-slate-900 text-white shrink-0">全部車隊</button>
+            <button type="button" onclick="setFleetCompanyFilter('WKB')" data-fc="WKB" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">WKB</button>
+            <button type="button" onclick="setFleetCompanyFilter('WSB')" data-fc="WSB" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">WSB</button>
+            <button type="button" onclick="setFleetCompanyFilter('CLT')" data-fc="CLT" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">CLT</button>
+            <button type="button" onclick="setFleetCompanyFilter('WJS')" data-fc="WJS" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">WJS</button>
+            <button type="button" onclick="setFleetCompanyFilter('CERT')" data-fc="CERT" class="fc-chip px-3 py-1.5 rounded-full font-bold bg-slate-100 text-slate-700 shrink-0">CERT 緊急車輛</button>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <select id="fleetEuroFilterSelect" onchange="setFleetEuroFilter(this.value)" class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-300 font-bold text-xs outline-none">
+              <option value="ALL">全部排放標準</option>
+              <option value="6">Euro 6</option>
+              <option value="EV">純電動 EV</option>
+              <option value="5">Euro 5</option>
+              <option value="4">Euro 4</option>
+            </select>
+            <select id="fleetPlateFilterSelect" onchange="setFleetPlateFilter(this.value)" class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-300 font-bold text-xs outline-none">
+              <option value="ALL">全部掛牌狀態</option>
+              <option value="PLATED">已掛牌</option>
+              <option value="UNPLATED">未掛牌</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -472,7 +596,9 @@
   <!-- ==================== MODAL 1: ROUTE ITINERARY & LIVE STOP ETA ==================== -->
   <div id="routeDetailModal" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl border border-slate-200/30">
-      <div class="p-4 sm:p-5 bg-slate-900 text-white flex items-start justify-between gap-3 shrink-0">
+      <div class="p-4 sm:p-5 pt-2.5 sm:pt-5 bg-slate-900 text-white shrink-0">
+        <div class="sheet-grabber sm:hidden"></div>
+        <div class="flex items-start justify-between gap-3">
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2 flex-wrap">
             <span id="modalRouteBadge" class="px-3 py-1 rounded-xl font-black text-xl tracking-tight shadow-xs">11</span>
@@ -501,6 +627,7 @@
           >
             ✕
           </button>
+        </div>
         </div>
       </div>
 
@@ -669,7 +796,16 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">預報狀態</label>
+                <select id="adminEtaStatusSelect" class="w-full px-2.5 py-2 rounded-xl bg-white border border-slate-300 font-bold text-xs outline-none">
+                  <option value="normal">✅ 正常預報</option>
+                  <option value="delayed">🚦 交通延誤</option>
+                  <option value="diverted">🚧 臨時改道</option>
+                  <option value="suspended">🛑 暫停服務</option>
+                </select>
+              </div>
               <div class="sm:col-span-2">
                 <label class="block text-xs font-bold text-slate-600 mb-1">班次備註 (選填)</label>
                 <input id="adminEtaNoteInput" type="text" placeholder="例：臨時加班車 / 塞車延誤" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 font-semibold text-xs outline-none" />
@@ -722,24 +858,73 @@
               </div>
             </div>
 
-            <!-- SPECIAL ROUTE SCHEDULE BOX (ADMIN MANUAL INPUT) -->
-            <div id="adminSpecialRouteBox" class="hidden p-3 rounded-2xl bg-purple-50/90 border border-purple-300 space-y-2.5">
-              <div class="flex items-center justify-between flex-wrap gap-1">
-                <span class="text-xs font-black text-purple-950">⭐ 特別路線人手班次時間表設定</span>
-                <span class="text-[11px] font-bold text-purple-700">支援自訂開出日期、班次說明及固定開出時間</span>
+            <!-- SPECIAL ROUTE SCHEDULE BOX (INTERACTIVE VISUAL BUILDER) -->
+            <div id="adminSpecialRouteBox" class="hidden rounded-2xl overflow-hidden border border-purple-300/90 shadow-sm bg-gradient-to-br from-purple-50 via-white to-fuchsia-50/70 transition-all duration-300">
+              <!-- Gradient Header -->
+              <div class="px-3.5 py-2.5 bg-gradient-to-r from-purple-700 via-fuchsia-700 to-indigo-700 text-white flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-sm shadow-inner">⭐</span>
+                  <div>
+                    <div class="text-xs font-black tracking-wide leading-tight">特別路線人手班次時間表設定</div>
+                    <div class="text-[10px] text-purple-100 font-semibold">互動式點選日期、一鍵新增時間膠囊及即時預覽</div>
+                  </div>
+                </div>
+                <span id="specialTripsCountBadge" class="px-2.5 py-0.5 rounded-full bg-white/20 text-amber-200 font-mono text-[10px] font-black border border-white/20">0 班</span>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <div>
-                  <label class="block text-xs font-bold text-purple-900 mb-1">開出日期 / 服務日 *</label>
-                  <input id="adminSpecialDates" type="text" placeholder="例：逢星期六、日及公眾假期 / 2026-12-25" class="w-full px-3 py-2 rounded-xl bg-white border border-purple-300 font-bold text-xs outline-none" />
+
+              <div class="p-3.5 space-y-3">
+                <!-- Service Dates + Quick Presets -->
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between flex-wrap gap-1">
+                    <label class="text-xs font-black text-purple-950">📅 開出日期 / 服務日 *</label>
+                    <div class="flex items-center gap-1 flex-wrap">
+                      <button type="button" onclick="applySpecialDatePreset('逢星期一至五（學校上課日）')" class="px-2 py-0.5 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-900 text-[10px] font-bold transition active:scale-95">上課日</button>
+                      <button type="button" onclick="applySpecialDatePreset('逢星期六、日及公眾假期')" class="px-2 py-0.5 rounded-full bg-purple-100 hover:bg-purple-200 text-purple-900 text-[10px] font-bold transition active:scale-95">假日</button>
+                      <button type="button" onclick="applySpecialDatePreset('只限指定活動日')" class="px-2 py-0.5 rounded-full bg-fuchsia-100 hover:bg-fuchsia-200 text-fuchsia-900 text-[10px] font-bold transition active:scale-95">活動日</button>
+                      <button type="button" onclick="applySpecialDatePreset('平安夜及除夕夜通宵特別班次')" class="px-2 py-0.5 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-900 text-[10px] font-bold transition active:scale-95">節日通宵</button>
+                    </div>
+                  </div>
+                  <input id="adminSpecialDates" type="text" oninput="syncSpecialSchedulePreview()" placeholder="例：逢星期六、日及公眾假期 / 2026-12-25" class="w-full px-3 py-2 rounded-xl bg-white border border-purple-200 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 font-bold text-xs outline-none transition" />
                 </div>
-                <div>
-                  <label class="block text-xs font-bold text-purple-900 mb-1">班次說明 / 備註</label>
-                  <input id="adminSpecialTripsNote" type="text" placeholder="例：每日對開 3 班 / 活動散場特別班次" class="w-full px-3 py-2 rounded-xl bg-white border border-purple-300 font-bold text-xs outline-none" />
+
+                <!-- Interactive Time Pill Builder -->
+                <div class="p-3 rounded-xl bg-white/90 border border-purple-200/80 space-y-2 shadow-2xs">
+                  <div class="flex items-center justify-between flex-wrap gap-1">
+                    <label class="text-xs font-black text-purple-950">⏰ 指定開出時間（時間膠囊管理）</label>
+                    <button type="button" onclick="clearAllSpecialTimes()" class="text-[10px] font-bold text-rose-600 hover:underline">清空全部</button>
+                  </div>
+
+                  <!-- Quick Add Time Controls -->
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <input id="adminSpecialTimePicker" type="time" value="08:00" class="px-2.5 py-1.5 rounded-xl bg-purple-50 border border-purple-300 font-mono font-black text-xs text-purple-950 outline-none" />
+                    <button type="button" onclick="addSpecialTimeFromPicker()" class="px-3 py-1.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-extrabold shadow-xs active:scale-95 transition">
+                      ＋ 加入時間
+                    </button>
+                    <span class="text-[10px] text-slate-400 font-bold mx-0.5">｜</span>
+                    <button type="button" onclick="addSpecialTimeBatch(['07:30','08:00','08:30'])" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-700 hover:text-purple-900 text-[10px] font-bold transition">早繁3班</button>
+                    <button type="button" onclick="addSpecialTimeBatch(['17:30','18:00','18:30'])" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-700 hover:text-purple-900 text-[10px] font-bold transition">晚繁3班</button>
+                    <button type="button" onclick="addSpecialTimeBatch(['23:30','00:00','00:30'])" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-900 text-[10px] font-bold transition">散場3班</button>
+                  </div>
+
+                  <!-- Rendered Pills Container -->
+                  <div id="specialTimePillsContainer" class="flex flex-wrap gap-1.5 min-h-[34px] p-2 rounded-xl bg-purple-50/70 border border-dashed border-purple-300 items-center">
+                    <span class="text-[11px] text-purple-400 font-semibold">尚未加入時間，請使用上方「＋ 加入時間」或快速範本</span>
+                  </div>
+
+                  <!-- Hidden/Synced raw input for backward compatibility -->
+                  <input id="adminSpecialTimes" type="text" oninput="renderSpecialTimePillsFromInput()" placeholder="或手動輸入 HH:MM 逗號分隔（例：07:30, 08:15, 17:45）" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-[11px] font-bold text-slate-700 outline-none focus:border-purple-400" />
                 </div>
-                <div>
-                  <label class="block text-xs font-bold text-purple-900 mb-1">指定開出時間 (HH:MM 逗號分隔)</label>
-                  <input id="adminSpecialTimes" type="text" placeholder="例：07:30, 08:15, 17:45" class="w-full px-3 py-2 rounded-xl bg-white border border-purple-300 font-mono font-black text-xs outline-none" />
+
+                <!-- Notes + Live Card Preview -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-start">
+                  <div>
+                    <label class="block text-xs font-black text-purple-950 mb-1">🚌 班次說明 / 備註</label>
+                    <input id="adminSpecialTripsNote" type="text" oninput="syncSpecialSchedulePreview()" placeholder="例：每日對開 3 班 / 活動散場特別班次" class="w-full px-3 py-2 rounded-xl bg-white border border-purple-200 focus:border-purple-600 font-bold text-xs outline-none transition" />
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-gradient-to-r from-purple-100/80 to-fuchsia-100/60 border border-purple-300/80 text-[11px] text-purple-950 space-y-0.5">
+                    <div class="text-[10px] font-black text-purple-700 uppercase tracking-wider">👁️ 乘客端即時預覽</div>
+                    <div id="specialScheduleLivePreview" class="font-bold leading-snug text-purple-950">請填寫日期及加入班次時間...</div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -834,7 +1019,10 @@
           </form>
 
           <div class="space-y-2">
-            <h4 class="text-xs font-extrabold text-slate-500">管理現有路線</h4>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h4 class="text-xs font-extrabold text-slate-500">管理現有路線</h4>
+              <input id="adminRouteQuickSearchInput" type="text" oninput="renderAdminRouteManageList()" placeholder="🔍 搜尋路線號碼或方向..." class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold outline-none w-52" />
+            </div>
             <div id="adminRouteManageList" class="space-y-1.5 max-h-64 overflow-y-auto custom-scrollbar"></div>
           </div>
         </div>
@@ -932,7 +1120,13 @@
             </div>
           </form>
 
-          <div id="adminFleetManageList" class="space-y-1.5 max-h-64 overflow-y-auto custom-scrollbar"></div>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h4 class="text-xs font-extrabold text-slate-500">管理現有車隊</h4>
+              <input id="adminFleetQuickSearchInput" type="text" oninput="renderAdminFleetList()" placeholder="🔍 搜尋車隊編號或車牌..." class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold outline-none w-52" />
+            </div>
+            <div id="adminFleetManageList" class="space-y-1.5 max-h-64 overflow-y-auto custom-scrollbar"></div>
+          </div>
         </div>
 
         <!-- ADMIN SUBTAB 5: STOP MANAGEMENT, EXCEL AUTO-COVER & BACKUP -->
@@ -1159,8 +1353,56 @@
     </div>
   </div>
 
+  <!-- ==================== MOBILE BOTTOM NAVIGATION BAR (PHONE UI) ==================== -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav md:hidden" aria-label="主要導覽">
+    <div class="grid grid-cols-5 max-w-lg mx-auto">
+      <button type="button" onclick="switchTab('routes')" id="bnav-routes" class="bottom-nav-item active">
+        <span class="nav-icon">🚌</span>
+        <span>路線</span>
+      </button>
+      <button type="button" onclick="switchTab('stops')" id="bnav-stops" class="bottom-nav-item">
+        <span class="nav-icon">🚏</span>
+        <span>站柱</span>
+      </button>
+      <button type="button" onclick="switchTab('planner')" id="bnav-planner" class="bottom-nav-item">
+        <span class="nav-icon">🧭</span>
+        <span>規劃</span>
+      </button>
+      <button type="button" onclick="switchTab('reports')" id="bnav-reports" class="bottom-nav-item">
+        <span class="nav-icon">📢</span>
+        <span>報料</span>
+      </button>
+      <button type="button" onclick="switchTab('fleet')" id="bnav-fleet" class="bottom-nav-item">
+        <span class="nav-icon">🚐</span>
+        <span>車隊</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== EMERGENCY ALERT AUTO-POPUP MODAL ==================== -->
+  <div id="emergencyAlertPopupModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border-2 border-[#E31837]">
+      <div class="bg-[#E31837] text-white px-5 py-4 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center text-xl">🚨</span>
+          <div>
+            <div class="text-[10px] font-black uppercase tracking-wider text-rose-100">EMERGENCY TRANSIT ALERT</div>
+            <h3 class="text-base sm:text-lg font-black leading-tight">緊急交通通告</h3>
+          </div>
+        </div>
+        <button type="button" onclick="dismissEmergencyPopup()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center font-black transition">✕</button>
+      </div>
+      <div id="emergencyAlertPopupBody" class="p-4 sm:p-5 space-y-3 max-h-[55vh] overflow-y-auto custom-scrollbar"></div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button type="button" onclick="dismissEmergencyPopup()" class="w-full py-2.5 rounded-xl bg-[#E31837] hover:bg-rose-700 text-white text-sm font-black shadow-sm active:scale-95 transition">
+          我知道了
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST MESSAGE -->
-  <div id="toastBanner" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-200">
+  <div id="toastBanner" class="pointer-events-none fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-200 w-max max-w-[90vw]">
     <div id="toastText" class="px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-extrabold shadow-lg"></div>
   </div>
 
@@ -1171,6 +1413,8 @@
     const GAS_URL_STORAGE_KEY = 'wtc_gas_webapp_url_v1';
     const GOOGLE_SHEET_URL_KEY = 'wtc_google_sheet_url_v1';
     const DARK_MODE_STORAGE_KEY = 'wtc_dark_mode_v1';
+    const FAV_ROUTES_STORAGE_KEY = 'wtc_fav_routes_v1';
+    const FAV_STOPS_STORAGE_KEY = 'wtc_fav_stops_v1';
     const DEFAULT_ADMIN_PASSWORD = 'wtc8888';
     const DEFAULT_GOOGLE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1vgObdfRdQUnRYI53P_hcwh6MQwzBtjnc9mZxERhCRhY/edit?usp=sharing';
 
@@ -1366,6 +1610,10 @@
       activeTab: 'routes',
       opFilter: 'ALL',
       fleetCompanyFilter: 'ALL',
+      fleetEuroFilter: 'ALL',
+      fleetPlateFilter: 'ALL',
+      favRoutes: new Set(JSON.parse(localStorage.getItem(FAV_ROUTES_STORAGE_KEY) || '[]')),
+      favStops: new Set(JSON.parse(localStorage.getItem(FAV_STOPS_STORAGE_KEY) || '[]')),
       reportFilter: 'ALL',
       modalRouteObj: null,
       modalDirIndex: 0,
@@ -1376,7 +1624,8 @@
       pendingEditRouteNum: null,
       editorRoutingDirs: [[], []],
       editorActiveDirIdx: 0,
-      darkMode: false
+      darkMode: false,
+      dismissedEmergencyIds: new Set()
     };
 
     function initDarkMode() {
@@ -1615,7 +1864,22 @@
       if (wait1Secs === freqSecs) wait1Secs = 0;
 
       let noteText = '';
+      let overrideStatus = 'normal';
       if (override) {
+        overrideStatus = override.status || 'normal';
+        if (overrideStatus === 'suspended') {
+          return [{
+            isLastBusPassed: false,
+            status: 'suspended',
+            mins: 9999,
+            secs: 999999,
+            label: '暫停服務',
+            countdownTimer: '暫停服務',
+            clock: '--:--',
+            isArriving: false,
+            note: override.note || '暫停服務'
+          }];
+        }
         const elapsedSecsSinceSet = Math.floor((Date.now() - (override.setAtMs || Date.now())) / 1000);
         if (override.mode === 'exact') {
           const baseExactSecs = Math.max(0, Number(override.minutes) * 60 - elapsedSecsSinceSet);
@@ -1624,7 +1888,7 @@
         } else {
           wait1Secs = Math.max(0, wait1Secs + Number(override.minutes) * 60);
         }
-        noteText = override.note || '臨時班次';
+        noteText = override.note || (overrideStatus === 'delayed' ? '交通延誤' : overrideStatus === 'diverted' ? '臨時改道' : '臨時班次');
       }
 
       const results = [];
@@ -1640,6 +1904,7 @@
           countdownTimer: formatCountdownTimer(wSecs),
           clock: formatClockFromSeconds(wSecs),
           isArriving: wSecs <= 60,
+          status: b === 0 ? overrideStatus : 'normal',
           note: b === 0 ? noteText : ''
         });
       }
@@ -1774,7 +2039,47 @@
       }
     }
 
+    function toggleFavoriteRoute(routeNum, ev) {
+      if (ev) ev.stopPropagation();
+      if (state.favRoutes.has(routeNum)) {
+        state.favRoutes.delete(routeNum);
+        showToast(`已取消收藏路線 ${routeNum}`);
+      } else {
+        state.favRoutes.add(routeNum);
+        showToast(`⭐ 已收藏路線 ${routeNum}`);
+      }
+      try { localStorage.setItem(FAV_ROUTES_STORAGE_KEY, JSON.stringify([...state.favRoutes])); } catch (e) {}
+      renderRoutes();
+    }
+
+    function toggleFavoriteStop(stopId, ev) {
+      if (ev) ev.stopPropagation();
+      if (state.favStops.has(stopId)) {
+        state.favStops.delete(stopId);
+        showToast(`已取消收藏站柱 ${stopId}`);
+      } else {
+        state.favStops.add(stopId);
+        showToast(`⭐ 已收藏站柱 ${stopId}`);
+      }
+      try { localStorage.setItem(FAV_STOPS_STORAGE_KEY, JSON.stringify([...state.favStops])); } catch (e) {}
+      renderStops();
+    }
+
+    function buildEtaProgressBarHtml(etaObj) {
+      if (!etaObj || etaObj.isLastBusPassed || etaObj.status === 'suspended') return '';
+      const maxMins = 20;
+      const pct = Math.max(4, Math.min(100, Math.round(((maxMins - (etaObj.mins || 0)) / maxMins) * 100)));
+      const color = etaObj.status === 'delayed' ? '#EA580C'
+        : etaObj.status === 'diverted' ? '#D97706'
+        : etaObj.isArriving ? '#E31837'
+        : (etaObj.mins || 0) <= 5 ? '#059669' : '#0284C7';
+      return `<div class="eta-progress-track mt-1.5 w-full"><div class="eta-progress-fill" style="width:${pct}%; background-color:${color};"></div></div>`;
+    }
+
     function formatEtaByPreference(etaObj) {
+      if (etaObj && etaObj.status === 'suspended') {
+        return `<span class="font-black text-[#E31837]">🛑 暫停服務</span>${etaObj.note && etaObj.note !== '暫停服務' ? ` <span class="opacity-80">(${escapeHtml(etaObj.note)})</span>` : ''}`;
+      }
       if (etaObj && etaObj.isLastBusPassed) {
         return `<span class="font-black">🌙 尾班車已過本站</span>${etaObj.nextFirstBus ? ` <span class="opacity-80 font-semibold">(頭班 ${escapeHtml(etaObj.nextFirstBus)})</span>` : ''}`;
       }
@@ -1964,6 +2269,18 @@
       });
     }
 
+    function dismissEmergencyPopup() {
+      const emergencyAlerts = (db.alerts || []).filter(a => a.tier === 'emergency');
+      emergencyAlerts.forEach(a => state.dismissedEmergencyIds.add(a.id));
+      const popupModal = document.getElementById('emergencyAlertPopupModal');
+      if (popupModal) popupModal.classList.add('hidden');
+    }
+
+    function reopenEmergencyPopup() {
+      state.dismissedEmergencyIds.clear();
+      renderTieredAlerts();
+    }
+
     function toggleGeneralNoticeCenter() {
       const drawer = document.getElementById('generalNoticeCenterDrawer');
       if (drawer) drawer.classList.toggle('hidden');
@@ -2014,6 +2331,31 @@
           headerSummary.textContent = `🔔 一般級通知中心 (${generalAlerts.length} 則生效中)`;
         } else {
           headerSummary.textContent = '即時交通及分級通告系統 (目前全線暢順)';
+        }
+      }
+
+      // Auto-popup modal for un-dismissed emergency alerts
+      const newEmergencies = emergencyAlerts.filter(a => !state.dismissedEmergencyIds.has(a.id));
+      const popupModal = document.getElementById('emergencyAlertPopupModal');
+      const popupBody = document.getElementById('emergencyAlertPopupBody');
+      if (popupModal && popupBody) {
+        if (newEmergencies.length > 0) {
+          popupBody.innerHTML = newEmergencies.map(a => `
+            <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 space-y-1.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded bg-[#E31837] text-white text-[10px] font-black">🚨 緊急級</span>
+                ${(a.routes && a.routes.length > 0)
+                  ? a.routes.map(r => `<span class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 font-mono text-[10px] font-black">${escapeHtml(r)}</span>`).join(' ')
+                  : '<span class="px-1.5 py-0.5 rounded bg-slate-800 text-white text-[10px] font-bold">全線網絡</span>'}
+                <span class="text-[10px] text-slate-500 font-bold">· ${escapeHtml(a.updatedAt || '即時')}</span>
+              </div>
+              <div class="text-sm font-black text-slate-900">${escapeHtml(a.title)}</div>
+              <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(a.detail)}</p>
+            </div>
+          `).join('');
+          popupModal.classList.remove('hidden');
+        } else {
+          popupModal.classList.add('hidden');
         }
       }
 
@@ -2125,6 +2467,7 @@
       ['routes', 'stops', 'planner', 'reports', 'fleet'].forEach(name => {
         const panel = document.getElementById(`tab-${name}`);
         const btn = document.getElementById(`nav-${name}`);
+        const bbtn = document.getElementById(`bnav-${name}`);
         const isActive = name === tabName;
         if (panel) panel.classList.toggle('hidden', !isActive);
         if (btn) {
@@ -2132,7 +2475,13 @@
             ? 'min-h-[42px] py-2.5 text-center tab-btn-active transition truncate'
             : 'min-h-[42px] py-2.5 text-center border-b-3 border-transparent hover:bg-slate-50 transition truncate';
         }
+        if (bbtn) {
+          bbtn.classList.toggle('active', isActive);
+        }
       });
+      if (window.innerWidth < 768) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
 
       if (tabName === 'routes') renderRoutes();
       if (tabName === 'stops') renderStops();
@@ -2163,18 +2512,25 @@
       const bar = document.getElementById('routeOperatorFilterBar');
       if (!bar) return;
       const companies = db.companies || DEFAULT_COMPANIES;
-      const allActive = state.opFilter === 'ALL';
-      const specActive = state.opFilter === 'SPECIAL';
-      const circActive = state.opFilter === 'CIRCULAR';
-
-      const allBtn = `<button type="button" onclick="setOperatorFilter('ALL')" class="px-3 py-1.5 rounded-full ${allActive ? 'font-extrabold bg-slate-900 text-white' : 'font-bold bg-slate-100 text-slate-700 hover:bg-slate-200'} shrink-0">全部</button>`;
-      const specBtn = `<button type="button" onclick="setOperatorFilter('SPECIAL')" class="px-3 py-1.5 rounded-full ${specActive ? 'font-extrabold bg-purple-700 text-white' : 'font-bold bg-purple-50 text-purple-900 hover:bg-purple-100'} shrink-0">⭐ 特別路線</button>`;
-      const circBtn = `<button type="button" onclick="setOperatorFilter('CIRCULAR')" class="px-3 py-1.5 rounded-full ${circActive ? 'font-extrabold bg-indigo-700 text-white' : 'font-bold bg-indigo-50 text-indigo-800 hover:bg-indigo-100'} shrink-0">🔄 循環線</button>`;
+      const specialChips = [
+        { key: 'ALL', label: '全部', activeCls: 'bg-slate-900 text-white', idleCls: 'bg-slate-100 text-slate-700 hover:bg-slate-200' },
+        { key: 'FAV', label: `⭐ 收藏 (${state.favRoutes.size})`, activeCls: 'bg-amber-500 text-slate-950', idleCls: 'bg-amber-50 text-amber-900 hover:bg-amber-100' },
+        { key: 'SPECIAL', label: '⭐ 特別路線', activeCls: 'bg-purple-700 text-white', idleCls: 'bg-purple-50 text-purple-900 hover:bg-purple-100' },
+        { key: 'CIRCULAR', label: '🔄 循環線', activeCls: 'bg-indigo-700 text-white', idleCls: 'bg-indigo-50 text-indigo-800 hover:bg-indigo-100' },
+        { key: 'NIGHT', label: '🌙 通宵線', activeCls: 'bg-slate-800 text-amber-300', idleCls: 'bg-slate-100 text-slate-700 hover:bg-slate-200' },
+        { key: 'AIRPORT', label: '✈️ 機場線', activeCls: 'bg-violet-700 text-white', idleCls: 'bg-violet-50 text-violet-900 hover:bg-violet-100' },
+        { key: 'HARBOUR', label: '🌉 過海線', activeCls: 'bg-sky-700 text-white', idleCls: 'bg-sky-50 text-sky-900 hover:bg-sky-100' },
+        { key: 'BORDER', label: '🛂 口岸線', activeCls: 'bg-emerald-700 text-white', idleCls: 'bg-emerald-50 text-emerald-900 hover:bg-emerald-100' }
+      ];
+      const chipHtml = specialChips.map(ch => {
+        const active = state.opFilter === ch.key;
+        return `<button type="button" onclick="setOperatorFilter('${ch.key}')" class="px-3 py-1.5 rounded-full ${active ? 'font-extrabold ' + ch.activeCls : 'font-bold ' + ch.idleCls} shrink-0 transition">${ch.label}</button>`;
+      }).join('');
       const compBtns = companies.map(c => {
         const active = state.opFilter === c.code;
-        return `<button type="button" onclick="setOperatorFilter('${escapeHtml(c.code)}')" class="px-3 py-1.5 rounded-full ${active ? 'font-extrabold bg-slate-900 text-white' : 'font-bold bg-slate-100 text-slate-700 hover:bg-slate-200'} shrink-0">${escapeHtml(c.name)}</button>`;
+        return `<button type="button" onclick="setOperatorFilter('${escapeHtml(c.code)}')" class="px-3 py-1.5 rounded-full ${active ? 'font-extrabold bg-slate-900 text-white' : 'font-bold bg-slate-100 text-slate-700 hover:bg-slate-200'} shrink-0 transition">${escapeHtml(c.name)}</button>`;
       }).join('');
-      bar.innerHTML = allBtn + specBtn + circBtn + compBtns;
+      bar.innerHTML = chipHtml + compBtns;
     }
 
     function setOperatorFilter(op) {
@@ -2199,13 +2555,17 @@
       const filtered = db.routes.filter(r => {
         const isCirc = Boolean(r.isCircular || r.dir.includes('循環') || (r.category && r.category.includes('循環')));
         const isSpec = Boolean(r.isSpecial || r.specialDates || r.specialTimes || (r.category && (r.category.includes('特別') || r.category.includes('特定'))));
+        const rnUp = r.route.toUpperCase();
+        const catText = (r.category || '') + ' ' + (r.dir || '') + ' ' + (r.note || '');
         const matchOp =
-          state.opFilter === 'ALL'
-            ? true
-            : state.opFilter === 'SPECIAL'
-            ? isSpec
-            : state.opFilter === 'CIRCULAR'
-            ? isCirc
+          state.opFilter === 'ALL' ? true
+            : state.opFilter === 'FAV' ? state.favRoutes.has(r.route)
+            : state.opFilter === 'SPECIAL' ? isSpec
+            : state.opFilter === 'CIRCULAR' ? isCirc
+            : state.opFilter === 'NIGHT' ? (rnUp.startsWith('N') || rnUp.endsWith('N') || catText.includes('通宵'))
+            : state.opFilter === 'AIRPORT' ? (rnUp.startsWith('A') || rnUp.startsWith('E') || catText.includes('機場'))
+            : state.opFilter === 'HARBOUR' ? (/^1\d{2}|^9\d{2}/.test(rnUp) || catText.includes('過海'))
+            : state.opFilter === 'BORDER' ? (rnUp.startsWith('B') || catText.includes('口岸'))
             : (r.operators || []).some(o => o.toUpperCase().includes(state.opFilter.toUpperCase()));
         const matchQ =
           !q ||
@@ -2215,6 +2575,12 @@
           (r.specialDates && r.specialDates.toLowerCase().includes(q)) ||
           (r.note && r.note.toLowerCase().includes(q));
         return matchOp && matchQ;
+      });
+
+      filtered.sort((a, b) => {
+        const fa = state.favRoutes.has(a.route) ? 1 : 0;
+        const fb = state.favRoutes.has(b.route) ? 1 : 0;
+        return fb - fa;
       });
 
       if (filtered.length === 0) {
@@ -2290,6 +2656,7 @@
                   }).join('')}
                 </div>
 
+                ${buildEtaProgressBarHtml(nextDepartures[0])}
                 <div class="flex items-center flex-wrap gap-2 text-[11px] text-slate-500 font-medium mt-2">
                   <span class="font-mono text-[10px] text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">頭尾車 ${escapeHtml(firstBus)}-${escapeHtml(lastBus)}</span>
                   <span>每 ${escapeHtml(r.freq || '15')} 分鐘</span>
@@ -2299,11 +2666,21 @@
             </div>
 
             <div class="flex flex-col items-end justify-between shrink-0 pl-1">
-              <div class="text-right">
-                <div class="text-base sm:text-lg font-black text-[#E31837] tabular-nums leading-none">
-                  ${r.price ? '$' + escapeHtml(r.price) : '-'}
+              <div class="flex flex-col items-end gap-1">
+                <button
+                  type="button"
+                  onclick="toggleFavoriteRoute('${escapeHtml(r.route)}', event)"
+                  class="px-2 py-0.5 rounded-lg text-sm transition active:scale-90 ${state.favRoutes.has(r.route) ? 'text-amber-500' : 'text-slate-300 hover:text-amber-400'}"
+                  title="收藏 / 取消收藏此路線"
+                >
+                  ${state.favRoutes.has(r.route) ? '★' : '☆'}
+                </button>
+                <div class="text-right">
+                  <div class="text-base sm:text-lg font-black text-[#E31837] tabular-nums leading-none">
+                    ${r.price ? '$' + escapeHtml(r.price) : '-'}
+                  </div>
+                  <div class="text-[10px] font-bold text-slate-400 mt-1">全程車費</div>
                 </div>
-                <div class="text-[10px] font-bold text-slate-400 mt-1">全程車費</div>
               </div>
               <button
                 type="button"
@@ -2508,6 +2885,11 @@
         s.en.toLowerCase().includes(q)
       );
 
+      matched.sort((a, b) => {
+        const fa = state.favStops.has(a.id) ? 1 : 0;
+        const fb = state.favStops.has(b.id) ? 1 : 0;
+        return fb - fa;
+      });
       countEl.textContent = `共 ${matched.length} 個站柱`;
 
       if (matched.length === 0) {
@@ -2547,6 +2929,7 @@
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="px-2 py-0.5 rounded-md bg-slate-900 text-amber-300 font-mono text-xs font-extrabold">站柱 ${escapeHtml(s.id)}</span>
                   <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">${escapeHtml(boundLabel)}</span>
+                  <button type="button" onclick="toggleFavoriteStop('${escapeHtml(s.id)}', event)" class="px-1.5 py-0.5 rounded text-sm transition active:scale-90 ${state.favStops.has(s.id) ? 'text-amber-500' : 'text-slate-300 hover:text-amber-400'}" title="收藏 / 置頂此站柱">${state.favStops.has(s.id) ? '★' : '☆'}</button>
                 </div>
                 <h3 class="font-black text-slate-900 text-base mt-1">${escapeHtml(s.zh)}</h3>
                 <p class="text-xs text-slate-500">${escapeHtml(s.en)}</p>
@@ -3262,6 +3645,16 @@
       renderFleet();
     }
 
+    function setFleetEuroFilter(val) {
+      state.fleetEuroFilter = val;
+      renderFleet();
+    }
+
+    function setFleetPlateFilter(val) {
+      state.fleetPlateFilter = val;
+      renderFleet();
+    }
+
     function renderFleet() {
       const q = document.getElementById('fleetSearchInput').value.trim().toLowerCase();
       const container = document.getElementById('fleetListContainer');
@@ -3269,14 +3662,24 @@
       const filtered = db.fleet.filter(f => {
         const matchCo =
           state.fleetCompanyFilter === 'ALL' ||
-          f.company.toUpperCase().includes(state.fleetCompanyFilter);
+          f.company.toUpperCase().includes(state.fleetCompanyFilter) ||
+          (f.operator && f.operator.toUpperCase().includes(state.fleetCompanyFilter));
+        const euroStr = String(f.euro || '').toUpperCase();
+        const matchEuro =
+          state.fleetEuroFilter === 'ALL' ||
+          (state.fleetEuroFilter === 'EV' ? (euroStr.includes('EV') || euroStr.includes('ZERO')) : euroStr.includes(state.fleetEuroFilter));
+        const isUnplated = !f.plate || f.plate === '未掛牌' || f.plate === '-';
+        const matchPlate =
+          state.fleetPlateFilter === 'ALL' ||
+          (state.fleetPlateFilter === 'PLATED' ? !isUnplated : isUnplated);
         const matchQ =
           !q ||
           f.id.toLowerCase().includes(q) ||
           f.plate.toLowerCase().includes(q) ||
           f.company.toLowerCase().includes(q) ||
+          (f.model && f.model.toLowerCase().includes(q)) ||
           f.depot.toLowerCase().includes(q);
-        return matchCo && matchQ;
+        return matchCo && matchEuro && matchPlate && matchQ;
       });
 
       if (filtered.length === 0) {
@@ -3472,6 +3875,7 @@
       const dirIdx = document.getElementById('adminEtaDirSelect').value;
       const stopId = document.getElementById('adminEtaStopSelect').value;
       const mode = document.getElementById('adminEtaModeType').value;
+      const status = document.getElementById('adminEtaStatusSelect')?.value || 'normal';
       const minutes = Number(document.getElementById('adminEtaMinutesVal').value || 0);
       const note = document.getElementById('adminEtaNoteInput').value.trim();
 
@@ -3483,6 +3887,7 @@
         dirIdx: Number(dirIdx),
         stopId,
         mode,
+        status,
         minutes,
         note,
         setAtMs: Date.now()
@@ -3675,6 +4080,107 @@
       const isSpec = document.getElementById('adminRouteIsSpecial')?.checked;
       const box = document.getElementById('adminSpecialRouteBox');
       if (box) box.classList.toggle('hidden', !isSpec);
+      if (isSpec) renderSpecialTimePillsFromInput();
+    }
+
+    function parseSpecialTimesList(rawStr) {
+      return Array.from(new Set(
+        String(rawStr || '')
+          .split(/[,，、\s]+/)
+          .map(t => t.trim())
+          .filter(t => /^\d{1,2}:\d{2}$/.test(t))
+          .map(t => {
+            const [h, m] = t.split(':');
+            return `${String(h).padStart(2, '0')}:${m}`;
+          })
+      )).sort();
+    }
+
+    function applySpecialDatePreset(text) {
+      const el = document.getElementById('adminSpecialDates');
+      if (el) {
+        el.value = text;
+        el.classList.add('ring-2', 'ring-purple-400');
+        setTimeout(() => el.classList.remove('ring-2', 'ring-purple-400'), 450);
+      }
+      syncSpecialSchedulePreview();
+    }
+
+    function addSpecialTimeFromPicker() {
+      const picker = document.getElementById('adminSpecialTimePicker');
+      const input = document.getElementById('adminSpecialTimes');
+      if (!picker || !input || !picker.value) return;
+      const list = parseSpecialTimesList(input.value);
+      if (!list.includes(picker.value)) list.push(picker.value);
+      list.sort();
+      input.value = list.join(', ');
+      renderSpecialTimePillsFromInput();
+    }
+
+    function addSpecialTimeBatch(timesArr) {
+      const input = document.getElementById('adminSpecialTimes');
+      if (!input) return;
+      const list = parseSpecialTimesList(input.value);
+      timesArr.forEach(t => {
+        if (!list.includes(t)) list.push(t);
+      });
+      list.sort();
+      input.value = list.join(', ');
+      renderSpecialTimePillsFromInput();
+      showToast(`✨ 已套用 ${timesArr.length} 個班次時間範本`);
+    }
+
+    function removeSpecialTimePill(timeStr) {
+      const input = document.getElementById('adminSpecialTimes');
+      if (!input) return;
+      const list = parseSpecialTimesList(input.value).filter(t => t !== timeStr);
+      input.value = list.join(', ');
+      renderSpecialTimePillsFromInput();
+    }
+
+    function clearAllSpecialTimes() {
+      const input = document.getElementById('adminSpecialTimes');
+      if (input) input.value = '';
+      renderSpecialTimePillsFromInput();
+    }
+
+    function renderSpecialTimePillsFromInput() {
+      const input = document.getElementById('adminSpecialTimes');
+      const container = document.getElementById('specialTimePillsContainer');
+      const countBadge = document.getElementById('specialTripsCountBadge');
+      if (!container || !input) return;
+
+      const list = parseSpecialTimesList(input.value);
+      if (countBadge) countBadge.textContent = `${list.length} 班`;
+
+      if (list.length === 0) {
+        container.innerHTML = `<span class="text-[11px] text-purple-400 font-semibold">尚未加入時間，請使用上方「＋ 加入時間」或快速範本</span>`;
+      } else {
+        container.innerHTML = list.map(t => `
+          <span class="inline-flex items-center gap-1 pl-2.5 pr-1 py-1 rounded-full bg-purple-700 text-white font-mono text-[11px] font-black shadow-2xs hover:bg-purple-800 transition">
+            <span>${escapeHtml(t)}</span>
+            <button type="button" onclick="removeSpecialTimePill('${escapeHtml(t)}')" class="w-4 h-4 rounded-full bg-white/20 hover:bg-rose-500 text-white flex items-center justify-center text-[10px] leading-none transition" title="移除 ${escapeHtml(t)}">✕</button>
+          </span>
+        `).join('');
+      }
+      syncSpecialSchedulePreview();
+    }
+
+    function syncSpecialSchedulePreview() {
+      const preview = document.getElementById('specialScheduleLivePreview');
+      if (!preview) return;
+      const dates = document.getElementById('adminSpecialDates')?.value.trim() || '';
+      const note = document.getElementById('adminSpecialTripsNote')?.value.trim() || '';
+      const list = parseSpecialTimesList(document.getElementById('adminSpecialTimes')?.value || '');
+      if (!dates && !note && list.length === 0) {
+        preview.textContent = '請填寫日期及加入班次時間...';
+        return;
+      }
+      const parts = [];
+      if (dates) parts.push(`📅 ${escapeHtml(dates)}`);
+      if (list.length > 0) parts.push(`⏰ ${list.length} 班 (${escapeHtml(list.join(', '))})`);
+      if (note) parts.push(`🚌 ${escapeHtml(note)}`);
+      preview.innerHTML = parts.join('<br>');
     }
 
     function toggleCircularRouteFields() {
@@ -3942,7 +4448,9 @@
     function renderAdminRouteManageList() {
       const container = document.getElementById('adminRouteManageList');
       if (!container) return;
-      container.innerHTML = db.routes.map(r => `
+      const q = (document.getElementById('adminRouteQuickSearchInput')?.value || '').trim().toLowerCase();
+      const list = db.routes.filter(r => !q || r.route.toLowerCase().includes(q) || r.dir.toLowerCase().includes(q));
+      container.innerHTML = list.map(r => `
         <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2 text-xs">
           <div class="min-w-0 flex-1">
             <span class="font-black text-slate-900 mr-1">${escapeHtml(r.route)}</span>
@@ -4016,7 +4524,10 @@
     function renderAdminFleetList() {
       const container = document.getElementById('adminFleetManageList');
       if (!container) return;
-      container.innerHTML = (db.fleet || []).map((f, idx) => {
+      const q = (document.getElementById('adminFleetQuickSearchInput')?.value || '').trim().toLowerCase();
+      container.innerHTML = (db.fleet || []).map((f, idx) => ({ f, idx })).filter(({ f }) =>
+        !q || String(f.id || '').toLowerCase().includes(q) || String(f.plate || '').toLowerCase().includes(q) || String(f.company || '').toLowerCase().includes(q)
+      ).map(({ f, idx }) => {
         const opBadge = f.operator ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-black mr-1 ${getOperatorClass(f.operator)}">${escapeHtml(f.operator)}</span>` : '';
         const modelText = f.model || f.company || '-';
         return `
