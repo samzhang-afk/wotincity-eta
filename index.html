@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>和天巴士交通資訊 App | WTC Bus Transit &amp; Live ETA</title>
+  <title>和天巴士交通資訊 App | WTC Bus ETA ; Live ETA</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- SheetJS for Excel import/export -->
@@ -2363,7 +2363,7 @@
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ db })
+        body: JSON.stringify({ db, data: db })
       }).catch(() => {});
     }
 
@@ -4820,12 +4820,12 @@
 
         objRows.forEach(row => {
           const id = pick(row, ['站柱編號', '站柱', 'ID', 'Stop ID', 'Stop Stand Number', '編號']);
-          const zh = pick(row, ['站名(中文)', '中文站名', '站名', 'Stop Name (ZH)', 'Name ZH', '車站名稱']);
-          if (!id || !zh || id === 'Stop Stand Number' || id === '站柱編號') return;
+          const zh = pick(row, ['站名(中文)', '站名 (中文)', '中文站名', '站名', 'Stop Name (ZH)', 'Name ZH', '車站名稱', 'Stop name (Chinese)']);
+          if (!id || !/^\d+$/.test(id) || !zh || zh === id || id === 'Stop Stand Number' || id === '站柱編號') return;
           newStops[id] = {
             id,
             zh,
-            en: pick(row, ['Stop name (English)', 'English', '英文站名', 'Stop Name', 'Stop Name (EN)', 'Name EN', 'English Name']),
+            en: pick(row, ['Stop name (English)', 'English', '英文站名', 'Stop Name', 'Stop Name (EN)', 'Name EN', 'English Name']) || `Stop #${id}`,
             bound: pick(row, ['Bound', '方向', '行車方向'])
           };
         });
@@ -4837,8 +4837,8 @@
             const r = rows[i];
             const id = String(r[0] || '').trim();
             const zh = String(r[1] || '').trim();
-            if (!id || !zh || id === 'Stop Stand Number') continue;
-            newStops[id] = { id, zh, en: String(r[2] || '').trim(), bound: String(r[3] || '').trim() };
+            if (!id || !/^\d+$/.test(id) || !zh || zh === id || id === 'Stop Stand Number') continue;
+            newStops[id] = { id, zh, en: String(r[2] || '').trim() || `Stop #${id}`, bound: String(r[3] || '').trim() };
           }
         }
 
@@ -4907,14 +4907,19 @@
         const sheet = wb.Sheets['車隊'];
         const objRows = XLSX.utils.sheet_to_json(sheet, { defval: '' }).map(normalizeRow);
         const newFleet = [];
+        let lastCompany = '';
 
         objRows.forEach(row => {
+          const rawCompany = pick(row, ['所屬公司', '公司', '公司/車型', '車型', 'Company', 'Model']);
+          if (rawCompany) lastCompany = rawCompany;
+          const company = rawCompany || lastCompany;
           const id = pick(row, ['車隊編號', '編號', 'ID', 'Fleet ID', 'Bus ID']);
-          if (!id || id === '車隊編號' || id === 'Fleet ID') return;
+          const plate = pick(row, ['車牌', 'Plate', '車牌號碼', 'License Plate']) || '未掛牌';
+          if ((!id && plate === '未掛牌') || id === '車隊編號' || id === 'Fleet ID') return;
           newFleet.push({
-            company: pick(row, ['所屬公司', '公司', '公司/車型', '車型', 'Company', 'Model']),
+            company,
             id,
-            plate: pick(row, ['車牌', 'Plate', '車牌號碼', 'License Plate']) || '未掛牌',
+            plate,
             depot: pick(row, ['車廠/掛牌', '車廠', '掛牌', '掛牌路線', 'Depot']),
             euro: pick(row, ['Euro', '排放', '環保標準', '排放標準', 'Emission'])
           });
@@ -4923,11 +4928,14 @@
         // Fallback to matrix parsing if object header matching found nothing
         if (newFleet.length === 0) {
           const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+          let matrixLastCompany = '';
           for (let i = 1; i < rows.length; i++) {
             const r = rows[i];
+            const rawComp = String(r[0] || '').trim();
+            if (rawComp) matrixLastCompany = rawComp;
             const id = String(r[1] || '').trim();
             if (!id || id === '車隊編號') continue;
-            newFleet.push({ company: String(r[0] || '').trim(), id, plate: String(r[2] || '').trim() || '未掛牌', depot: String(r[3] || '').trim(), euro: String(r[4] || '').trim() });
+            newFleet.push({ company: rawComp || matrixLastCompany, id, plate: String(r[2] || '').trim() || '未掛牌', depot: String(r[3] || '').trim(), euro: String(r[4] || '').trim() });
           }
         }
 
