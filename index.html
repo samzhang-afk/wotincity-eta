@@ -4671,38 +4671,181 @@
       const sheets = wb.SheetNames;
       let updatedCount = 0;
 
-      if (sheets.includes('路線資料')) {
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets['路線資料'], { header: 1, defval: '' });
-        const newRoutes = [];
-        for (let i = 1; i < rows.length; i++) {
-          const r = rows[i];
-          const routeNum = String(r[1] || '').trim();
-          const dir = String(r[2] || '').trim();
-          if (!routeNum || !dir) continue;
-          const operators = String(r[3] || '').split(/[\n,\/、]+/).map(s => s.trim()).filter(Boolean);
-          newRoutes.push({
-            route: routeNum, dir,
-            operators: operators.length > 0 ? operators : ['WKB'],
-            price: String(r[4] || '').trim(),
-            category: String(r[5] || '').trim(),
-            note: String(r[6] || '').trim(),
-            freq: String(r[7] || '15').trim()
-          });
+      // Helper: Normalize row keys by trimming whitespace and match against alias keys
+      const normalizeRow = (rawRow) => {
+        const clean = {};
+        if (!rawRow || typeof rawRow !== 'object') return clean;
+        Object.keys(rawRow).forEach(k => {
+          clean[String(k).trim()] = rawRow[k];
+        });
+        return clean;
+      };
+
+      const pick = (row, keys) => {
+        for (const k of keys) {
+          if (row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== '') {
+            return String(row[k]).trim();
+          }
         }
-        if (newRoutes.length > 0) { db.routes = newRoutes; updatedCount += newRoutes.length; }
+        return '';
+      };
+
+      const isValidFreq = (val) => {
+        if (!val || val === '/') return false;
+        const s = String(val).trim();
+        return /^\d+(\s*[-–~至]\s*\d+)?$/.test(s) || s.includes('固定') || s.includes('特別') || /\d+\s*分/.test(s);
+      };
+
+      if (sheets.includes('路線資料')) {
+        const sheet = wb.Sheets['路線資料'];
+        const objRows = XLSX.utils.sheet_to_json(sheet, { defval: '' }).map(normalizeRow);
+        let newRoutes = [];
+        let currentRoute = null;
+        let detectedShift = false;
+
+        for (let i = 0; i < objRows.length; i++) {
+          const row = objRows[i];
+          const rNum = pick(row, ['路線號碼', '路線', 'Route', '路線編號', 'Route No.', 'No.']);
+          const dir = pick(row, ['方向', '起訖點', 'Direction', 'Destination']);
+          const op = pick(row, ['運營公司', '營運公司', '公司', 'Operator', 'Company']);
+          const rawPrice = pick(row, ['價格', '全程收費', '收費', '車費', 'Price', 'Fare']);
+          const category = pick(row, ['路線類別', '類別', 'Category', 'Type']);
+          const note = pick(row, ['備註', 'Note', 'Remarks']);
+          const rawFreq = pick(row, ['班次(分鐘)', '班次', 'Frequency', 'Freq']);
+          const firstBus = pick(row, ['頭班車', '首班車', 'First Bus']) || '06:00';
+          const lastBus = pick(row, ['尾班車', '末班車', 'Last Bus']) || '00:00';
+
+          // Detect shifted header row where route column accidentally contains direction arrows
+          if (rNum && (rNum.includes('<-->') || rNum.includes('<->'))) {
+            detectedShift = true;
+            break;
+          }
+
+          if (rNum && dir) {
+            const cleanPrice = rawPrice && rawPrice !== '/' ? rawPrice.replace(/^\$+/, '').trim() : '';
+            const cleanFreq = isValidFreq(rawFreq) ? rawFreq : '15';
+            const operators = op ? op.split(/[\n,\/、]+/).map(s => s.trim()).filter(Boolean) : ['WKB'];
+            currentRoute = {
+              route: rNum,
+              dir,
+              operators: operators.length > 0 ? operators : ['WKB'],
+              price: cleanPrice,
+              category: category && category !== '/' ? category : '',
+              note: note && note !== '/' ? note : '',
+              freq: cleanFreq,
+              firstBus,
+              lastBus
+            };
+            newRoutes.push(currentRoute);
+          } else if (currentRoute && op) {
+            const extraOps = op.split(/[\n,\/、]+/).map(s => s.trim()).filter(Boolean);
+            extraOps.forEach(eo => {
+              if (!currentRoute.operators.includes(eo)) currentRoute.operators.push(eo);
+            });
+          }
+        }
+
+        // Fallback matrix auto-detection if headers are missing or shifted
+        if (detectedShift || newRoutes.length === 0) {
+          const matrix = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+          newRoutes = [];
+          currentRoute = null;
+
+          // Locate the real direction column by scanning for <--> / <->
+          let dirCol = -1;
+          for (let r = 0; r < Math.min(matrix.length, 30); r++) {
+            const row = matrix[r] || [];
+            for (let c = 0; c < row.length; c++) {
+              const cell = String(row[c] || '').trim();
+              if (cell.includes('<-->') || cell.includes('<->') || cell.includes('↺')) {
+                dirCol = c;
+                break;
+              }
+            }
+            if (dirCol !== -1) break;
+          }
+
+          const routeCol = dirCol > 0 ? dirCol - 1 : 1;
+          const actualDirCol = dirCol !== -1 ? dirCol : 2;
+          const opCol = actualDirCol + 1;
+          const priceCol = actualDirCol + 2;
+          const catCol = actualDirCol + 3;
+          const noteCol = actualDirCol + 4;
+          const freqCol = actualDirCol + 5;
+
+          for (let i = 1; i < matrix.length; i++) {
+            const r = matrix[i] || [];
+            const routeNum = String(r[routeCol] || '').trim();
+            const dir = String(r[actualDirCol] || '').trim();
+            const op = String(r[opCol] || '').trim();
+            const rawPrice = String(r[priceCol] || '').trim();
+            const category = String(r[catCol] || '').trim();
+            const note = String(r[noteCol] || '').trim();
+            const rawFreq = String(r[freqCol] || '').trim();
+
+            if (routeNum && dir && routeNum !== '路線號碼' && routeNum !== '路線') {
+              const operators = op ? op.split(/[\n,\/、]+/).map(s => s.trim()).filter(Boolean) : ['WKB'];
+              const cleanPrice = rawPrice && rawPrice !== '/' ? rawPrice.replace(/^\$+/, '').trim() : '';
+              currentRoute = {
+                route: routeNum,
+                dir,
+                operators: operators.length > 0 ? operators : ['WKB'],
+                price: cleanPrice,
+                category: category && category !== '/' ? category : '',
+                note: note && note !== '/' ? note : '',
+                freq: isValidFreq(rawFreq) ? rawFreq : '15',
+                firstBus: '06:00',
+                lastBus: '00:00'
+              };
+              newRoutes.push(currentRoute);
+            } else if (currentRoute && op) {
+              const extraOps = op.split(/[\n,\/、]+/).map(s => s.trim()).filter(Boolean);
+              extraOps.forEach(eo => {
+                if (!currentRoute.operators.includes(eo)) currentRoute.operators.push(eo);
+              });
+            }
+          }
+        }
+
+        if (newRoutes.length > 0) {
+          db.routes = newRoutes;
+          updatedCount += newRoutes.length;
+        }
       }
 
       if (sheets.includes('Stop Stand Numbers')) {
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets['Stop Stand Numbers'], { header: 1, defval: '' });
+        const sheet = wb.Sheets['Stop Stand Numbers'];
+        const objRows = XLSX.utils.sheet_to_json(sheet, { defval: '' }).map(normalizeRow);
         const newStops = {};
-        for (let i = 1; i < rows.length; i++) {
-          const r = rows[i];
-          const id = String(r[0] || '').trim();
-          const zh = String(r[1] || '').trim();
-          if (!id || !zh || id === 'Stop Stand Number') continue;
-          newStops[id] = { id, zh, en: String(r[2] || '').trim(), bound: String(r[3] || '').trim() };
+
+        objRows.forEach(row => {
+          const id = pick(row, ['Stop Stand Number', '站柱編號', '站柱', 'Stop ID', 'ID', '編號']);
+          const zh = pick(row, ['站名', '中文站名', 'Stop Name (ZH)', 'Name ZH', '車站名稱']);
+          if (!id || !zh || id === 'Stop Stand Number' || id === '站柱編號') return;
+          newStops[id] = {
+            id,
+            zh,
+            en: pick(row, ['Stop Name', '英文站名', 'Stop Name (EN)', 'Name EN', 'English Name']),
+            bound: pick(row, ['Bound', '方向', '行車方向'])
+          };
+        });
+
+        // Fallback to matrix parsing if object header matching found nothing
+        if (Object.keys(newStops).length === 0) {
+          const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+          for (let i = 1; i < rows.length; i++) {
+            const r = rows[i];
+            const id = String(r[0] || '').trim();
+            const zh = String(r[1] || '').trim();
+            if (!id || !zh || id === 'Stop Stand Number') continue;
+            newStops[id] = { id, zh, en: String(r[2] || '').trim(), bound: String(r[3] || '').trim() };
+          }
         }
-        if (Object.keys(newStops).length > 0) { db.stops = newStops; updatedCount += Object.keys(newStops).length; }
+
+        if (Object.keys(newStops).length > 0) {
+          db.stops = newStops;
+          updatedCount += Object.keys(newStops).length;
+        }
       }
 
       if (sheets.includes('路線走線')) {
@@ -4730,15 +4873,37 @@
       }
 
       if (sheets.includes('車隊')) {
-        const rows = XLSX.utils.sheet_to_json(wb.Sheets['車隊'], { header: 1, defval: '' });
+        const sheet = wb.Sheets['車隊'];
+        const objRows = XLSX.utils.sheet_to_json(sheet, { defval: '' }).map(normalizeRow);
         const newFleet = [];
-        for (let i = 1; i < rows.length; i++) {
-          const r = rows[i];
-          const id = String(r[1] || '').trim();
-          if (!id || id === '車隊編號') continue;
-          newFleet.push({ company: String(r[0] || '').trim(), id, plate: String(r[2] || '').trim() || '未掛牌', depot: String(r[3] || '').trim(), euro: String(r[4] || '').trim() });
+
+        objRows.forEach(row => {
+          const id = pick(row, ['車隊編號', 'Fleet ID', '編號', 'ID', 'Bus ID']);
+          if (!id || id === '車隊編號' || id === 'Fleet ID') return;
+          newFleet.push({
+            company: pick(row, ['公司/車型', '公司', '車型', '所屬公司', 'Company', 'Model']),
+            id,
+            plate: pick(row, ['車牌', '車牌號碼', 'Plate', 'License Plate']) || '未掛牌',
+            depot: pick(row, ['車廠/掛牌', '車廠', '掛牌路線', '掛牌', 'Depot']),
+            euro: pick(row, ['Euro', '環保標準', '排放標準', 'Emission'])
+          });
+        });
+
+        // Fallback to matrix parsing if object header matching found nothing
+        if (newFleet.length === 0) {
+          const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+          for (let i = 1; i < rows.length; i++) {
+            const r = rows[i];
+            const id = String(r[1] || '').trim();
+            if (!id || id === '車隊編號') continue;
+            newFleet.push({ company: String(r[0] || '').trim(), id, plate: String(r[2] || '').trim() || '未掛牌', depot: String(r[3] || '').trim(), euro: String(r[4] || '').trim() });
+          }
         }
-        if (newFleet.length > 0) { db.fleet = newFleet; updatedCount += newFleet.length; }
+
+        if (newFleet.length > 0) {
+          db.fleet = newFleet;
+          updatedCount += newFleet.length;
+        }
       }
 
       persistDatabase();
