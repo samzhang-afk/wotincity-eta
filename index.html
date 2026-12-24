@@ -4,8 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>和天巴士交通資訊 App | WTC Bus Transit &amp; Live ETA</title>
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SheetJS for Excel import/export -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -22,12 +27,15 @@
       color: #F8FAFC;
     }
     html.dark .bg-white { background-color: #0F172A !important; }
-    html.dark .bg-slate-50 { background-color: #1E293B !important; }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/70 { background-color: #1E293B !important; }
     html.dark .bg-slate-100 { background-color: #1E293B !important; }
     html.dark .text-slate-900 { color: #F8FAFC !important; }
     html.dark .text-slate-800 { color: #E2E8F0 !important; }
     html.dark .text-slate-700 { color: #CBD5E1 !important; }
     html.dark .text-slate-600 { color: #94A3B8 !important; }
+    html.dark .text-slate-500 { color: #94A3B8 !important; }
+    html.dark .border-slate-100 { border-color: #1E293B !important; }
     html.dark .border-slate-200,
     html.dark .border-slate-200\/90,
     html.dark .border-slate-200\/80,
@@ -38,6 +46,21 @@
       background-color: #1E293B !important;
       color: #F8FAFC !important;
       border-color: #475569 !important;
+    }
+    html.dark #cloud-sync-modal .bg-indigo-50\/70 {
+      background-color: rgba(67, 56, 202, 0.22) !important;
+      border-color: rgba(129, 140, 248, 0.35) !important;
+      color: #E0E7FF !important;
+    }
+    html.dark #cloud-sync-modal .bg-emerald-50 {
+      background-color: rgba(5, 150, 105, 0.2) !important;
+      border-color: rgba(52, 211, 153, 0.35) !important;
+      color: #A7F3D0 !important;
+    }
+    html.dark #desktop-sync-btn {
+      background-color: #1E293B !important;
+      border-color: #334155 !important;
+      color: #E2E8F0 !important;
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -63,6 +86,11 @@
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(1.3); }
     }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.18s ease-out; }
     .live-indicator { animation: pulseDot 1.6s infinite ease-in-out; }
     .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
@@ -91,7 +119,6 @@
     html.dark .bg-rose-50 { background-color: rgba(225, 29, 72, 0.18) !important; }
     html.dark .bg-amber-50 { background-color: rgba(217, 119, 6, 0.18) !important; }
     html.dark .hover\:bg-rose-50\/40:hover { background-color: rgba(225, 29, 72, 0.14) !important; }
-    html.dark .border-slate-100 { border-color: #1E293B !important; }
 
     /* ===== PHONE UI (MOBILE-FIRST APP SHELL) ===== */
     body {
@@ -135,29 +162,13 @@
       color: #64748B;
       transition: color 0.15s ease, transform 0.12s ease;
     }
-    .bottom-nav-item:active {
-      transform: scale(0.92);
-    }
-    .bottom-nav-item .nav-icon {
-      font-size: 19px;
-      line-height: 1;
-      transition: transform 0.15s ease;
-    }
-    .bottom-nav-item.active {
-      color: #E31837;
-      font-weight: 900;
-    }
-    .bottom-nav-item.active .nav-icon {
-      transform: translateY(-1px) scale(1.08);
-    }
-    html.dark .bottom-nav-item {
-      color: #94A3B8 !important;
-    }
-    html.dark .bottom-nav-item.active {
-      color: #FDA4AF !important;
-    }
+    .bottom-nav-item:active { transform: scale(0.92); }
+    .bottom-nav-item .nav-icon { font-size: 19px; line-height: 1; transition: transform 0.15s ease; }
+    .bottom-nav-item.active { color: #E31837; font-weight: 900; }
+    .bottom-nav-item.active .nav-icon { transform: translateY(-1px) scale(1.08); }
+    html.dark .bottom-nav-item { color: #94A3B8 !important; }
+    html.dark .bottom-nav-item.active { color: #FDA4AF !important; }
 
-    /* Mobile Modal Grabber Handle */
     .sheet-grabber {
       width: 40px;
       height: 4px;
@@ -166,13 +177,9 @@
       margin: 0 auto 8px;
     }
 
-    /* Compact Phone Typography & Touch Feel */
     @media (max-width: 640px) {
-      .phone-card-touch {
-        border-radius: 1.125rem !important;
-      }
       input, select, textarea {
-        font-size: 16px !important; /* Prevent iOS auto-zoom on focus */
+        font-size: 16px !important;
       }
     }
   </style>
@@ -203,8 +210,30 @@
         </div>
       </div>
 
-      <!-- Action Buttons -->
+      <!-- Action Buttons (Includes Integrated Cloud Sync Buttons) -->
       <div class="flex items-center gap-1.5 shrink-0">
+        <!-- 電腦版狀態按鈕 (Integrated from gemini-code-1798124805031.html) -->
+        <button
+          type="button"
+          onclick="openCloudSyncModal()"
+          id="desktop-sync-btn"
+          class="hidden sm:inline-flex items-center gap-1.5 min-h-[38px] px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200/80 transition whitespace-nowrap active:scale-95"
+          title="設定 Google Sheets 跨裝置雲端自動同步"
+        >
+          <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+          <span id="sync-status-text">本機模式</span>
+        </button>
+
+        <!-- 手機版圖示按鈕 (Integrated from gemini-code-1798124805031.html) -->
+        <button
+          type="button"
+          onclick="openCloudSyncModal()"
+          title="Google Sheets 雲端同步"
+          class="inline-flex sm:hidden items-center justify-center min-h-[38px] min-w-[38px] px-2.5 py-2 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 active:scale-95 transition"
+        >
+          <i data-lucide="cloud" class="w-4 h-4 text-sky-300"></i>
+        </button>
+
         <!-- Dark Mode Toggle -->
         <button
           type="button"
@@ -227,18 +256,6 @@
           <span>🔔</span>
           <span class="hidden sm:inline">通知</span>
           <span id="generalNoticeCountBadge" class="px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 font-mono text-[10px] font-black">0</span>
-        </button>
-
-        <!-- Admin-Only Cloud Sync -->
-        <button
-          id="btn-google-sync"
-          type="button"
-          onclick="openGoogleSyncModal()"
-          class="admin-only-control hidden min-h-[38px] px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold active:scale-95 transition flex items-center gap-1.5"
-          title="Google 試算表同步"
-        >
-          <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
-          <span class="hidden sm:inline">試算表</span>
         </button>
 
         <!-- Admin-Only Import Excel -->
@@ -593,41 +610,94 @@
 
   </main>
 
+  <!-- ==================== MODAL: GOOGLE SHEETS CLOUD SYNC (Integrated from gemini-code-1798124805031.html) ==================== -->
+  <div id="cloud-sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full overflow-hidden fade-in">
+      <!-- 標題列 -->
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+        <div class="flex items-center gap-2">
+          <i data-lucide="cloud" class="w-5 h-5 text-indigo-600"></i>
+          <h3 class="text-base font-bold text-slate-900">Google Sheets 跨裝置自動同步設定</h3>
+        </div>
+        <button type="button" onclick="closeModal('cloud-sync-modal')" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- 內容區 -->
+      <div class="p-5 space-y-4">
+        <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs text-indigo-900 leading-relaxed">
+          連接 <strong>Google Sheets（Apps Script 網頁應用程式網址）</strong>後，所有同工在不同電腦、手機或不同 Chrome 登入，都會自動共用同一份考勤紀錄、活動名單、同工名單、和天巴士路線及通告資料！
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Google Apps Script 網頁應用程式網址 (Web App URL)</label>
+          <input type="url" id="cloud-sync-url-input" placeholder="https://script.google.com/macros/s/xxxxxx/exec" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <p id="cloud-last-sync-label" class="text-[11px] text-slate-500 mt-1.5">目前狀態：尚未連接雲端試算表（僅儲存於本機瀏覽器）</p>
+        </div>
+
+        <!-- 操作按鈕 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="saveCloudSyncUrl()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition active:scale-95">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            儲存並立即同步
+          </button>
+          <button type="button" onclick="manualPullFromCloud()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition active:scale-95">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            從雲端重新載入
+          </button>
+          <button type="button" onclick="copyShareableSyncLink()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition active:scale-95">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            複製同工免設定連結
+          </button>
+        </div>
+
+        <!-- 底部中斷連接 -->
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs flex-wrap">
+          <button type="button" onclick="disconnectCloudSync()" class="text-rose-600 hover:underline font-medium">中斷雲端連接（改回本機模式）</button>
+          <button type="button" onclick="closeModal('cloud-sync-modal'); openGoogleSyncModal();" class="text-indigo-600 hover:underline font-semibold">
+            進階：直接匯入公開試算表 ▸
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL 1: ROUTE ITINERARY & LIVE STOP ETA ==================== -->
   <div id="routeDetailModal" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full max-w-2xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl border border-slate-200/30">
       <div class="p-4 sm:p-5 pt-2.5 sm:pt-5 bg-slate-900 text-white shrink-0">
         <div class="sheet-grabber sm:hidden"></div>
         <div class="flex items-start justify-between gap-3">
-        <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="modalRouteBadge" class="px-3 py-1 rounded-xl font-black text-xl tracking-tight shadow-xs">11</span>
-            <span id="modalRouteOps" class="text-xs font-bold bg-slate-700 px-2 py-0.5 rounded-md">WKB</span>
-            <span id="modalRouteCat" class="text-xs font-bold bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded-md"></span>
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600/80 text-[10px] font-bold text-white">
-              <span class="w-1.5 h-1.5 rounded-full bg-white live-indicator"></span>
-              <span>未來三班即時倒數</span>
-            </span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="modalRouteBadge" class="px-3 py-1 rounded-xl font-black text-xl tracking-tight shadow-xs">11</span>
+              <span id="modalRouteOps" class="text-xs font-bold bg-slate-700 px-2 py-0.5 rounded-md">WKB</span>
+              <span id="modalRouteCat" class="text-xs font-bold bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded-md"></span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600/80 text-[10px] font-bold text-white">
+                <span class="w-1.5 h-1.5 rounded-full bg-white live-indicator"></span>
+                <span>未來三班即時倒數</span>
+              </span>
+            </div>
+            <h2 id="modalRouteDir" class="text-base sm:text-lg font-black mt-1.5 leading-snug">山頂 &lt;--&gt; 平安邨</h2>
+            <p id="modalRouteSummary" class="text-xs text-slate-300 mt-0.5">全程收費: $4 ｜ 班次: 20 分鐘</p>
           </div>
-          <h2 id="modalRouteDir" class="text-base sm:text-lg font-black mt-1.5 leading-snug">山頂 &lt;--&gt; 平安邨</h2>
-          <p id="modalRouteSummary" class="text-xs text-slate-300 mt-0.5">全程收費: $4 ｜ 班次: 20 分鐘</p>
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onclick="editCurrentModalRoute()"
-            class="admin-only-control hidden min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition"
-          >
-            ✏️ 編輯走線
-          </button>
-          <button
-            type="button"
-            onclick="closeRouteModal()"
-            class="min-w-[38px] min-h-[38px] p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-lg leading-none flex items-center justify-center"
-          >
-            ✕
-          </button>
-        </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onclick="editCurrentModalRoute()"
+              class="admin-only-control hidden min-h-[38px] px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black transition"
+            >
+              ✏️ 編輯走線
+            </button>
+            <button
+              type="button"
+              onclick="closeRouteModal()"
+              class="min-w-[38px] min-h-[38px] p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-lg leading-none flex items-center justify-center"
+            >
+              ✕
+            </button>
+          </div>
         </div>
       </div>
 
@@ -858,9 +928,8 @@
               </div>
             </div>
 
-            <!-- SPECIAL ROUTE SCHEDULE BOX (INTERACTIVE VISUAL BUILDER) -->
+            <!-- SPECIAL ROUTE SCHEDULE BOX -->
             <div id="adminSpecialRouteBox" class="hidden rounded-2xl overflow-hidden border border-purple-300/90 shadow-sm bg-gradient-to-br from-purple-50 via-white to-fuchsia-50/70 transition-all duration-300">
-              <!-- Gradient Header -->
               <div class="px-3.5 py-2.5 bg-gradient-to-r from-purple-700 via-fuchsia-700 to-indigo-700 text-white flex items-center justify-between gap-2 flex-wrap">
                 <div class="flex items-center gap-2">
                   <span class="w-7 h-7 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-sm shadow-inner">⭐</span>
@@ -873,7 +942,6 @@
               </div>
 
               <div class="p-3.5 space-y-3">
-                <!-- Service Dates + Quick Presets -->
                 <div class="space-y-1.5">
                   <div class="flex items-center justify-between flex-wrap gap-1">
                     <label class="text-xs font-black text-purple-950">📅 開出日期 / 服務日 *</label>
@@ -887,14 +955,12 @@
                   <input id="adminSpecialDates" type="text" oninput="syncSpecialSchedulePreview()" placeholder="例：逢星期六、日及公眾假期 / 2026-12-25" class="w-full px-3 py-2 rounded-xl bg-white border border-purple-200 focus:border-purple-600 focus:ring-2 focus:ring-purple-200 font-bold text-xs outline-none transition" />
                 </div>
 
-                <!-- Interactive Time Pill Builder -->
                 <div class="p-3 rounded-xl bg-white/90 border border-purple-200/80 space-y-2 shadow-2xs">
                   <div class="flex items-center justify-between flex-wrap gap-1">
                     <label class="text-xs font-black text-purple-950">⏰ 指定開出時間（時間膠囊管理）</label>
                     <button type="button" onclick="clearAllSpecialTimes()" class="text-[10px] font-bold text-rose-600 hover:underline">清空全部</button>
                   </div>
 
-                  <!-- Quick Add Time Controls -->
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <input id="adminSpecialTimePicker" type="time" value="08:00" class="px-2.5 py-1.5 rounded-xl bg-purple-50 border border-purple-300 font-mono font-black text-xs text-purple-950 outline-none" />
                     <button type="button" onclick="addSpecialTimeFromPicker()" class="px-3 py-1.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-extrabold shadow-xs active:scale-95 transition">
@@ -906,16 +972,13 @@
                     <button type="button" onclick="addSpecialTimeBatch(['23:30','00:00','00:30'])" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-900 text-[10px] font-bold transition">散場3班</button>
                   </div>
 
-                  <!-- Rendered Pills Container -->
                   <div id="specialTimePillsContainer" class="flex flex-wrap gap-1.5 min-h-[34px] p-2 rounded-xl bg-purple-50/70 border border-dashed border-purple-300 items-center">
                     <span class="text-[11px] text-purple-400 font-semibold">尚未加入時間，請使用上方「＋ 加入時間」或快速範本</span>
                   </div>
 
-                  <!-- Hidden/Synced raw input for backward compatibility -->
                   <input id="adminSpecialTimes" type="text" oninput="renderSpecialTimePillsFromInput()" placeholder="或手動輸入 HH:MM 逗號分隔（例：07:30, 08:15, 17:45）" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 font-mono text-[11px] font-bold text-slate-700 outline-none focus:border-purple-400" />
                 </div>
 
-                <!-- Notes + Live Card Preview -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-start">
                   <div>
                     <label class="block text-xs font-black text-purple-950 mb-1">🚌 班次說明 / 備註</label>
@@ -1161,8 +1224,11 @@
                 📂 匯入 Excel (.xlsx) 自動覆蓋
                 <input type="file" accept=".xlsx,.xls" class="hidden" onchange="handleExcelFileUpload(event)" />
               </label>
+              <button type="button" onclick="openCloudSyncModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-2xs">
+                ☁️ 跨裝置雲端同步設定
+              </button>
               <button type="button" onclick="openGoogleSyncModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-2xs">
-                ☁️ Google 試算表同步
+                📊 直接匯入公開試算表
               </button>
               <button type="button" onclick="exportDatabaseToExcel()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs font-extrabold shadow-2xs">
                 📊 匯出 Excel
@@ -1402,7 +1468,7 @@
   </div>
 
   <!-- TOAST MESSAGE -->
-  <div id="toastBanner" class="pointer-events-none fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-200 w-max max-w-[90vw]">
+  <div id="toastBanner" class="pointer-events-none fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[70] opacity-0 translate-y-2 transition-all duration-200 w-max max-w-[90vw]">
     <div id="toastText" class="px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-extrabold shadow-lg"></div>
   </div>
 
@@ -1411,6 +1477,7 @@
     const ETA_MODE_STORAGE_KEY = 'wtc_eta_display_mode_v1';
     const ADMIN_PASSWORD_KEY = 'wtc_admin_password_v1';
     const GAS_URL_STORAGE_KEY = 'wtc_gas_webapp_url_v1';
+    const CLOUD_LAST_SYNC_KEY = 'wtc_cloud_last_sync_v1';
     const GOOGLE_SHEET_URL_KEY = 'wtc_google_sheet_url_v1';
     const DARK_MODE_STORAGE_KEY = 'wtc_dark_mode_v1';
     const FAV_ROUTES_STORAGE_KEY = 'wtc_fav_routes_v1';
@@ -1628,6 +1695,87 @@
       dismissedEmergencyIds: new Set()
     };
 
+    // ==================== CLOUD SYNC MODAL CONTROLS (Wired to WTC Sync State) ====================
+    function openCloudSyncModal() {
+      const input = document.getElementById('cloud-sync-url-input');
+      if (input) input.value = getSavedGasUrl() || '';
+      updateCloudSyncLabel();
+      const modal = document.getElementById('cloud-sync-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide && lucide.createIcons) lucide.createIcons();
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateCloudSyncLabel(overrideMsg = null) {
+      const label = document.getElementById('cloud-last-sync-label');
+      if (!label) return;
+      if (overrideMsg) {
+        label.textContent = overrideMsg;
+        return;
+      }
+      const savedUrl = getSavedGasUrl();
+      const lastSync = localStorage.getItem(CLOUD_LAST_SYNC_KEY) || '';
+      if (!savedUrl) {
+        label.textContent = '目前狀態：尚未連接雲端試算表（僅儲存於本機瀏覽器）';
+      } else if (lastSync) {
+        label.textContent = `目前狀態：已連接雲端試算表 ｜ 上次同步：${lastSync}`;
+      } else {
+        label.textContent = '目前狀態：已設定網址，等待同步...';
+      }
+    }
+
+    async function saveCloudSyncUrl() {
+      const input = document.getElementById('cloud-sync-url-input');
+      const url = (input ? input.value : '').trim();
+      if (!url || !url.startsWith('http')) {
+        showToast('請輸入有效的 Google Apps Script 網頁應用程式網址');
+        return;
+      }
+      try {
+        localStorage.setItem(GAS_URL_STORAGE_KEY, url);
+      } catch (e) {}
+      const gasInput = document.getElementById('gasWebAppUrlInput');
+      if (gasInput) gasInput.value = url;
+      updateZeroConfigSharePreview();
+      pushDatabaseToGoogleCloud();
+      await syncFromGoogleSheetNow(false);
+    }
+
+    async function manualPullFromCloud() {
+      const url = getSavedGasUrl();
+      if (!url) {
+        showToast('尚未設定雲端網址，請先貼上並儲存');
+        return;
+      }
+      await syncFromGoogleSheetNow(false);
+    }
+
+    function copyShareableSyncLink() {
+      copyTextToClipboard(buildZeroConfigShareLink(), '🔗 已複製同工免設定連結！');
+    }
+
+    function disconnectCloudSync() {
+      try {
+        localStorage.removeItem(GAS_URL_STORAGE_KEY);
+        localStorage.removeItem(CLOUD_LAST_SYNC_KEY);
+      } catch (e) {}
+      const input = document.getElementById('cloud-sync-url-input');
+      if (input) input.value = '';
+      const gasInput = document.getElementById('gasWebAppUrlInput');
+      if (gasInput) gasInput.value = '';
+      setSyncIndicatorState('offline');
+      updateCloudSyncLabel();
+      showToast('已中斷雲端連接，改回本機模式');
+    }
+
+    // ==================== DARK MODE ====================
     function initDarkMode() {
       let enabled = false;
       try {
@@ -1721,10 +1869,6 @@
       return `${hh}:${mm}`;
     }
 
-    function formatClockTime(offsetMins) {
-      return formatClockFromSeconds(offsetMins * 60);
-    }
-
     function formatCountdownTimer(totalSecs) {
       const s = Math.max(0, Math.floor(totalSecs));
       if (s <= 15) return '即將抵達';
@@ -1790,7 +1934,6 @@
 
       const override = findMatchingEtaOverride(routeNum, dirIdx, stopId);
 
-      // Special route with explicit manual departure times (e.g. "08:00, 10:30, 17:30")
       if (rObj && (rObj.isSpecial || rObj.specialTimes) && rObj.specialTimes && !override) {
         const parsedTimes = String(rObj.specialTimes)
           .split(/[,，、\s]+/)
@@ -1801,7 +1944,6 @@
           .sort((a, b) => a - b);
 
         if (parsedTimes.length > 0) {
-          const nowMinsFloat = currentTotalSecs / 60;
           const upcoming = parsedTimes.filter(m => m * 60 >= currentTotalSecs - 30);
           if (upcoming.length === 0) {
             return [{
@@ -1959,6 +2101,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide && lucide.createIcons) lucide.createIcons();
       initDarkMode();
       consumeUrlSyncParam();
       loadDatabase();
@@ -2116,13 +2259,21 @@
 
     function setSyncIndicatorState(status) {
       const dot = document.getElementById('sync-status-dot');
+      const textEl = document.getElementById('sync-status-text');
       const label = document.getElementById('gasStatusLabel');
       if (dot) {
         dot.className = status === 'connected'
-          ? 'w-2 h-2 rounded-full bg-emerald-400 shrink-0'
+          ? 'w-2 h-2 rounded-full bg-emerald-500 shrink-0'
           : status === 'syncing'
-          ? 'w-2 h-2 rounded-full bg-amber-300 live-indicator shrink-0'
+          ? 'w-2 h-2 rounded-full bg-amber-400 live-indicator shrink-0'
           : 'w-2 h-2 rounded-full bg-slate-400 shrink-0';
+      }
+      if (textEl) {
+        textEl.textContent = status === 'connected'
+          ? '已連接雲端'
+          : status === 'syncing'
+          ? '同步中...'
+          : '本機模式';
       }
       if (label) {
         label.textContent = status === 'connected'
@@ -2132,12 +2283,15 @@
           : '本地快取模式';
       }
       updateZeroConfigSharePreview();
+      updateCloudSyncLabel();
     }
 
     function initGoogleCloudSync() {
       const urlInput = document.getElementById('gasWebAppUrlInput');
+      const modalUrlInput = document.getElementById('cloud-sync-url-input');
       const savedUrl = getSavedGasUrl();
       if (urlInput && savedUrl) urlInput.value = savedUrl;
+      if (modalUrlInput && savedUrl) modalUrlInput.value = savedUrl;
       updateZeroConfigSharePreview();
 
       if (savedUrl) syncFromGoogleSheetNow(true);
@@ -2145,10 +2299,6 @@
     }
 
     function openGoogleSyncModal() {
-      if (!state.isAdminAuthenticated) {
-        requestAdminAccess('security');
-        return;
-      }
       const urlInput = document.getElementById('gasWebAppUrlInput');
       if (urlInput) urlInput.value = getSavedGasUrl();
       updateZeroConfigSharePreview();
@@ -2162,6 +2312,8 @@
     function saveGasWebAppUrl() {
       const url = document.getElementById('gasWebAppUrlInput').value.trim();
       try { localStorage.setItem(GAS_URL_STORAGE_KEY, url); } catch (e) {}
+      const modalInput = document.getElementById('cloud-sync-url-input');
+      if (modalInput) modalInput.value = url;
       updateZeroConfigSharePreview();
       if (!url) {
         setSyncIndicatorState('offline');
@@ -2182,6 +2334,8 @@
         const sep = url.includes('?') ? '&' : '?';
         const res = await fetch(`${url}${sep}action=load`);
         const json = await res.json();
+        const nowStr = new Date().toLocaleTimeString('zh-HK', { hour12: false });
+        try { localStorage.setItem(CLOUD_LAST_SYNC_KEY, nowStr); } catch (e) {}
         setSyncIndicatorState('connected');
         if (json && json.data && Array.isArray(json.data.routes) && json.data.routes.length > 0) {
           db = json.data;
@@ -2197,6 +2351,7 @@
         if (!silent) showToast('☁️ 已成功同步 Google 試算表！');
       } catch (err) {
         setSyncIndicatorState('offline');
+        updateCloudSyncLabel('目前狀態：連線失敗，請檢查 Apps Script 部署網址及權限');
         if (!silent) showToast('⚠️ 連線失敗，請檢查部署權限');
       }
     }
@@ -2236,14 +2391,6 @@
     }
 
     function copyTextToClipboard(text, successMsg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-        return;
-      }
-      fallbackCopy(text, successMsg);
-    }
-
-    function fallbackCopy(text, successMsg) {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
@@ -2334,7 +2481,6 @@
         }
       }
 
-      // Auto-popup modal for un-dismissed emergency alerts
       const newEmergencies = emergencyAlerts.filter(a => !state.dismissedEmergencyIds.has(a.id));
       const popupModal = document.getElementById('emergencyAlertPopupModal');
       const popupBody = document.getElementById('emergencyAlertPopupBody');
@@ -2475,14 +2621,11 @@
             ? 'min-h-[42px] py-2.5 text-center tab-btn-active transition truncate'
             : 'min-h-[42px] py-2.5 text-center border-b-3 border-transparent hover:bg-slate-50 transition truncate';
         }
-        if (bbtn) {
-          bbtn.classList.toggle('active', isActive);
-        }
+        if (bbtn) bbtn.classList.toggle('active', isActive);
       });
       if (window.innerWidth < 768) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-
       if (tabName === 'routes') renderRoutes();
       if (tabName === 'stops') renderStops();
       if (tabName === 'planner') runPointToPointSearch();
@@ -2584,11 +2727,7 @@
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="bg-white rounded-2xl p-8 text-center border border-slate-200">
-            <p class="font-bold text-slate-700">找不到符合「${escapeHtml(q)}」的路線</p>
-          </div>
-        `;
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center border border-slate-200"><p class="font-bold text-slate-700">找不到符合「${escapeHtml(q)}」的路線</p></div>`;
         return;
       }
 
@@ -3645,15 +3784,8 @@
       renderFleet();
     }
 
-    function setFleetEuroFilter(val) {
-      state.fleetEuroFilter = val;
-      renderFleet();
-    }
-
-    function setFleetPlateFilter(val) {
-      state.fleetPlateFilter = val;
-      renderFleet();
-    }
+    function setFleetEuroFilter(val) { state.fleetEuroFilter = val; renderFleet(); }
+    function setFleetPlateFilter(val) { state.fleetPlateFilter = val; renderFleet(); }
 
     function renderFleet() {
       const q = document.getElementById('fleetSearchInput').value.trim().toLowerCase();
@@ -3677,41 +3809,36 @@
           f.id.toLowerCase().includes(q) ||
           f.plate.toLowerCase().includes(q) ||
           f.company.toLowerCase().includes(q) ||
-          (f.model && f.model.toLowerCase().includes(q)) ||
           f.depot.toLowerCase().includes(q);
         return matchCo && matchEuro && matchPlate && matchQ;
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center border border-slate-200"><p class="font-bold text-slate-700 text-sm">找不到符合條件的車輛記錄</p></div>`;
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center border border-slate-200"><p class="font-bold text-slate-700">找不到符合條件的車隊資料</p></div>`;
         return;
       }
 
-      container.innerHTML = filtered.slice(0, 100).map(f => {
-        const euroVal = String(f.euro || '-');
-        const euroBadge = euroVal.includes('6') || euroVal.toUpperCase().includes('EV')
-          ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
-          : euroVal.includes('5')
-          ? 'bg-sky-100 text-sky-800 border-sky-200'
-          : 'bg-amber-100 text-amber-800 border-amber-200';
+      container.innerHTML = filtered.map(f => {
+        const isUnplated = !f.plate || f.plate === '未掛牌';
+        const isEuro6 = f.euro && f.euro.includes('6');
+        const isEV = f.euro && (f.euro.toUpperCase().includes('EV') || f.euro.toUpperCase().includes('ZERO'));
+        const badgeCls = getOperatorClass(f.operator || f.company);
 
         return `
           <div class="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-2xs flex items-center justify-between gap-3">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-black text-slate-900 text-base font-mono">${escapeHtml(f.id || '-')}</span>
-                <span class="px-2.5 py-0.5 rounded-md bg-amber-300 text-slate-950 font-mono font-black text-xs border border-amber-500 shadow-2xs">
-                  ${escapeHtml(f.plate || '未掛牌')}
-                </span>
-                <span class="text-xs font-bold text-slate-500">${escapeHtml(f.company)}</span>
+                <span class="px-2 py-0.5 rounded-lg font-mono font-black text-sm shadow-2xs ${badgeCls}">${escapeHtml(f.id)}</span>
+                <span class="text-xs font-extrabold text-slate-600">${escapeHtml(f.company)}</span>
+                ${f.euro ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${isEV ? 'bg-teal-100 text-teal-900' : isEuro6 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">${isEV ? '⚡ 純電動 EV' : 'Euro ' + escapeHtml(f.euro)}</span>` : ''}
               </div>
-              <div class="text-xs text-slate-500 mt-1">
-                車廠 / 掛牌路線：<b class="text-slate-800">${escapeHtml(f.depot || '-')}</b>
+              <div class="text-xs text-slate-500 font-semibold mt-1">
+                車廠/掛牌路線：<span class="text-slate-800 font-bold">${escapeHtml(f.depot || '-')}</span>
               </div>
             </div>
-            <div class="shrink-0">
-              <span class="px-2.5 py-1 rounded-lg border text-xs font-extrabold ${euroBadge}">
-                Euro ${escapeHtml(euroVal)}
+            <div class="text-right shrink-0">
+              <span class="inline-block px-3 py-1 rounded-xl font-mono text-xs sm:text-sm font-black tracking-wider ${isUnplated ? 'bg-slate-100 text-slate-400' : 'bg-amber-300 text-slate-950 border border-amber-500/40 shadow-2xs'}">
+                ${escapeHtml(f.plate || '未掛牌')}
               </span>
             </div>
           </div>
@@ -3719,83 +3846,103 @@
       }).join('');
     }
 
-    // ==================== ADMIN SECURITY & BACKEND ====================
-    function getStoredAdminPassword() {
-      try { return localStorage.getItem(ADMIN_PASSWORD_KEY) || DEFAULT_ADMIN_PASSWORD; } catch (e) { return DEFAULT_ADMIN_PASSWORD; }
+    // ==================== ADMIN PASSWORD GATE & MANAGEMENT CENTER ====================
+    function getSavedAdminPassword() {
+      try { return localStorage.getItem(ADMIN_PASSWORD_KEY) || DEFAULT_ADMIN_PASSWORD; }
+      catch (e) { return DEFAULT_ADMIN_PASSWORD; }
     }
 
-    function requestAdminAccess(subTab = 'alerts', editRouteNum = null, editStopId = null) {
+    function requestAdminAccess(subTab = 'alerts') {
       state.pendingAdminSubTab = subTab;
-      state.pendingEditRouteNum = editRouteNum;
-      state.pendingEditStopId = editStopId;
       if (state.isAdminAuthenticated) {
-        if (subTab === 'stops') openAdminStopModal(editStopId || '');
-        else openAdminCenterModal(subTab, editRouteNum);
+        openAdminCenterModal(subTab);
         return;
       }
-      const pwdInput = document.getElementById('adminPasswordInput');
-      const errEl = document.getElementById('adminPasswordError');
-      if (pwdInput) pwdInput.value = '';
-      if (errEl) errEl.classList.add('hidden');
+      document.getElementById('adminPasswordError').classList.add('hidden');
+      document.getElementById('adminPasswordInput').value = '';
       document.getElementById('adminPasswordModal').classList.remove('hidden');
-      setTimeout(() => pwdInput && pwdInput.focus(), 80);
+      setTimeout(() => document.getElementById('adminPasswordInput').focus(), 80);
     }
 
-    function requestAdminEditRoute(routeNum) { requestAdminAccess('routes', routeNum, null); }
-    function requestAdminEditStop(stopId) { requestAdminAccess('stops', null, stopId); }
-    function closeAdminPasswordModal() { document.getElementById('adminPasswordModal').classList.add('hidden'); }
+    function requestAdminEditStop(stopId) {
+      if (!state.isAdminAuthenticated) {
+        requestAdminAccess('security');
+        return;
+      }
+      openAdminStopModal(stopId);
+    }
+
+    function requestAdminEditRoute(routeNum) {
+      if (!state.isAdminAuthenticated) {
+        state.pendingEditRouteNum = routeNum;
+        requestAdminAccess('routes');
+        return;
+      }
+      openAdminCenterModal('routes');
+      const sel = document.getElementById('adminEditExistingRouteSelect');
+      if (sel) {
+        sel.value = routeNum;
+        loadSelectedRouteIntoEditor();
+      }
+    }
+
+    function closeAdminPasswordModal() {
+      document.getElementById('adminPasswordModal').classList.add('hidden');
+    }
 
     function verifyAdminPassword(e) {
       e.preventDefault();
-      const inputVal = document.getElementById('adminPasswordInput').value;
-      const errEl = document.getElementById('adminPasswordError');
-      if (inputVal === getStoredAdminPassword()) {
+      const entered = document.getElementById('adminPasswordInput').value.trim();
+      const actual = getSavedAdminPassword();
+      if (entered === actual) {
         state.isAdminAuthenticated = true;
         applyAdminRoleVisibility();
-        refreshAllViews();
         closeAdminPasswordModal();
-        showToast('🔓 管理員模式已解鎖');
-        if (state.pendingAdminSubTab === 'stops') openAdminStopModal(state.pendingEditStopId || '');
-        else openAdminCenterModal(state.pendingAdminSubTab || 'alerts', state.pendingEditRouteNum || null);
+        openAdminCenterModal(state.pendingAdminSubTab || 'alerts');
+        if (state.pendingEditRouteNum) {
+          const rNum = state.pendingEditRouteNum;
+          state.pendingEditRouteNum = null;
+          setTimeout(() => {
+            const sel = document.getElementById('adminEditExistingRouteSelect');
+            if (sel) { sel.value = rNum; loadSelectedRouteIntoEditor(); }
+          }, 50);
+        }
+        refreshAllViews();
+        showToast('🔓 管理員模式已解鎖！');
       } else {
-        errEl.classList.remove('hidden');
+        document.getElementById('adminPasswordError').classList.remove('hidden');
       }
     }
 
     function lockAdminSession() {
       state.isAdminAuthenticated = false;
       applyAdminRoleVisibility();
-      refreshAllViews();
       closeAdminCenterModal();
-      showToast('🔒 已鎖定並切換回乘客瀏覽模式');
+      refreshAllViews();
+      showToast('🔒 已鎖定管理員權限並切回乘客檢視模式');
     }
 
     function changeAdminPassword(e) {
       e.preventDefault();
-      const p1 = document.getElementById('adminNewPasswordInput').value;
-      const p2 = document.getElementById('adminConfirmPasswordInput').value;
+      const p1 = document.getElementById('adminNewPasswordInput').value.trim();
+      const p2 = document.getElementById('adminConfirmPasswordInput').value.trim();
       if (p1 !== p2) {
-        showToast('❌ 兩次輸入的新密碼不一致');
+        showToast('❌ 兩次輸入的密碼不一致');
         return;
       }
       try { localStorage.setItem(ADMIN_PASSWORD_KEY, p1); } catch (err) {}
       e.target.reset();
-      showToast('✅ 管理員密碼已更新！');
+      showToast('✅ 管理員密碼已成功更新！');
     }
 
-    function openAdminCenterModal(subTab = 'alerts', editRouteNum = null) {
+    function openAdminCenterModal(subTab = 'alerts') {
       document.getElementById('adminCenterModal').classList.remove('hidden');
       switchAdminSubTab(subTab);
-      if (subTab === 'routes' && editRouteNum) {
-        const sel = document.getElementById('adminEditExistingRouteSelect');
-        if (sel) {
-          sel.value = editRouteNum;
-          loadSelectedRouteIntoEditor();
-        }
-      }
     }
 
-    function closeAdminCenterModal() { document.getElementById('adminCenterModal').classList.add('hidden'); }
+    function closeAdminCenterModal() {
+      document.getElementById('adminCenterModal').classList.add('hidden');
+    }
 
     function switchAdminSubTab(subTab) {
       ['alerts', 'routes', 'companies', 'fleet', 'security'].forEach(t => {
@@ -3805,68 +3952,54 @@
         if (panel) panel.classList.toggle('hidden', !active);
         if (btn) {
           btn.className = active
-            ? 'py-3 px-1 text-center border-b-3 border-[#E31837] text-[#E31837] bg-white font-black truncate'
-            : 'py-3 px-1 text-center border-b-3 border-transparent text-slate-600 hover:bg-slate-100 font-bold truncate';
+            ? 'py-3 px-1 text-center border-b-3 border-[#E31837] text-[#E31837] bg-white truncate'
+            : 'py-3 px-1 text-center border-b-3 border-transparent text-slate-600 hover:bg-slate-100 truncate';
         }
       });
 
       if (subTab === 'alerts') {
-        populateAdminEtaSelectors();
-        renderAdminEtaOverrideList();
         renderAdminAlertList();
+        populateAdminEtaSelectors();
+        renderAdminEtaOverridesList();
       }
       if (subTab === 'routes') {
-        populateAdminRouteCompanyCheckboxes();
-        populateAdminEditRouteSelect();
-        populateEditorAddStopSelect();
-        renderAdminRouteManageList();
+        renderAdminRouteOpsCheckboxes();
+        populateAdminRouteExistingSelect();
+        populateEditorStopPicker();
         renderEditorStopsTable();
+        renderAdminRouteManageList();
       }
       if (subTab === 'companies') renderAdminCompanyList();
-      if (subTab === 'fleet') {
-        populateAdminFleetOperatorSelect();
-        renderAdminFleetList();
-      }
+      if (subTab === 'fleet') { populateAdminFleetOperatorSelect(); renderAdminFleetList(); }
       if (subTab === 'security') renderAdminStopQuickList();
     }
 
-    function populateAdminFleetOperatorSelect() {
-      const sel = document.getElementById('adminFleetOperatorSelect');
-      if (!sel) return;
-      const companies = db.companies || DEFAULT_COMPANIES;
-      sel.innerHTML = companies.map(c =>
-        `<option value="${escapeHtml(c.code)}">${escapeHtml(c.name)} (${escapeHtml(c.code)})</option>`
-      ).join('') + `<option value="CERT">CERT 緊急應變部隊</option>`;
-    }
-
+    // ==================== MANUAL ETA OVERRIDE ====================
     function populateAdminEtaSelectors() {
-      const routeSel = document.getElementById('adminEtaRouteSelect');
-      if (!routeSel) return;
-      routeSel.innerHTML = db.routes.map(r =>
+      const rSel = document.getElementById('adminEtaRouteSelect');
+      if (!rSel) return;
+      rSel.innerHTML = db.routes.map(r =>
         `<option value="${escapeHtml(r.route)}">${escapeHtml(r.route)} — ${escapeHtml(r.dir)}</option>`
       ).join('');
       populateAdminEtaStops();
     }
 
     function populateAdminEtaStops() {
-      const routeSel = document.getElementById('adminEtaRouteSelect');
-      const dirSel = document.getElementById('adminEtaDirSelect');
-      const stopSel = document.getElementById('adminEtaStopSelect');
-      if (!routeSel || !dirSel || !stopSel) return;
+      const rNum = document.getElementById('adminEtaRouteSelect')?.value;
+      const dIdx = parseInt(document.getElementById('adminEtaDirSelect')?.value || '0', 10);
+      const sSel = document.getElementById('adminEtaStopSelect');
+      if (!sSel || !rNum) return;
 
-      const rNum = routeSel.value;
       const dirs = db.routing[rNum] || [];
-      const dirIdx = Math.min(Number(dirSel.value || 0), Math.max(0, dirs.length - 1));
-      const activeDir = dirs[dirIdx];
+      const activeDir = dirs[dIdx] || dirs[0];
+      const stopsHtml = activeDir && activeDir.stops
+        ? activeDir.stops.map(st => {
+            const info = db.stops[st.id] || { zh: `站柱 #${st.id}` };
+            return `<option value="${escapeHtml(st.id)}">[${escapeHtml(st.id)}] ${escapeHtml(info.zh)}</option>`;
+          }).join('')
+        : '';
 
-      let opts = `<option value="ALL">全線所有站點</option>`;
-      if (activeDir && Array.isArray(activeDir.stops)) {
-        opts += activeDir.stops.map(st => {
-          const info = db.stops[st.id] || { zh: `站柱 #${st.id}` };
-          return `<option value="${escapeHtml(st.id)}">#${st.seq} [${escapeHtml(st.id)}] ${escapeHtml(info.zh)}</option>`;
-        }).join('');
-      }
-      stopSel.innerHTML = opts;
+      sSel.innerHTML = `<option value="ALL">★ 整條路線全部站柱</option>` + stopsHtml;
     }
 
     function saveAdminEtaOverride(e) {
@@ -3875,139 +4008,287 @@
       const dirIdx = document.getElementById('adminEtaDirSelect').value;
       const stopId = document.getElementById('adminEtaStopSelect').value;
       const mode = document.getElementById('adminEtaModeType').value;
-      const status = document.getElementById('adminEtaStatusSelect')?.value || 'normal';
       const minutes = Number(document.getElementById('adminEtaMinutesVal').value || 0);
+      const status = document.getElementById('adminEtaStatusSelect')?.value || 'normal';
       const note = document.getElementById('adminEtaNoteInput').value.trim();
 
       if (!db.etaOverrides) db.etaOverrides = {};
-      const key = `${routeNum}_${dirIdx}_${stopId}`;
+      const key = stopId === 'ALL' ? `${routeNum}_${dirIdx}_ALL` : `${routeNum}_${dirIdx}_${stopId}`;
       db.etaOverrides[key] = {
-        key,
         routeNum,
         dirIdx: Number(dirIdx),
         stopId,
         mode,
-        status,
         minutes,
+        status,
         note,
         setAtMs: Date.now()
       };
 
       persistDatabase();
+      renderAdminEtaOverridesList();
       refreshAllViews();
-      renderAdminEtaOverrideList();
       document.getElementById('adminEtaNoteInput').value = '';
-      showToast(`已更新路線 ${routeNum} 的實時倒數預報！`);
+      showToast(`⏱️ 已套用路線 ${routeNum} 的實時 ETA 手動調整！`);
     }
 
-    function deleteAdminEtaOverride(key) {
-      if (db.etaOverrides && db.etaOverrides[key]) {
-        delete db.etaOverrides[key];
-        persistDatabase();
-        refreshAllViews();
-        renderAdminEtaOverrideList();
-        showToast('已恢復自動時間表 ETA 計算');
-      }
+    function removeAdminEtaOverride(key) {
+      if (db.etaOverrides) delete db.etaOverrides[key];
+      persistDatabase();
+      renderAdminEtaOverridesList();
+      refreshAllViews();
+      showToast('已恢復自動循環 ETA 預報');
     }
 
-    function renderAdminEtaOverrideList() {
+    function renderAdminEtaOverridesList() {
       const container = document.getElementById('adminEtaOverrideList');
       if (!container) return;
-      const entries = Object.values(db.etaOverrides || {});
+      const entries = Object.entries(db.etaOverrides || {});
       if (entries.length === 0) {
-        container.innerHTML = `<div class="text-[11px] text-emerald-800/70 italic">目前未設定手動 ETA 覆蓋</div>`;
+        container.innerHTML = `<div class="text-[11px] text-slate-400 italic">目前沒有手動調整，全部路線使用自動實時倒數。</div>`;
         return;
       }
-
-      container.innerHTML = entries.map(item => {
-        const stopLabel = item.stopId === 'ALL'
-          ? '全線所有站點'
-          : `[${item.stopId}] ${(db.stops[item.stopId]?.zh || '指定站柱')}`;
-        const desc = item.mode === 'exact'
-          ? `下班車設定為 ${item.minutes} 分鐘後`
-          : `全線偏移 ${item.minutes >= 0 ? '+' + item.minutes : item.minutes} 分鐘`;
+      container.innerHTML = entries.map(([key, ov]) => {
+        const stopLabel = ov.stopId === 'ALL' ? '全線' : `站柱 ${ov.stopId}`;
+        const statusTag = ov.status === 'suspended' ? '🛑 暫停服務'
+          : ov.status === 'delayed' ? '🚦 交通延誤'
+          : ov.status === 'diverted' ? '🚧 臨時改道'
+          : '';
+        const modeDesc = ov.status === 'suspended' ? '已暫停服務'
+          : ov.mode === 'exact' ? `下班車 ${ov.minutes} 分鐘後` : `偏移 ${ov.minutes >= 0 ? '+' : ''}${ov.minutes} 分鐘`;
         return `
           <div class="p-2 rounded-xl bg-white border border-emerald-200 flex items-center justify-between gap-2 text-xs">
             <div class="min-w-0 flex-1">
-              <span class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 font-mono font-black mr-1">${escapeHtml(item.routeNum)}</span>
-              <span class="font-bold text-slate-800">${escapeHtml(stopLabel)}</span>
-              <span class="text-emerald-700 font-extrabold ml-1">· ${desc}</span>
+              <span class="px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 font-mono font-black mr-1">${escapeHtml(ov.routeNum)}</span>
+              <span class="font-bold text-slate-800">${escapeHtml(stopLabel)} · ${modeDesc}</span>
+              ${statusTag ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-black">${statusTag}</span>` : ''}
+              ${ov.note ? `<span class="ml-1 text-emerald-700 font-semibold">(${escapeHtml(ov.note)})</span>` : ''}
             </div>
-            <button type="button" onclick="deleteAdminEtaOverride('${escapeHtml(item.key)}')" class="px-2 py-0.5 rounded bg-rose-50 text-[#E31837] font-extrabold shrink-0">
-              重設
-            </button>
+            <button type="button" onclick="removeAdminEtaOverride('${escapeHtml(key)}')" class="px-2 py-0.5 rounded bg-rose-50 text-[#E31837] font-bold shrink-0">恢復自動</button>
           </div>
         `;
       }).join('');
     }
 
-    // ==================== ROUTE & COMPANY & FLEET EDITORS ====================
-    function saveAdminBusCompany(e) {
-      e.preventDefault();
-      const code = document.getElementById('adminCompCode').value.trim().toUpperCase();
-      const name = document.getElementById('adminCompName').value.trim();
-      const colorClass = document.getElementById('adminCompColor').value;
-      if (!code || !name) return;
-
-      if (!Array.isArray(db.companies)) db.companies = structuredClone(DEFAULT_COMPANIES);
-      const idx = db.companies.findIndex(c => c.code.toUpperCase() === code);
-      if (idx >= 0) db.companies[idx] = { code, name, colorClass };
-      else db.companies.push({ code, name, colorClass });
-
-      persistDatabase();
-      renderAdminCompanyList();
-      populateAdminRouteCompanyCheckboxes();
-      refreshAllViews();
-      e.target.reset();
-      showToast(`已新增巴士公司：${name}`);
+    // ==================== SPECIAL ROUTE TIME PILLS & CIRCULAR EDITOR ====================
+    function parseSpecialTimesList() {
+      const raw = (document.getElementById('adminSpecialTimes')?.value || '');
+      const items = raw
+        .split(/[,，、\s]+/)
+        .map(t => t.trim())
+        .filter(t => /^\d{1,2}:\d{2}$/.test(t))
+        .map(t => {
+          const [h, m] = t.split(':');
+          return `${String(Number(h)).padStart(2, '0')}:${m}`;
+        });
+      return [...new Set(items)].sort();
     }
 
-    function deleteAdminBusCompany(code) {
-      if (!Array.isArray(db.companies) || db.companies.length <= 1) return;
-      db.companies = db.companies.filter(c => c.code !== code);
-      persistDatabase();
-      renderAdminCompanyList();
-      refreshAllViews();
-      showToast(`已移除巴士公司：${code}`);
+    function setSpecialTimesList(list) {
+      const sorted = [...new Set(list)].sort();
+      const input = document.getElementById('adminSpecialTimes');
+      if (input) input.value = sorted.join(', ');
+      renderSpecialTimePillsFromInput();
     }
 
-    function renderAdminCompanyList() {
-      const container = document.getElementById('adminCompanyListContainer');
-      if (!container) return;
-      container.innerHTML = (db.companies || DEFAULT_COMPANIES).map(c => `
-        <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="px-2 py-0.5 rounded text-xs font-black shrink-0 ${c.colorClass}">${escapeHtml(c.code)}</span>
-            <span class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(c.name)}</span>
-          </div>
-          <button type="button" onclick="deleteAdminBusCompany('${escapeHtml(c.code)}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-[#E31837] text-xs font-extrabold shrink-0">
-            刪除
-          </button>
-        </div>
-      `).join('');
+    function renderSpecialTimePillsFromInput() {
+      const container = document.getElementById('specialTimePillsContainer');
+      const countBadge = document.getElementById('specialTripsCountBadge');
+      const list = parseSpecialTimesList();
+      if (countBadge) countBadge.textContent = `${list.length} 班`;
+      if (container) {
+        if (list.length === 0) {
+          container.innerHTML = `<span class="text-[11px] text-purple-400 font-semibold">尚未加入時間，請使用上方「＋ 加入時間」或快速範本</span>`;
+        } else {
+          container.innerHTML = list.map(t => `
+            <span class="inline-flex items-center gap-1 pl-2.5 pr-1.5 py-1 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white font-mono text-[11px] font-black shadow-xs">
+              <span>${escapeHtml(t)}</span>
+              <button type="button" onclick="removeSpecialTimePill('${escapeHtml(t)}')" class="w-4 h-4 rounded-full bg-white/25 hover:bg-white/40 text-white flex items-center justify-center text-[10px] leading-none transition" title="移除 ${escapeHtml(t)}">×</button>
+            </span>
+          `).join('');
+        }
+      }
+      syncSpecialSchedulePreview();
     }
 
-    function populateAdminRouteCompanyCheckboxes(selectedOps = ['WKB']) {
-      const box = document.getElementById('adminRouteOpsCheckboxes');
-      if (!box) return;
-      box.innerHTML = (db.companies || DEFAULT_COMPANIES).map(c => `
-        <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer text-xs font-extrabold">
-          <input type="checkbox" name="adminRouteOpCheck" value="${escapeHtml(c.code)}" ${selectedOps.includes(c.code) ? 'checked' : ''} class="accent-[#E31837]" />
-          <span class="px-1.5 py-0.2 rounded text-[10px] ${c.colorClass}">${escapeHtml(c.code)}</span>
-          <span class="text-slate-700">${escapeHtml(c.name)}</span>
-        </label>
-      `).join('');
+    function addSpecialTimeFromPicker() {
+      const picker = document.getElementById('adminSpecialTimePicker');
+      const val = (picker?.value || '').trim();
+      if (!val || !/^\d{1,2}:\d{2}$/.test(val)) {
+        showToast('⚠️ 請先選擇有效的開出時間');
+        return;
+      }
+      const list = parseSpecialTimesList();
+      if (list.includes(val)) {
+        showToast(`ℹ️ 時間 ${val} 已存在`);
+        return;
+      }
+      list.push(val);
+      setSpecialTimesList(list);
+      showToast(`✅ 已加入特別班次時間 ${val}`);
     }
 
-    function populateAdminEditRouteSelect() {
+    function addSpecialTimeBatch(timesArr) {
+      const list = parseSpecialTimesList();
+      let added = 0;
+      timesArr.forEach(t => {
+        if (!list.includes(t)) {
+          list.push(t);
+          added++;
+        }
+      });
+      setSpecialTimesList(list);
+      showToast(added > 0 ? `✅ 已批量加入 ${added} 個班次時間` : 'ℹ️ 該範本時間已全部在清單內');
+    }
+
+    function removeSpecialTimePill(timeStr) {
+      const list = parseSpecialTimesList().filter(t => t !== timeStr);
+      setSpecialTimesList(list);
+    }
+
+    function clearAllSpecialTimes() {
+      setSpecialTimesList([]);
+      showToast('已清空所有特別班次時間');
+    }
+
+    function applySpecialDatePreset(presetText) {
+      const input = document.getElementById('adminSpecialDates');
+      if (input) {
+        input.value = presetText;
+        syncSpecialSchedulePreview();
+      }
+    }
+
+    function syncSpecialSchedulePreview() {
+      const preview = document.getElementById('specialScheduleLivePreview');
+      if (!preview) return;
+      const dates = (document.getElementById('adminSpecialDates')?.value || '').trim();
+      const timesList = parseSpecialTimesList();
+      const note = (document.getElementById('adminSpecialTripsNote')?.value || '').trim();
+      if (!dates && timesList.length === 0 && !note) {
+        preview.textContent = '請填寫日期及加入班次時間...';
+        return;
+      }
+      const parts = [];
+      if (dates) parts.push(`📅 ${escapeHtml(dates)}`);
+      if (timesList.length > 0) parts.push(`⏰ ${timesList.map(t => `<span class="font-mono font-black bg-white/80 px-1 rounded">${escapeHtml(t)}</span>`).join(' · ')}`);
+      if (note) parts.push(`🚌 ${escapeHtml(note)}`);
+      preview.innerHTML = parts.join('<br/>');
+    }
+
+    function toggleSpecialRouteFields() {
+      const isSpecial = Boolean(document.getElementById('adminRouteIsSpecial')?.checked);
+      const box = document.getElementById('adminSpecialRouteBox');
+      if (box) box.classList.toggle('hidden', !isSpecial);
+      if (isSpecial) renderSpecialTimePillsFromInput();
+    }
+
+    function toggleCircularRouteFields() {
+      const isCirc = Boolean(document.getElementById('adminRouteIsCircular')?.checked);
+      const turnaroundBox = document.getElementById('adminCircularTurnaroundBox');
+      const dirLabel = document.getElementById('adminRouteDirLabel');
+      const dirInput = document.getElementById('adminRouteDir');
+      const dirBtn1 = document.getElementById('editor-dir-btn-1');
+      const mirrorBtn = document.getElementById('btnMirrorInboundStops');
+
+      if (turnaroundBox) turnaroundBox.classList.toggle('hidden', !isCirc);
+      if (dirLabel) dirLabel.textContent = isCirc ? '循環線方向 (總站 ↺ 折返點) *' : '路線方向 (起點 <--> 終點) *';
+      if (dirInput) dirInput.placeholder = isCirc ? '例：平安邨 ↺ 伯利恆市中心 (循環線)' : '例：平安邨 <--> 和天國際機場';
+      if (dirBtn1) dirBtn1.classList.toggle('hidden', isCirc);
+      if (mirrorBtn) mirrorBtn.classList.toggle('hidden', isCirc);
+
+      if (isCirc) switchEditorRoutingDir(0);
+    }
+
+    function populateAdminRouteExistingSelect() {
       const sel = document.getElementById('adminEditExistingRouteSelect');
       if (!sel) return;
-      sel.innerHTML = db.routes.map(r =>
+      sel.innerHTML = `<option value="">-- 請選擇路線以載入編輯 --</option>` + db.routes.map(r =>
         `<option value="${escapeHtml(r.route)}">${escapeHtml(r.route)} — ${escapeHtml(r.dir)}</option>`
       ).join('');
     }
 
-    function populateEditorAddStopSelect() {
+    function loadSelectedRouteIntoEditor() {
+      const rNum = document.getElementById('adminEditExistingRouteSelect')?.value;
+      if (!rNum) return;
+      const rObj = db.routes.find(r => r.route === rNum);
+      if (!rObj) return;
+
+      document.getElementById('adminRouteNum').value = rObj.route;
+      document.getElementById('adminRouteDir').value = rObj.dir;
+      document.getElementById('adminRoutePrice').value = rObj.price || '5.0';
+      document.getElementById('adminRouteFreq').value = rObj.freq || '15';
+      document.getElementById('adminRouteFirstBus').value = rObj.firstBus || '06:00';
+      document.getElementById('adminRouteLastBus').value = rObj.lastBus || '00:00';
+      document.getElementById('adminRouteCat').value = rObj.category || '';
+
+      const isSpec = Boolean(rObj.isSpecial || rObj.specialDates || rObj.specialTimes);
+      const specCheck = document.getElementById('adminRouteIsSpecial');
+      if (specCheck) specCheck.checked = isSpec;
+      document.getElementById('adminSpecialDates').value = rObj.specialDates || '';
+      document.getElementById('adminSpecialTripsNote').value = rObj.specialTripsNote || '';
+      document.getElementById('adminSpecialTimes').value = rObj.specialTimes || '';
+      toggleSpecialRouteFields();
+      renderSpecialTimePillsFromInput();
+
+      const isCirc = Boolean(rObj.isCircular || rObj.dir.includes('循環'));
+      const circCheck = document.getElementById('adminRouteIsCircular');
+      if (circCheck) circCheck.checked = isCirc;
+      const turnInput = document.getElementById('adminCircularTurnaround');
+      if (turnInput) turnInput.value = rObj.turnaroundName || '';
+      toggleCircularRouteFields();
+
+      const opsSet = new Set(rObj.operators || []);
+      document.querySelectorAll('#adminRouteOpsCheckboxes input[type="checkbox"]').forEach(cb => {
+        cb.checked = opsSet.has(cb.value);
+      });
+
+      const existingDirs = db.routing[rNum] || [];
+      state.editorRoutingDirs = [
+        existingDirs[0] ? existingDirs[0].stops.map(s => ({ ...s })) : [],
+        existingDirs[1] ? existingDirs[1].stops.map(s => ({ ...s })) : []
+      ];
+      state.editorActiveDirIdx = 0;
+      renderEditorStopsTable();
+      showToast(`已載入路線 ${rNum}（含班次時間表與走線）`);
+    }
+
+    function resetAdminRouteEditor() {
+      document.getElementById('adminRouteNum').value = '';
+      document.getElementById('adminRouteDir').value = '';
+      document.getElementById('adminRoutePrice').value = '6.5';
+      document.getElementById('adminRouteFreq').value = '15';
+      document.getElementById('adminRouteFirstBus').value = '06:00';
+      document.getElementById('adminRouteLastBus').value = '00:00';
+      document.getElementById('adminRouteCat').value = '';
+      const specCheck = document.getElementById('adminRouteIsSpecial');
+      if (specCheck) specCheck.checked = false;
+      document.getElementById('adminSpecialDates').value = '';
+      document.getElementById('adminSpecialTripsNote').value = '';
+      document.getElementById('adminSpecialTimes').value = '';
+      toggleSpecialRouteFields();
+      renderSpecialTimePillsFromInput();
+      const circCheck = document.getElementById('adminRouteIsCircular');
+      if (circCheck) circCheck.checked = false;
+      toggleCircularRouteFields();
+      state.editorRoutingDirs = [[], []];
+      state.editorActiveDirIdx = 0;
+      renderEditorStopsTable();
+    }
+
+    function switchEditorRoutingDir(idx) {
+      state.editorActiveDirIdx = idx;
+      [0, 1].forEach(i => {
+        const btn = document.getElementById(`editor-dir-btn-${i}`);
+        if (!btn) return;
+        btn.className = i === idx
+          ? 'px-3 py-1 rounded-lg bg-[#E31837] text-white text-xs font-extrabold'
+          : 'px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold';
+      });
+      renderEditorStopsTable();
+    }
+
+    function populateEditorStopPicker() {
       const sel = document.getElementById('editorAddStopSelect');
       if (!sel) return;
       const stopsArr = Object.values(db.stops).sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
@@ -4016,214 +4297,45 @@
       ).join('');
     }
 
-    function loadSelectedRouteIntoEditor() {
-      const sel = document.getElementById('adminEditExistingRouteSelect');
-      if (!sel) return;
-      const rNum = sel.value;
-      const routeObj = db.routes.find(r => r.route === rNum);
-      if (!routeObj) return;
-
-      document.getElementById('adminRouteNum').value = routeObj.route;
-      const isCirc = Boolean(routeObj.isCircular || routeObj.dir.includes('循環'));
-      const isSpec = Boolean(routeObj.isSpecial || routeObj.specialDates || routeObj.specialTimes);
-      document.getElementById('adminRouteIsCircular').checked = isCirc;
-      document.getElementById('adminRouteIsSpecial').checked = isSpec;
-      toggleCircularRouteFields();
-      toggleSpecialRouteFields();
-
-      document.getElementById('adminSpecialDates').value = routeObj.specialDates || '';
-      document.getElementById('adminSpecialTripsNote').value = routeObj.specialTripsNote || '';
-      document.getElementById('adminSpecialTimes').value = routeObj.specialTimes || '';
-
-      document.getElementById('adminRouteDir').value = routeObj.dir;
-      document.getElementById('adminCircularTurnaround').value = routeObj.turnaroundName || '';
-      document.getElementById('adminRoutePrice').value = routeObj.price || '5.0';
-      document.getElementById('adminRouteFreq').value = routeObj.freq || '15';
-      document.getElementById('adminRouteFirstBus').value = routeObj.firstBus || '06:00';
-      document.getElementById('adminRouteLastBus').value = routeObj.lastBus || '00:00';
-      document.getElementById('adminRouteCat').value = routeObj.category || '';
-
-      populateAdminRouteCompanyCheckboxes(routeObj.operators || ['WKB']);
-
-      const dirs = db.routing[rNum] || [];
-      state.editorRoutingDirs = [
-        dirs[0] ? structuredClone(dirs[0].stops) : [],
-        dirs[1] ? structuredClone(dirs[1].stops) : []
-      ];
-      state.editorActiveDirIdx = 0;
-      switchEditorRoutingDir(0);
-      showToast(`已載入路線 ${rNum}`);
-    }
-
-    function resetAdminRouteEditor() {
-      document.getElementById('adminRouteNum').value = '';
-      document.getElementById('adminRouteIsCircular').checked = false;
-      document.getElementById('adminRouteIsSpecial').checked = false;
-      toggleCircularRouteFields();
-      toggleSpecialRouteFields();
-      document.getElementById('adminSpecialDates').value = '';
-      document.getElementById('adminSpecialTripsNote').value = '';
-      document.getElementById('adminSpecialTimes').value = '';
-      document.getElementById('adminRouteDir').value = '';
-      document.getElementById('adminCircularTurnaround').value = '';
-      document.getElementById('adminRoutePrice').value = '6.5';
-      document.getElementById('adminRouteFreq').value = '15';
-      document.getElementById('adminRouteFirstBus').value = '06:00';
-      document.getElementById('adminRouteLastBus').value = '00:00';
-      document.getElementById('adminRouteCat').value = '';
-      populateAdminRouteCompanyCheckboxes(['WKB']);
-      state.editorRoutingDirs = [[], []];
-      switchEditorRoutingDir(0);
-    }
-
-    function toggleSpecialRouteFields() {
-      const isSpec = document.getElementById('adminRouteIsSpecial')?.checked;
-      const box = document.getElementById('adminSpecialRouteBox');
-      if (box) box.classList.toggle('hidden', !isSpec);
-      if (isSpec) renderSpecialTimePillsFromInput();
-    }
-
-    function parseSpecialTimesList(rawStr) {
-      return Array.from(new Set(
-        String(rawStr || '')
-          .split(/[,，、\s]+/)
-          .map(t => t.trim())
-          .filter(t => /^\d{1,2}:\d{2}$/.test(t))
-          .map(t => {
-            const [h, m] = t.split(':');
-            return `${String(h).padStart(2, '0')}:${m}`;
-          })
-      )).sort();
-    }
-
-    function applySpecialDatePreset(text) {
-      const el = document.getElementById('adminSpecialDates');
-      if (el) {
-        el.value = text;
-        el.classList.add('ring-2', 'ring-purple-400');
-        setTimeout(() => el.classList.remove('ring-2', 'ring-purple-400'), 450);
-      }
-      syncSpecialSchedulePreview();
-    }
-
-    function addSpecialTimeFromPicker() {
-      const picker = document.getElementById('adminSpecialTimePicker');
-      const input = document.getElementById('adminSpecialTimes');
-      if (!picker || !input || !picker.value) return;
-      const list = parseSpecialTimesList(input.value);
-      if (!list.includes(picker.value)) list.push(picker.value);
-      list.sort();
-      input.value = list.join(', ');
-      renderSpecialTimePillsFromInput();
-    }
-
-    function addSpecialTimeBatch(timesArr) {
-      const input = document.getElementById('adminSpecialTimes');
-      if (!input) return;
-      const list = parseSpecialTimesList(input.value);
-      timesArr.forEach(t => {
-        if (!list.includes(t)) list.push(t);
-      });
-      list.sort();
-      input.value = list.join(', ');
-      renderSpecialTimePillsFromInput();
-      showToast(`✨ 已套用 ${timesArr.length} 個班次時間範本`);
-    }
-
-    function removeSpecialTimePill(timeStr) {
-      const input = document.getElementById('adminSpecialTimes');
-      if (!input) return;
-      const list = parseSpecialTimesList(input.value).filter(t => t !== timeStr);
-      input.value = list.join(', ');
-      renderSpecialTimePillsFromInput();
-    }
-
-    function clearAllSpecialTimes() {
-      const input = document.getElementById('adminSpecialTimes');
-      if (input) input.value = '';
-      renderSpecialTimePillsFromInput();
-    }
-
-    function renderSpecialTimePillsFromInput() {
-      const input = document.getElementById('adminSpecialTimes');
-      const container = document.getElementById('specialTimePillsContainer');
-      const countBadge = document.getElementById('specialTripsCountBadge');
-      if (!container || !input) return;
-
-      const list = parseSpecialTimesList(input.value);
-      if (countBadge) countBadge.textContent = `${list.length} 班`;
-
-      if (list.length === 0) {
-        container.innerHTML = `<span class="text-[11px] text-purple-400 font-semibold">尚未加入時間，請使用上方「＋ 加入時間」或快速範本</span>`;
-      } else {
-        container.innerHTML = list.map(t => `
-          <span class="inline-flex items-center gap-1 pl-2.5 pr-1 py-1 rounded-full bg-purple-700 text-white font-mono text-[11px] font-black shadow-2xs hover:bg-purple-800 transition">
-            <span>${escapeHtml(t)}</span>
-            <button type="button" onclick="removeSpecialTimePill('${escapeHtml(t)}')" class="w-4 h-4 rounded-full bg-white/20 hover:bg-rose-500 text-white flex items-center justify-center text-[10px] leading-none transition" title="移除 ${escapeHtml(t)}">✕</button>
-          </span>
-        `).join('');
-      }
-      syncSpecialSchedulePreview();
-    }
-
-    function syncSpecialSchedulePreview() {
-      const preview = document.getElementById('specialScheduleLivePreview');
-      if (!preview) return;
-      const dates = document.getElementById('adminSpecialDates')?.value.trim() || '';
-      const note = document.getElementById('adminSpecialTripsNote')?.value.trim() || '';
-      const list = parseSpecialTimesList(document.getElementById('adminSpecialTimes')?.value || '');
-      if (!dates && !note && list.length === 0) {
-        preview.textContent = '請填寫日期及加入班次時間...';
-        return;
-      }
-      const parts = [];
-      if (dates) parts.push(`📅 ${escapeHtml(dates)}`);
-      if (list.length > 0) parts.push(`⏰ ${list.length} 班 (${escapeHtml(list.join(', '))})`);
-      if (note) parts.push(`🚌 ${escapeHtml(note)}`);
-      preview.innerHTML = parts.join('<br>');
-    }
-
-    function toggleCircularRouteFields() {
-      const isCirc = document.getElementById('adminRouteIsCircular')?.checked;
-      const box = document.getElementById('adminCircularTurnaroundBox');
-      const btn1 = document.getElementById('editor-dir-btn-1');
-      const btnMirror = document.getElementById('btnMirrorInboundStops');
-      if (box) box.classList.toggle('hidden', !isCirc);
-      if (btn1) btn1.classList.toggle('hidden', isCirc);
-      if (btnMirror) btnMirror.classList.toggle('hidden', isCirc);
-      if (isCirc && state.editorActiveDirIdx === 1) switchEditorRoutingDir(0);
-    }
-
-    function switchEditorRoutingDir(dirIdx) {
-      state.editorActiveDirIdx = dirIdx;
-      [0, 1].forEach(i => {
-        const btn = document.getElementById(`editor-dir-btn-${i}`);
-        if (!btn) return;
-        btn.className = i === dirIdx
-          ? 'px-3 py-1 rounded-lg bg-[#E31837] text-white text-xs font-extrabold'
-          : 'px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold';
-      });
-      renderEditorStopsTable();
-    }
-
     function appendSelectedStopToEditor() {
       const sel = document.getElementById('editorAddStopSelect');
-      if (!sel || !sel.value) return;
-      const stopId = sel.value;
+      const stopId = sel?.value;
+      if (!stopId) return;
       const list = state.editorRoutingDirs[state.editorActiveDirIdx];
-      const basePrice = document.getElementById('adminRoutePrice').value || '5.0';
-      const prev = list[list.length - 1];
-      const prevTime = prev ? (parseFloat(prev.time || '0') || 0) : -4;
-      if (prev && prev.fare === '/') prev.fare = basePrice;
+      const baseFare = document.getElementById('adminRoutePrice').value || '5.0';
+      const lastTime = list.length > 0 ? (parseFloat(list[list.length - 1].time || '0') || 0) : 0;
+
+      if (list.length > 0 && list[list.length - 1].fare === '/') {
+        list[list.length - 1].fare = baseFare;
+      }
 
       list.push({
         seq: list.length + 1,
         id: stopId,
         fare: '/',
-        time: String((prevTime + 4).toFixed(1)),
+        time: list.length === 0 ? '0' : String((lastTime + 3.5).toFixed(1)),
         isTurnaround: false
       });
       renderEditorStopsTable();
+    }
+
+    function autoCalcEditorStopsTimeAndFare() {
+      const baseFare = parseFloat(document.getElementById('adminRoutePrice').value || '5.0') || 5.0;
+      const list = state.editorRoutingDirs[state.editorActiveDirIdx];
+      if (!list || list.length === 0) return;
+      const n = list.length;
+      list.forEach((st, i) => {
+        st.seq = i + 1;
+        st.time = i === 0 ? '0' : String((i * 3.5).toFixed(1));
+        if (i === n - 1) {
+          st.fare = '/';
+        } else {
+          const ratio = 1 - (i / Math.max(1, n)) * 0.4;
+          st.fare = String((Math.max(2.5, Math.round(baseFare * ratio * 10) / 10)).toFixed(1));
+        }
+      });
+      renderEditorStopsTable();
+      showToast('⚡ 已自動推算行車時間與分段收費');
     }
 
     function moveEditorStop(idx, delta) {
@@ -4237,41 +4349,32 @@
     }
 
     function removeEditorStop(idx) {
-      state.editorRoutingDirs[state.editorActiveDirIdx].splice(idx, 1);
+      const list = state.editorRoutingDirs[state.editorActiveDirIdx];
+      list.splice(idx, 1);
       renderEditorStopsTable();
     }
 
     function updateEditorStopField(idx, field, val) {
       const list = state.editorRoutingDirs[state.editorActiveDirIdx];
-      if (list[idx]) list[idx][field] = val;
-    }
-
-    function autoCalcEditorStopsTimeAndFare() {
-      const list = state.editorRoutingDirs[state.editorActiveDirIdx];
-      const fullFare = parseFloat(document.getElementById('adminRoutePrice').value || '5.0') || 5.0;
-      list.forEach((st, idx) => {
-        st.time = String((idx * 4).toFixed(1));
-        if (idx === list.length - 1) st.fare = '/';
-        else if (idx >= Math.floor(list.length / 2) && list.length >= 4) st.fare = Math.max(2.5, fullFare * 0.7).toFixed(1);
-        else st.fare = fullFare.toFixed(1);
-      });
-      renderEditorStopsTable();
-      showToast('⚡ 已自動推算時間與分段收費');
+      if (!list[idx]) return;
+      list[idx][field] = val;
     }
 
     function mirrorOutboundToInbound() {
-      const outList = state.editorRoutingDirs[0];
-      if (outList.length < 2) return;
-      const totalTime = parseFloat(outList[outList.length - 1].time || '0') || ((outList.length - 1) * 4);
-      const fullFare = parseFloat(document.getElementById('adminRoutePrice').value || '5.0') || 5.0;
-      state.editorRoutingDirs[1] = [...outList].reverse().map((st, idx, arr) => ({
+      const outbound = state.editorRoutingDirs[0];
+      if (outbound.length === 0) {
+        showToast('⚠️ 請先在去程加入最少一個站柱');
+        return;
+      }
+      const baseFare = document.getElementById('adminRoutePrice').value || '5.0';
+      state.editorRoutingDirs[1] = [...outbound].reverse().map((st, idx, arr) => ({
         seq: idx + 1,
         id: st.id,
-        fare: idx === arr.length - 1 ? '/' : fullFare.toFixed(1),
-        time: String(Math.max(0, totalTime - (parseFloat(st.time || '0') || 0)).toFixed(1))
+        fare: idx === arr.length - 1 ? '/' : baseFare,
+        time: idx === 0 ? '0' : String((idx * 3.5).toFixed(1))
       }));
       switchEditorRoutingDir(1);
-      showToast('⇄ 已鏡像生成回程站序！');
+      showToast('⇄ 已自動將去程走線反轉生成回程！');
     }
 
     function renderEditorStopsTable() {
@@ -4279,168 +4382,122 @@
       if (!container) return;
       const list = state.editorRoutingDirs[state.editorActiveDirIdx] || [];
       if (list.length === 0) {
-        container.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 text-center text-xs text-slate-400">尚未加入站點</div>`;
+        container.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-400">此方向尚未加入站柱，請使用上方選單逐站加入</div>`;
         return;
       }
 
       container.innerHTML = list.map((st, idx) => {
         const info = db.stops[st.id] || { zh: `站柱 #${st.id}` };
         return `
-          <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 text-xs">
-            <div class="flex items-center gap-1.5 min-w-0 flex-1">
-              <span class="w-6 h-6 rounded-lg bg-slate-800 text-white font-mono text-[10px] font-black flex items-center justify-center shrink-0">${idx + 1}</span>
-              <div class="font-extrabold text-slate-900 truncate">[${escapeHtml(st.id)}] ${escapeHtml(info.zh)}</div>
+          <div class="p-2 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 min-w-[150px] flex-1">
+              <span class="w-5 h-5 rounded-full bg-slate-900 text-white font-mono text-[10px] font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+              <span class="font-mono font-black text-slate-700">${escapeHtml(st.id)}</span>
+              <span class="font-bold text-slate-900 truncate">${escapeHtml(info.zh)}</span>
             </div>
+
             <div class="flex items-center gap-1.5 shrink-0">
-              <label class="flex items-center gap-1 text-[10px] font-bold text-slate-500">
-                <span>$</span>
-                <input type="text" value="${escapeHtml(st.fare)}" onchange="updateEditorStopField(${idx}, 'fare', this.value)" class="w-12 px-1.5 py-1 rounded bg-white border border-slate-300 font-mono font-bold text-center" />
-              </label>
-              <label class="flex items-center gap-1 text-[10px] font-bold text-slate-500">
-                <span>分</span>
-                <input type="text" value="${escapeHtml(st.time)}" onchange="updateEditorStopField(${idx}, 'time', this.value)" class="w-12 px-1.5 py-1 rounded bg-white border border-slate-300 font-mono font-bold text-center" />
-              </label>
-              <button type="button" onclick="moveEditorStop(${idx}, -1)" class="px-1.5 py-1 rounded bg-white border border-slate-300 font-black">↑</button>
-              <button type="button" onclick="moveEditorStop(${idx}, 1)" class="px-1.5 py-1 rounded bg-white border border-slate-300 font-black">↓</button>
-              <button type="button" onclick="removeEditorStop(${idx})" class="px-1.5 py-1 rounded bg-rose-50 text-[#E31837] font-black">✕</button>
+              <label class="text-[10px] text-slate-500 font-bold">收費$</label>
+              <input type="text" value="${escapeHtml(st.fare)}" oninput="updateEditorStopField(${idx}, 'fare', this.value)" class="w-12 px-1.5 py-0.5 rounded bg-white border border-slate-300 font-mono text-center font-bold outline-none" />
+              <label class="text-[10px] text-slate-500 font-bold">分</label>
+              <input type="text" value="${escapeHtml(st.time)}" oninput="updateEditorStopField(${idx}, 'time', this.value)" class="w-12 px-1.5 py-0.5 rounded bg-white border border-slate-300 font-mono text-center font-bold outline-none" />
+              <button type="button" onclick="moveEditorStop(${idx}, -1)" class="px-1.5 py-0.5 rounded bg-slate-200 hover:bg-slate-300 font-bold">↑</button>
+              <button type="button" onclick="moveEditorStop(${idx}, 1)" class="px-1.5 py-0.5 rounded bg-slate-200 hover:bg-slate-300 font-bold">↓</button>
+              <button type="button" onclick="removeEditorStop(${idx})" class="px-1.5 py-0.5 rounded bg-rose-100 text-[#E31837] font-bold">✕</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
+    function renderAdminRouteOpsCheckboxes() {
+      const box = document.getElementById('adminRouteOpsCheckboxes');
+      if (!box) return;
+      const companies = db.companies || DEFAULT_COMPANIES;
+      box.innerHTML = companies.map((c, idx) => `
+        <label class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer text-xs font-bold">
+          <input type="checkbox" value="${escapeHtml(c.code)}" ${idx === 0 ? 'checked' : ''} class="accent-[#E31837]" />
+          <span class="px-1.5 py-0.2 rounded text-[10px] font-black ${c.colorClass || 'op-other'}">${escapeHtml(c.code)}</span>
+        </label>
+      `).join('');
+    }
+
     function saveAdminCustomRoute(e) {
       e.preventDefault();
       const routeNum = document.getElementById('adminRouteNum').value.trim().toUpperCase();
+      let dir = document.getElementById('adminRouteDir').value.trim();
+      const price = document.getElementById('adminRoutePrice').value.trim();
+      const freq = document.getElementById('adminRouteFreq').value.trim() || '15';
+      const firstBus = document.getElementById('adminRouteFirstBus').value.trim() || '06:00';
+      const lastBus = document.getElementById('adminRouteLastBus').value.trim() || '00:00';
+      let category = document.getElementById('adminRouteCat').value.trim();
       const isCircular = Boolean(document.getElementById('adminRouteIsCircular')?.checked);
+      const turnaroundName = document.getElementById('adminCircularTurnaround')?.value.trim() || '';
+
       const isSpecial = Boolean(document.getElementById('adminRouteIsSpecial')?.checked);
       const specialDates = document.getElementById('adminSpecialDates')?.value.trim() || '';
       const specialTripsNote = document.getElementById('adminSpecialTripsNote')?.value.trim() || '';
       const specialTimes = document.getElementById('adminSpecialTimes')?.value.trim() || '';
-      const turnaroundName = document.getElementById('adminCircularTurnaround')?.value.trim();
-      let dir = document.getElementById('adminRouteDir').value.trim();
-      const price = Number(document.getElementById('adminRoutePrice').value || 5).toFixed(1);
-      const freq = document.getElementById('adminRouteFreq').value.trim() || (isSpecial ? '固定班次' : '15');
-      let firstBus = document.getElementById('adminRouteFirstBus').value.trim() || '06:00';
-      let lastBus = document.getElementById('adminRouteLastBus').value.trim() || '00:00';
-      let category = document.getElementById('adminRouteCat').value.trim();
 
-      const checkedOps = Array.from(document.querySelectorAll('input[name="adminRouteOpCheck"]:checked')).map(el => el.value);
-      if (checkedOps.length === 0) checkedOps.push('WKB');
+      if (isCircular && !dir.includes('循環')) dir += ' (循環線)';
+      if (isCircular && !category.includes('循環')) category = category ? `${category}，循環線` : '循環線';
+      if (isSpecial && !category.includes('特別')) category = category ? `${category}，特別路線` : '特別路線';
 
-      if (isCircular && !dir.includes('循環')) {
-        dir = turnaroundName ? `${dir} ↺ ${turnaroundName} (循環線)` : `${dir} (循環線)`;
-        if (!category) category = '循環線';
+      const selectedOps = Array.from(document.querySelectorAll('#adminRouteOpsCheckboxes input[type="checkbox"]:checked')).map(cb => cb.value);
+      if (!routeNum || !dir || selectedOps.length === 0) {
+        showToast('請填寫路線號碼、方向並最少勾選一間巴士公司');
+        return;
       }
 
-      if (isSpecial && !category.includes('特別')) {
-        category = category ? `${category}，特別路線` : '特別路線';
-      }
-
-      if (isSpecial && specialTimes) {
-        const timesList = specialTimes.split(/[,，、\s]+/).map(t => t.trim()).filter(t => /^\d{1,2}:\d{2}$/.test(t));
-        if (timesList.length > 0) {
-          firstBus = timesList[0];
-          lastBus = timesList[timesList.length - 1];
-        }
-      }
-
-      const newRouteObj = {
+      const routeObj = {
         route: routeNum,
         dir,
-        operators: checkedOps,
-        isCircular,
-        isSpecial,
-        specialDates: isSpecial ? specialDates : '',
-        specialTripsNote: isSpecial ? specialTripsNote : '',
-        specialTimes: isSpecial ? specialTimes : '',
-        turnaroundName: isCircular ? turnaroundName : '',
+        operators: selectedOps,
         price,
-        category,
         freq,
         firstBus,
-        lastBus
+        lastBus,
+        category,
+        isCircular,
+        turnaroundName,
+        isSpecial,
+        specialDates,
+        specialTripsNote,
+        specialTimes,
+        note: ''
       };
-
       const existingIdx = db.routes.findIndex(r => r.route === routeNum);
-      if (existingIdx >= 0) db.routes[existingIdx] = newRouteObj;
-      else db.routes.unshift(newRouteObj);
+      if (existingIdx >= 0) db.routes[existingIdx] = routeObj;
+      else db.routes.unshift(routeObj);
 
-      const outStops = state.editorRoutingDirs[0] || [];
-      const inStops = state.editorRoutingDirs[1] || [];
+      const cleanDir0 = state.editorRoutingDirs[0].map((s, i) => ({ ...s, seq: i + 1 }));
+      const cleanDir1 = state.editorRoutingDirs[1].map((s, i) => ({ ...s, seq: i + 1 }));
 
-      if (outStops.length >= 2) {
-        if (isCircular) {
-          db.routing[routeNum] = [{
-            dirName: turnaroundName ? `循環線 (經 ${turnaroundName})` : dir,
-            boundCode: 'C',
-            firstBus,
-            lastBus,
-            freq,
-            stops: outStops.map((st, idx) => ({
-              seq: idx + 1,
-              id: st.id,
-              fare: idx === outStops.length - 1 ? '/' : (st.fare || price),
-              time: st.time || String(idx * 4)
-            }))
-          }];
-        } else {
-          const parts = dir.split(/<-->|<->|-->/);
-          const destName = parts[1] ? `往${parts[1].trim()}` : '去程';
-          const origName = parts[0] ? `往${parts[0].trim()}` : '回程';
-          const newDirs = [{
-            dirName: destName,
-            boundCode: 'O',
-            firstBus,
-            lastBus,
-            freq,
-            stops: outStops.map((st, idx) => ({
-              seq: idx + 1,
-              id: st.id,
-              fare: idx === outStops.length - 1 ? '/' : (st.fare || price),
-              time: st.time || String(idx * 4)
-            }))
-          }];
-          if (inStops.length >= 2) {
-            newDirs.push({
-              dirName: origName,
-              boundCode: 'I',
-              firstBus,
-              lastBus,
-              freq,
-              stops: inStops.map((st, idx) => ({
-                seq: idx + 1,
-                id: st.id,
-                fare: idx === inStops.length - 1 ? '/' : (st.fare || price),
-                time: st.time || String(idx * 4)
-              }))
-            });
-          }
-          db.routing[routeNum] = newDirs;
-        }
-      } else if (db.routing[routeNum]) {
-        db.routing[routeNum].forEach(d => {
-          d.firstBus = firstBus;
-          d.lastBus = lastBus;
-          d.freq = freq;
-        });
+      if (isCircular && cleanDir0.length > 0) {
+        db.routing[routeNum] = [{ dirName: `循環線 (${turnaroundName || dir})`, boundCode: 'C', firstBus, lastBus, freq, stops: cleanDir0 }];
+      } else if (cleanDir0.length > 0 || cleanDir1.length > 0) {
+        const dirs = [];
+        if (cleanDir0.length > 0) dirs.push({ dirName: '去程', boundCode: 'O', firstBus, lastBus, freq, stops: cleanDir0 });
+        if (cleanDir1.length > 0) dirs.push({ dirName: '回程', boundCode: 'I', firstBus, lastBus, freq, stops: cleanDir1 });
+        db.routing[routeNum] = dirs;
       }
 
       persistDatabase();
-      refreshAllViews();
+      renderRoutes();
       populatePlannerSelects();
       populateBbiSelectors();
-      populateAdminEditRouteSelect();
+      populateAdminRouteExistingSelect();
       renderAdminRouteManageList();
-      showToast(`已儲存路線 ${routeNum}（頭尾車 ${firstBus}-${lastBus}）！`);
+      showToast(`✅ 已成功儲存路線 ${routeNum}！`);
     }
 
     function deleteAdminRoute(routeNum) {
       db.routes = db.routes.filter(r => r.route !== routeNum);
       delete db.routing[routeNum];
       persistDatabase();
-      refreshAllViews();
-      populateAdminEditRouteSelect();
+      renderRoutes();
+      populateBbiSelectors();
+      populateAdminRouteExistingSelect();
       renderAdminRouteManageList();
       showToast(`已刪除路線 ${routeNum}`);
     }
@@ -4449,49 +4506,98 @@
       const container = document.getElementById('adminRouteManageList');
       if (!container) return;
       const q = (document.getElementById('adminRouteQuickSearchInput')?.value || '').trim().toLowerCase();
-      const list = db.routes.filter(r => !q || r.route.toLowerCase().includes(q) || r.dir.toLowerCase().includes(q));
-      container.innerHTML = list.map(r => `
+      const filtered = db.routes.filter(r =>
+        !q ||
+        r.route.toLowerCase().includes(q) ||
+        (r.dir || '').toLowerCase().includes(q)
+      );
+      container.innerHTML = filtered.map(r => `
         <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2 text-xs">
-          <div class="min-w-0 flex-1">
-            <span class="font-black text-slate-900 mr-1">${escapeHtml(r.route)}</span>
-            <span class="font-bold text-slate-700">${escapeHtml(r.dir)}</span>
-            <div class="text-[10px] font-mono text-slate-400 mt-0.5">頭尾車 ${escapeHtml(r.firstBus || '06:00')}-${escapeHtml(r.lastBus || '00:00')}</div>
+          <div class="min-w-0 flex-1 flex items-center gap-2 flex-wrap">
+            <span class="px-2 py-0.5 rounded font-black ${getOperatorClass((r.operators || [])[0])}">${escapeHtml(r.route)}</span>
+            ${r.isSpecial ? `<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 text-[10px] font-black">⭐ 特別</span>` : ''}
+            ${r.isCircular ? `<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-black">🔄 循環</span>` : ''}
+            <span class="font-bold text-slate-800 truncate">${escapeHtml(r.dir)}</span>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button type="button" onclick="document.getElementById('adminEditExistingRouteSelect').value='${escapeHtml(r.route)}'; loadSelectedRouteIntoEditor();" class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-800 font-bold">編輯</button>
+            <button type="button" onclick="document.getElementById('adminEditExistingRouteSelect').value='${escapeHtml(r.route)}'; loadSelectedRouteIntoEditor();" class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold">編輯</button>
             <button type="button" onclick="deleteAdminRoute('${escapeHtml(r.route)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-[#E31837] font-bold">刪除</button>
           </div>
         </div>
       `).join('');
     }
 
-    function generateUniqueHkPlate() {
-      const prefixes = ['AA', 'AB', 'AC', 'AD', 'BA', 'BB', 'CA', 'CB', 'DA', 'DB', 'WA', 'WB', 'YA', 'YB', 'ZA', 'ZB', 'ZC', 'ZD'];
-      const existing = new Set((db.fleet || []).map(f => String(f.plate || '').trim().toUpperCase()));
-      for (let i = 0; i < 100; i++) {
-        const candidate = `${prefixes[Math.floor(Math.random() * prefixes.length)]} ${Math.floor(100 + Math.random() * 8999)}`;
-        if (!existing.has(candidate)) return candidate;
-      }
-      return `WT ${Math.floor(1000 + Math.random() * 8999)}`;
+    // ==================== ADMIN COMPANIES ====================
+    function saveAdminBusCompany(e) {
+      e.preventDefault();
+      const code = document.getElementById('adminCompCode').value.trim().toUpperCase();
+      const name = document.getElementById('adminCompName').value.trim();
+      const colorClass = document.getElementById('adminCompColor').value;
+      if (!code || !name) return;
+      if (!Array.isArray(db.companies)) db.companies = structuredClone(DEFAULT_COMPANIES);
+      const idx = db.companies.findIndex(c => c.code.toUpperCase() === code);
+      if (idx >= 0) db.companies[idx] = { code, name, colorClass };
+      else db.companies.push({ code, name, colorClass });
+      persistDatabase();
+      renderAdminCompanyList();
+      e.target.reset();
+      showToast(`✅ 已成功儲存巴士公司：${name}`);
+    }
+
+    function deleteAdminCompany(code) {
+      db.companies = (db.companies || []).filter(c => c.code !== code);
+      persistDatabase();
+      renderAdminCompanyList();
+      showToast(`已移除巴士公司 ${code}`);
+    }
+
+    function renderAdminCompanyList() {
+      const container = document.getElementById('adminCompanyListContainer');
+      if (!container) return;
+      const companies = db.companies || DEFAULT_COMPANIES;
+      container.innerHTML = companies.map(c => `
+        <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded font-black ${c.colorClass || 'op-other'}">${escapeHtml(c.code)}</span>
+            <span class="font-bold text-slate-900">${escapeHtml(c.name)}</span>
+          </div>
+          <button type="button" onclick="deleteAdminCompany('${escapeHtml(c.code)}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-[#E31837] font-bold">移除</button>
+        </div>
+      `).join('');
+    }
+
+    // ==================== ADMIN FLEET & PLATES ====================
+    function generateHkLicensePlate() {
+      const prefixes = ['ZA', 'ZB', 'ZC', 'ZD', 'ZE', 'YW', 'YX', 'YY', 'YZ', 'WA', 'WB', 'WC', 'WD'];
+      const p = prefixes[Math.floor(Math.random() * prefixes.length)];
+      const num = Math.floor(100 + Math.random() * 8999);
+      return `${p} ${num}`;
     }
 
     function fillRandomHkPlateInput() {
       const input = document.getElementById('adminFleetPlate');
-      if (input) input.value = generateUniqueHkPlate();
+      if (input) input.value = generateHkLicensePlate();
     }
 
     function batchAssignHkPlates() {
-      let updated = 0;
-      (db.fleet || []).forEach(f => {
+      let count = 0;
+      db.fleet.forEach(f => {
         if (!f.plate || f.plate === '未掛牌' || f.plate === '-') {
-          f.plate = generateUniqueHkPlate();
-          updated++;
+          f.plate = generateHkLicensePlate();
+          count++;
         }
       });
       persistDatabase();
       renderFleet();
       renderAdminFleetList();
-      showToast(updated > 0 ? `🪄 已為 ${updated} 輛巴士派發車牌！` : '所有車輛均已掛牌');
+      showToast(count > 0 ? `🪄 已為 ${count} 部未掛牌車輛隨機派發車牌！` : '所有車輛均已掛牌');
+    }
+
+    function populateAdminFleetOperatorSelect() {
+      const sel = document.getElementById('adminFleetOperatorSelect');
+      if (!sel) return;
+      const companies = db.companies || DEFAULT_COMPANIES;
+      sel.innerHTML = companies.map(c => `<option value="${escapeHtml(c.code)}">${escapeHtml(c.name)}</option>`).join('');
     }
 
     function saveAdminFleetVehicle(e) {
@@ -4499,235 +4605,140 @@
       const id = document.getElementById('adminFleetId').value.trim();
       const plate = document.getElementById('adminFleetPlate').value.trim().toUpperCase() || '未掛牌';
       const euro = document.getElementById('adminFleetEuro').value;
-      const operatorCode = document.getElementById('adminFleetOperatorSelect').value.trim();
+      const operator = document.getElementById('adminFleetOperatorSelect').value;
       const model = document.getElementById('adminFleetModelInput').value.trim();
-      const depot = document.getElementById('adminFleetDepot').value.trim() || 'P (平安廠)';
-      if (!id || !operatorCode || !model) return;
-      const companyDisplay = `${operatorCode} ${model}`;
-      db.fleet.unshift({ operator: operatorCode, model, company: companyDisplay, id, plate, depot, euro });
+      const depot = document.getElementById('adminFleetDepot').value.trim() || '-';
+      if (!id || !model) return;
+      db.fleet.unshift({ operator, company: `${operator} ${model}`, id, plate, depot, euro });
       persistDatabase();
       renderFleet();
       renderAdminFleetList();
       e.target.reset();
-      populateAdminFleetOperatorSelect();
-      showToast(`已新增車隊巴士 ${id}（${companyDisplay}）`);
+      showToast(`✅ 已新增車隊車輛 ${id}！`);
     }
 
-    function deleteAdminFleetVehicle(idx) {
-      db.fleet.splice(idx, 1);
+    function deleteAdminFleetVehicle(fleetId) {
+      db.fleet = db.fleet.filter(f => f.id !== fleetId);
       persistDatabase();
       renderFleet();
       renderAdminFleetList();
-      showToast('已移除車輛');
+      showToast(`已移除車隊車輛 ${fleetId}`);
     }
 
     function renderAdminFleetList() {
       const container = document.getElementById('adminFleetManageList');
       if (!container) return;
       const q = (document.getElementById('adminFleetQuickSearchInput')?.value || '').trim().toLowerCase();
-      container.innerHTML = (db.fleet || []).map((f, idx) => ({ f, idx })).filter(({ f }) =>
-        !q || String(f.id || '').toLowerCase().includes(q) || String(f.plate || '').toLowerCase().includes(q) || String(f.company || '').toLowerCase().includes(q)
-      ).map(({ f, idx }) => {
-        const opBadge = f.operator ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-black mr-1 ${getOperatorClass(f.operator)}">${escapeHtml(f.operator)}</span>` : '';
-        const modelText = f.model || f.company || '-';
-        return `
-          <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2 text-xs">
-            <div class="min-w-0 flex-1">
-              <span class="font-mono font-black text-slate-900 mr-1.5">${escapeHtml(f.id)}</span>
-              <span class="px-2 py-0.5 rounded bg-amber-300 text-slate-950 font-mono font-black text-[11px] border border-amber-500 mr-1.5">${escapeHtml(f.plate || '未掛牌')}</span>
-              ${opBadge}
-              <span class="text-slate-600 font-bold">${escapeHtml(modelText)}</span>
-            </div>
-            <button type="button" onclick="deleteAdminFleetVehicle(${idx})" class="px-2 py-1 rounded-lg bg-rose-50 text-[#E31837] font-bold">刪除</button>
+      const filtered = db.fleet.filter(f =>
+        !q ||
+        (f.id || '').toLowerCase().includes(q) ||
+        (f.plate || '').toLowerCase().includes(q) ||
+        (f.company || '').toLowerCase().includes(q)
+      );
+      container.innerHTML = filtered.slice(0, 60).map(f => `
+        <div class="p-2 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2 py-0.5 rounded font-mono font-black ${getOperatorClass(f.operator || f.company)}">${escapeHtml(f.id)}</span>
+            <span class="font-bold text-slate-800 truncate">${escapeHtml(f.company)}</span>
+            <span class="font-mono text-[11px] bg-amber-100 text-amber-950 px-1.5 py-0.2 rounded font-bold">${escapeHtml(f.plate)}</span>
           </div>
-        `;
-      }).join('');
+          <button type="button" onclick="deleteAdminFleetVehicle('${escapeHtml(f.id)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-[#E31837] font-bold shrink-0">刪除</button>
+        </div>
+      `).join('');
     }
 
-    // ==================== EXCEL AUTO-OVERWRITE & BACKUP ====================
-    function exportDatabaseToJson() {
-      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `WTC_Bus_Backup_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('💾 已匯出 JSON 系統備份檔！');
-    }
-
-    function exportDatabaseToExcel() {
-      try {
-        const wb = XLSX.utils.book_new();
-        const stopRows = Object.values(db.stops).map(s => ({
-          '站柱編號': s.id,
-          '站名(中文)': s.zh,
-          'Stop name (English)': s.en,
-          'Bound': s.bound || ''
-        }));
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(stopRows), 'Stop Stand Numbers');
-
-        const routeRows = [];
-        db.routes.forEach(r => {
-          const ops = r.operators && r.operators.length > 0 ? r.operators : ['WKB'];
-          ops.forEach((op, idx) => {
-            routeRows.push({
-              '路線號碼': idx === 0 ? r.route : '',
-              '方向': idx === 0 ? r.dir : '',
-              '運營公司': op,
-              '價格': idx === 0 ? r.price : '',
-              '路線類別': idx === 0 ? (r.category || '') : '',
-              '備註': idx === 0 ? (r.note || '') : '',
-              '班次(分鐘)': idx === 0 ? (r.freq || '') : ''
-            });
-          });
-        });
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(routeRows), '路線資料');
-        XLSX.writeFile(wb, `WTC_路線資料_匯出_${new Date().toISOString().slice(0, 10)}.xlsx`);
-        showToast('📊 已匯出 Excel (.xlsx) 檔案！');
-      } catch (err) {
-        showToast('❌ 匯出 Excel 失敗');
-      }
-    }
+    // ==================== EXCEL AUTO-COVER IMPORT & EXPORT ====================
+    document.getElementById('excelFileInput').addEventListener('change', handleExcelFileUpload);
 
     function handleExcelFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(evt) {
+      reader.onload = function (evt) {
         try {
-          const workbook = XLSX.read(new Uint8Array(evt.target.result), { type: 'array' });
+          const data = new Uint8Array(evt.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
           parseUploadedWorkbook(workbook);
         } catch (err) {
-          showToast('讀取 Excel 檔案失敗');
+          showToast('讀取 Excel 檔案失敗，請確認格式');
         }
       };
       reader.readAsArrayBuffer(file);
+      e.target.value = '';
     }
 
-    document.getElementById('excelFileInput').addEventListener('change', handleExcelFileUpload);
+    function parseUploadedWorkbook(wb) {
+      const sheets = wb.SheetNames;
+      let updatedCount = 0;
 
-    function parseUploadedWorkbook(workbook) {
-      const stopSheet = workbook.Sheets['Stop Stand Numbers'];
-      const routeSheet = workbook.Sheets['路線資料'];
-      const routingSheet = workbook.Sheets['路線走線'];
-      const fleetSheet = workbook.Sheets['車隊'];
-
-      const autoOverwrittenSheets = [];
-
-      if (stopSheet) {
-        const coveredStops = {};
-        const rows = XLSX.utils.sheet_to_json(stopSheet, { defval: '' });
-        rows.forEach(row => {
-          const id = String(row['站柱編號'] || '').trim();
-          const zh = String(row['站名(中文)'] || '').trim();
-          const en = String(row['Stop name (English)'] || '').trim();
-          const bound = String(row['Bound'] || '').trim();
-          if (id && /^\d+$/.test(id) && zh) {
-            coveredStops[id] = { id, zh, en, bound };
-          }
-        });
-        if (Object.keys(coveredStops).length > 0) {
-          db.stops = coveredStops;
-          autoOverwrittenSheets.push('巴士站名');
+      if (sheets.includes('路線資料')) {
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets['路線資料'], { header: 1, defval: '' });
+        const newRoutes = [];
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          const routeNum = String(r[1] || '').trim();
+          const dir = String(r[2] || '').trim();
+          if (!routeNum || !dir) continue;
+          const operators = String(r[3] || '').split(/[\n,\/、]+/).map(s => s.trim()).filter(Boolean);
+          newRoutes.push({
+            route: routeNum, dir,
+            operators: operators.length > 0 ? operators : ['WKB'],
+            price: String(r[4] || '').trim(),
+            category: String(r[5] || '').trim(),
+            note: String(r[6] || '').trim(),
+            freq: String(r[7] || '15').trim()
+          });
         }
+        if (newRoutes.length > 0) { db.routes = newRoutes; updatedCount += newRoutes.length; }
       }
 
-      if (routeSheet) {
-        const coveredRoutes = [];
-        const rows = XLSX.utils.sheet_to_json(routeSheet, { defval: '' });
+      if (sheets.includes('Stop Stand Numbers')) {
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets['Stop Stand Numbers'], { header: 1, defval: '' });
+        const newStops = {};
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          const id = String(r[0] || '').trim();
+          const zh = String(r[1] || '').trim();
+          if (!id || !zh || id === 'Stop Stand Number') continue;
+          newStops[id] = { id, zh, en: String(r[2] || '').trim(), bound: String(r[3] || '').trim() };
+        }
+        if (Object.keys(newStops).length > 0) { db.stops = newStops; updatedCount += Object.keys(newStops).length; }
+      }
+
+      if (sheets.includes('路線走線')) {
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets['路線走線'], { header: 1, defval: '' });
+        const newRouting = {};
         let currentRoute = null;
-
-        rows.forEach(row => {
-          const rNum = String(row['路線號碼'] || '').trim();
-          const dir = String(row['方向'] || '').trim();
-          const op = String(row['運營公司'] || '').trim();
-          const price = String(row['價格'] || '').trim();
-          const category = String(row['路線類別'] || '').trim();
-          const note = String(row['備註'] || '').trim();
-          const freq = String(row['班次(分鐘)'] || '').trim();
-
-          if (rNum && dir) {
-            currentRoute = {
-              route: rNum,
-              dir,
-              operators: op ? [op] : [],
-              price: price && price !== '/' ? price : '',
-              category: category && category !== '/' ? category : '',
-              note: note && note !== '/' ? note : '',
-              freq: freq && freq !== '/' ? freq : '15',
-              firstBus: '06:00',
-              lastBus: '00:00'
-            };
-            coveredRoutes.push(currentRoute);
-          } else if (currentRoute && op) {
-            if (!currentRoute.operators.includes(op)) currentRoute.operators.push(op);
+        let currentDir = null;
+        for (let i = 0; i < rows.length; i++) {
+          const row = rows[i];
+          const c0 = String(row[0] || '').trim();
+          const c1 = String(row[1] || '').trim();
+          const c2 = String(row[2] || '').trim();
+          if (/^\d+[A-Z]?$/.test(c0) && c2.includes('往')) {
+            currentRoute = c0;
+            if (!newRouting[currentRoute]) newRouting[currentRoute] = [];
+            currentDir = { dirName: c2, boundCode: 'O', firstBus: '06:00', lastBus: '00:00', freq: '15', stops: [] };
+            newRouting[currentRoute].push(currentDir);
+            continue;
           }
-        });
-        if (coveredRoutes.length > 0) {
-          db.routes = coveredRoutes;
-          autoOverwrittenSheets.push('路線表');
+          if (currentDir && /^\d+$/.test(c1) && /^\d+$/.test(String(row[3] || '').trim())) {
+            currentDir.stops.push({ seq: Number(c1), id: String(row[3]).trim(), fare: String(row[7] || '/').trim(), time: String(row[8] || '').trim() });
+          }
         }
+        if (Object.keys(newRouting).length > 0) db.routing = { ...db.routing, ...newRouting };
       }
 
-      if (routingSheet) {
-        const coveredRouting = {};
-        const matrix = XLSX.utils.sheet_to_json(routingSheet, { header: 1, defval: '' });
-        let activeRouteNum = null;
-        let activeDirObj = null;
-
-        matrix.forEach(row => {
-          const c0 = String(row[0] ?? '').trim();
-          const c1 = String(row[1] ?? '').trim();
-          const c2 = String(row[2] ?? '').trim();
-          const c3 = String(row[3] ?? '').trim();
-          const c4 = String(row[4] ?? '').trim();
-          if (!c0 && !c1) return;
-          if (c0 && c1.includes('<--')) {
-            activeRouteNum = c0;
-            if (!coveredRouting[activeRouteNum]) coveredRouting[activeRouteNum] = [];
-            activeDirObj = null;
-            return;
-          }
-          if (activeRouteNum && c0.startsWith('往') && !c1) {
-            activeDirObj = { dirName: c0, boundCode: 'O', firstBus: '06:00', lastBus: '00:00', freq: '15', stops: [] };
-            coveredRouting[activeRouteNum].push(activeDirObj);
-            return;
-          }
-          if (activeRouteNum && /^\d+$/.test(c0) && /^\d+$/.test(c1)) {
-            if (!activeDirObj) {
-              activeDirObj = { dirName: '去程', boundCode: 'O', firstBus: '06:00', lastBus: '00:00', freq: '15', stops: [] };
-              coveredRouting[activeRouteNum].push(activeDirObj);
-            }
-            if (!db.stops[c1] && c2) db.stops[c1] = { id: c1, zh: c2, en: '', bound: '' };
-            activeDirObj.stops.push({ seq: Number(c0), id: c1, fare: c3 || '/', time: c4 || '' });
-          }
-        });
-        if (Object.keys(coveredRouting).length > 0) {
-          db.routing = coveredRouting;
-          autoOverwrittenSheets.push('路線走線');
+      if (sheets.includes('車隊')) {
+        const rows = XLSX.utils.sheet_to_json(wb.Sheets['車隊'], { header: 1, defval: '' });
+        const newFleet = [];
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          const id = String(r[1] || '').trim();
+          if (!id || id === '車隊編號') continue;
+          newFleet.push({ company: String(r[0] || '').trim(), id, plate: String(r[2] || '').trim() || '未掛牌', depot: String(r[3] || '').trim(), euro: String(r[4] || '').trim() });
         }
-      }
-
-      if (fleetSheet) {
-        const coveredFleet = [];
-        const rows = XLSX.utils.sheet_to_json(fleetSheet, { defval: '' });
-        let lastCompany = '';
-        rows.forEach(row => {
-          const company = String(row['所屬公司'] || '').trim() || lastCompany;
-          if (row['所屬公司']) lastCompany = company;
-          const id = String(row['車隊編號'] || '').trim();
-          const plate = String(row['車牌'] || '').trim();
-          const depot = String(row['車廠/掛牌'] || '').trim();
-          const euro = String(row['Euro'] || '').trim();
-          if ((id || plate) && id !== '車隊編號') {
-            coveredFleet.push({ company, id, plate: plate || '未掛牌', depot, euro });
-          }
-        });
-        if (coveredFleet.length > 0) {
-          db.fleet = coveredFleet;
-          autoOverwrittenSheets.push('車隊');
-        }
+        if (newFleet.length > 0) { db.fleet = newFleet; updatedCount += newFleet.length; }
       }
 
       persistDatabase();
@@ -4735,28 +4746,60 @@
       populatePlannerSelects();
       populateBbiSelectors();
       renderFleet();
-      showToast(`✅ Excel 自動覆蓋完成（${autoOverwrittenSheets.join('、') || '全部資料'}）！`);
+      showToast(`✅ Excel 自動覆蓋完成！共更新 ${updatedCount} 筆資料`);
+    }
+
+    function exportDatabaseToJson() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(db, null, 2));
+      const dlAnchor = document.createElement('a');
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", `WTC_Bus_Backup_${new Date().toISOString().slice(0, 10)}.json`);
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      showToast('已匯出 JSON 備份檔！');
+    }
+
+    function exportDatabaseToExcel() {
+      const wb = XLSX.utils.book_new();
+      const routesRows = [['#', '路線', '方向', '營運公司', '收費', '類別', '備註', '班次']];
+      db.routes.forEach((r, idx) => routesRows.push([idx + 1, r.route, r.dir, (r.operators || []).join('/'), r.price, r.category, r.note, r.freq]));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(routesRows), '路線資料');
+
+      const stopsRows = [['Stop Stand Number', '站名', 'Stop Name', 'Bound']];
+      Object.values(db.stops).forEach(s => stopsRows.push([s.id, s.zh, s.en, s.bound]));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(stopsRows), 'Stop Stand Numbers');
+
+      const fleetRows = [['公司/車型', '車隊編號', '車牌', '車廠/掛牌', 'Euro']];
+      db.fleet.forEach(f => fleetRows.push([f.company, f.id, f.plate, f.depot, f.euro]));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(fleetRows), '車隊');
+
+      XLSX.writeFile(wb, `WTC_Bus_Database_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      showToast('📊 已匯出 Excel 資料庫 (.xlsx)！');
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const text = document.getElementById('toastText');
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-2');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__wtcToastTimer);
+      window.__wtcToastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-2');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
     }
 
     function escapeHtml(str) {
-      return String(str ?? '')
+      if (str === null || str === undefined) return '';
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const banner = document.getElementById('toastBanner');
-      const text = document.getElementById('toastText');
-      text.textContent = msg;
-      banner.classList.remove('opacity-0', 'translate-y-2');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        banner.classList.add('opacity-0', 'translate-y-2');
-      }, 3000);
+        .replace(/'/g, '&#039;');
     }
   </script>
 </body>
