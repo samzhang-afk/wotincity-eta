@@ -4819,13 +4819,13 @@
         const newStops = {};
 
         objRows.forEach(row => {
-          const id = pick(row, ['Stop Stand Number', '站柱編號', '站柱', 'Stop ID', 'ID', '編號']);
-          const zh = pick(row, ['站名', '中文站名', 'Stop Name (ZH)', 'Name ZH', '車站名稱']);
+          const id = pick(row, ['站柱編號', '站柱', 'ID', 'Stop ID', 'Stop Stand Number', '編號']);
+          const zh = pick(row, ['站名(中文)', '中文站名', '站名', 'Stop Name (ZH)', 'Name ZH', '車站名稱']);
           if (!id || !zh || id === 'Stop Stand Number' || id === '站柱編號') return;
           newStops[id] = {
             id,
             zh,
-            en: pick(row, ['Stop Name', '英文站名', 'Stop Name (EN)', 'Name EN', 'English Name']),
+            en: pick(row, ['Stop name (English)', 'English', '英文站名', 'Stop Name', 'Stop Name (EN)', 'Name EN', 'English Name']),
             bound: pick(row, ['Bound', '方向', '行車方向'])
           };
         });
@@ -4858,10 +4858,11 @@
           const c0 = String(row[0] || '').trim();
           const c1 = String(row[1] || '').trim();
           const c2 = String(row[2] || '').trim();
-          if (/^\d+[A-Z]?$/.test(c0) && c2.includes('往')) {
+          if (/^\d+[A-Z]?$/.test(c0) && (c2.includes('往') || c2.includes('循環'))) {
             currentRoute = c0;
             if (!newRouting[currentRoute]) newRouting[currentRoute] = [];
-            currentDir = { dirName: c2, boundCode: 'O', firstBus: '06:00', lastBus: '00:00', freq: '15', stops: [] };
+            const isCircDir = c2.includes('循環');
+            currentDir = { dirName: c2, boundCode: isCircDir ? 'C' : (newRouting[currentRoute].length === 0 ? 'O' : 'I'), firstBus: '06:00', lastBus: '00:00', freq: '15', stops: [] };
             newRouting[currentRoute].push(currentDir);
             continue;
           }
@@ -4869,6 +4870,36 @@
             currentDir.stops.push({ seq: Number(c1), id: String(row[3]).trim(), fare: String(row[7] || '/').trim(), time: String(row[8] || '').trim() });
           }
         }
+
+        // Ensure non-circular routes with only 1 parsed direction automatically mirror a return direction (both sides updated)
+        Object.keys(newRouting).forEach(rNum => {
+          const dirs = newRouting[rNum];
+          const routeMeta = db.routes.find(r => r.route === rNum);
+          const isCirc = Boolean(
+            (routeMeta && (routeMeta.isCircular || (routeMeta.dir || '').includes('循環') || (routeMeta.category || '').includes('循環'))) ||
+            (dirs[0] && (dirs[0].boundCode === 'C' || (dirs[0].dirName || '').includes('循環')))
+          );
+          if (!isCirc && dirs.length === 1 && dirs[0].stops.length > 1) {
+            const baseFare = (routeMeta && routeMeta.price) || '5.0';
+            const mirroredStops = [...dirs[0].stops].reverse().map((st, idx, arr) => ({
+              seq: idx + 1,
+              id: st.id,
+              fare: idx === arr.length - 1 ? '/' : (st.fare && st.fare !== '/' ? st.fare : baseFare),
+              time: idx === 0 ? '0' : String((idx * 3.5).toFixed(1))
+            }));
+            const firstStopId = dirs[0].stops[0]?.id;
+            const originName = (db.stops[firstStopId] && db.stops[firstStopId].zh) || '起點';
+            dirs.push({
+              dirName: `往${originName}`,
+              boundCode: 'I',
+              firstBus: dirs[0].firstBus || '06:00',
+              lastBus: dirs[0].lastBus || '00:00',
+              freq: dirs[0].freq || '15',
+              stops: mirroredStops
+            });
+          }
+        });
+
         if (Object.keys(newRouting).length > 0) db.routing = { ...db.routing, ...newRouting };
       }
 
@@ -4878,14 +4909,14 @@
         const newFleet = [];
 
         objRows.forEach(row => {
-          const id = pick(row, ['車隊編號', 'Fleet ID', '編號', 'ID', 'Bus ID']);
+          const id = pick(row, ['車隊編號', '編號', 'ID', 'Fleet ID', 'Bus ID']);
           if (!id || id === '車隊編號' || id === 'Fleet ID') return;
           newFleet.push({
-            company: pick(row, ['公司/車型', '公司', '車型', '所屬公司', 'Company', 'Model']),
+            company: pick(row, ['所屬公司', '公司', '公司/車型', '車型', 'Company', 'Model']),
             id,
-            plate: pick(row, ['車牌', '車牌號碼', 'Plate', 'License Plate']) || '未掛牌',
-            depot: pick(row, ['車廠/掛牌', '車廠', '掛牌路線', '掛牌', 'Depot']),
-            euro: pick(row, ['Euro', '環保標準', '排放標準', 'Emission'])
+            plate: pick(row, ['車牌', 'Plate', '車牌號碼', 'License Plate']) || '未掛牌',
+            depot: pick(row, ['車廠/掛牌', '車廠', '掛牌', '掛牌路線', 'Depot']),
+            euro: pick(row, ['Euro', '排放', '環保標準', '排放標準', 'Emission'])
           });
         });
 
