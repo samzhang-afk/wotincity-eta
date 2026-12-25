@@ -274,7 +274,7 @@
           id="btn-admin-gate"
           onclick="requestAdminAccess('alerts')"
           class="min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black shadow-xs active:scale-95 transition flex items-center gap-1"
-          title="管理員後台登入（密碼：wtc8888）"
+          title="管理員後台登入"
         >
           <span id="adminGateIcon">🔐</span>
           <span id="adminGateLabel">管理員</span>
@@ -728,10 +728,10 @@
           id="adminPasswordInput"
           type="password"
           required
-          placeholder="預設密碼：wtc8888"
+          placeholder="請輸入管理員密碼"
           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-[#E31837] font-mono text-sm font-bold outline-none"
         />
-        <p id="adminPasswordError" class="hidden text-xs font-bold text-[#E31837]">❌ 密碼錯誤，請重新輸入（預設密碼：wtc8888）</p>
+        <p id="adminPasswordError" class="hidden text-xs font-bold text-[#E31837]">❌ 密碼錯誤，請重新輸入</p>
       </div>
 
       <div class="flex justify-end gap-2 pt-1">
@@ -1934,8 +1934,9 @@
 
       const override = findMatchingEtaOverride(routeNum, dirIdx, stopId);
 
-      if (rObj && (rObj.isSpecial || rObj.specialTimes) && rObj.specialTimes && !override) {
-        const parsedTimes = String(rObj.specialTimes)
+      // 特別路線：必需人手設定班次，不能用電腦自動排班
+      if (rObj && (rObj.isSpecial || (rObj.category && (rObj.category.includes('特別') || rObj.category.includes('特定')))) && !override) {
+        const parsedTimes = String(rObj.specialTimes || '')
           .split(/[,，、\s]+/)
           .map(t => t.trim())
           .filter(t => /^\d{1,2}:\d{2}$/.test(t))
@@ -1943,37 +1944,51 @@
           .filter(m => m >= 0)
           .sort((a, b) => a - b);
 
-        if (parsedTimes.length > 0) {
-          const upcoming = parsedTimes.filter(m => m * 60 >= currentTotalSecs - 30);
-          if (upcoming.length === 0) {
-            return [{
-              isLastBusPassed: true,
-              nextFirstBus: formatMinsToHhmm(parsedTimes[0]),
-              mins: 9999,
-              secs: 999999,
-              label: '尾班車已過本站',
-              countdownTimer: '尾班車已過本站',
-              clock: '--:--',
-              isArriving: false,
-              note: rObj.specialDates || '特別班次'
-            }];
-          }
-          return upcoming.slice(0, 3).map((targetMins, bIdx) => {
-            const wSecs = Math.max(0, Math.round(targetMins * 60 - currentTotalSecs));
-            const wMins = Math.ceil(wSecs / 60);
-            return {
-              isLastBusPassed: false,
-              mins: wMins,
-              secs: wSecs,
-              targetTimestampMs: Date.now() + wSecs * 1000,
-              label: formatCountdownLabel(wMins),
-              countdownTimer: formatCountdownTimer(wSecs),
-              clock: formatMinsToHhmm(targetMins),
-              isArriving: wSecs <= 60,
-              note: bIdx === 0 ? (rObj.specialTripsNote || '特別班次') : ''
-            };
-          });
+        // 未有人手設定任何班次時間 -> 直接顯示「沒有預定班次」
+        if (parsedTimes.length === 0) {
+          return [{
+            isLastBusPassed: true,
+            noScheduledService: true,
+            mins: 9999,
+            secs: 999999,
+            label: '沒有預定班次',
+            countdownTimer: '沒有預定班次',
+            clock: '--:--',
+            isArriving: false,
+            note: rObj.specialDates || '需人手設定'
+          }];
         }
+
+        const upcoming = parsedTimes.filter(m => m * 60 >= currentTotalSecs - 30);
+        if (upcoming.length === 0) {
+          return [{
+            isLastBusPassed: true,
+            noScheduledService: true,
+            mins: 9999,
+            secs: 999999,
+            label: '今日班次已完 / 沒有預定班次',
+            countdownTimer: '沒有預定班次',
+            clock: '--:--',
+            isArriving: false,
+            note: rObj.specialDates || '特別班次'
+          }];
+        }
+
+        return upcoming.slice(0, 3).map((targetMins, bIdx) => {
+          const wSecs = Math.max(0, Math.round(targetMins * 60 - currentTotalSecs));
+          const wMins = Math.ceil(wSecs / 60);
+          return {
+            isLastBusPassed: false,
+            mins: wMins,
+            secs: wSecs,
+            targetTimestampMs: Date.now() + wSecs * 1000,
+            label: formatCountdownLabel(wMins),
+            countdownTimer: formatCountdownTimer(wSecs),
+            clock: formatMinsToHhmm(targetMins),
+            isArriving: wSecs <= 60,
+            note: bIdx === 0 ? (rObj.specialTripsNote || '特別班次') : ''
+          };
+        });
       }
 
       const windowStatus = getServiceWindowStatus(routeNum, dirIdx, travelOffset);
@@ -2220,6 +2235,9 @@
     }
 
     function formatEtaByPreference(etaObj) {
+      if (etaObj && etaObj.noScheduledService) {
+        return `<span class="font-black text-slate-600">⏸️ ${escapeHtml(etaObj.label || '沒有預定班次')}</span>`;
+      }
       if (etaObj && etaObj.status === 'suspended') {
         return `<span class="font-black text-[#E31837]">🛑 暫停服務</span>${etaObj.note && etaObj.note !== '暫停服務' ? ` <span class="opacity-80">(${escapeHtml(etaObj.note)})</span>` : ''}`;
       }
@@ -2296,6 +2314,13 @@
 
       if (savedUrl) syncFromGoogleSheetNow(true);
       else setSyncIndicatorState('offline');
+
+      // 每 15 秒背景靜默同步，確保所有裝置（電腦/手機）自動更新
+      setInterval(() => {
+        if (getSavedGasUrl() && document.visibilityState === 'visible') {
+          syncFromGoogleSheetNow(true);
+        }
+      }, 15000);
     }
 
     function openGoogleSyncModal() {
@@ -2359,12 +2384,15 @@
     function pushDatabaseToGoogleCloud() {
       const url = getSavedGasUrl();
       if (!url) return;
+      setSyncIndicatorState('syncing');
       fetch(url, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ db, data: db })
-      }).catch(() => {});
+        body: JSON.stringify({ db, data: db, updatedAt: Date.now() })
+      })
+        .then(() => setSyncIndicatorState('connected'))
+        .catch(() => setSyncIndicatorState('offline'));
     }
 
     async function importFromPublicGoogleSheetUrl(silent = false) {
